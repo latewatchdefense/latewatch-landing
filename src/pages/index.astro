@@ -1,0 +1,139 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import heroBanner from '../assets/hero-banner.png';
+
+const title = 'Late Watch Defense';
+const description =
+  "Plain-language breakdowns of the week's security news, plus practical defense you can actually use.";
+
+const subscribe = 'https://www.youtube.com/@latewatchdefense';
+
+const heroAlt =
+  'Cartoon of a tired night-shift security analyst in a hoodie and headset at a desk of glowing monitors, coffee cups and snacks, under a clock reading 02:47 AM STILL HERE and the Late Watch Defense logo.';
+
+const pillars = [
+  {
+    title: 'Threat watch',
+    text: "The week's exploited vulnerabilities, breaches and campaigns, and what to patch first.",
+  },
+  {
+    title: 'Build a security bot',
+    text: 'Designing defensive helper bots: one job, read-only by default, a human approval step before any change.',
+  },
+  {
+    title: 'Defend your stuff',
+    text: 'Hardening and good habits for home users and small setups.',
+  },
+  {
+    title: 'Analyst craft',
+    text: 'How analysts read CVEs, triage alerts and decide what deserves attention.',
+  },
+  {
+    title: 'Lab demos',
+    text: 'Safe demos on isolated lab machines, focused on what an exposure looks like and how to lock it down.',
+  },
+];
+
+const secondary = [
+  {
+    label: 'Latest videos',
+    text: 'The newest breakdowns, in order.',
+    href: 'https://www.youtube.com/@latewatchdefense/videos',
+  },
+  {
+    label: 'Follow on X',
+    text: 'Short notes between videos.',
+    href: 'https://x.com/latewatchdef',
+  },
+  {
+    label: 'Free Security Bot Checklist',
+    text: 'A free 1-page checklist for scoping a defensive security bot, with its guardrails. On Gumroad.',
+    href: 'https://latewatcher1.gumroad.com/l/security-bot-checklist',
+  },
+  {
+    label: 'The Late Watch Brief',
+    text: 'A weekly roundup on X, every Sunday.',
+    href: 'https://x.com/latewatchdef',
+  },
+];
+---
+
+<Base title={title} description={description}>
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="wrap hero-grid">
+      <Picture
+        src={heroBanner}
+        formats={['avif', 'webp']}
+        fallbackFormat="jpeg"
+        widths={[480, 768, 1024]}
+        sizes="(min-width: 960px) 36rem, calc(100vw - 2.5rem)"
+        alt={heroAlt}
+        width={1024}
+        quality={72}
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+        pictureAttributes={{ class: 'hero-picture' }}
+      />
+      <div class="hero-copy">
+        <h1 id="hero-heading">Defense notes from the night shift</h1>
+        <p class="lede">{description}</p>
+        <a class="button" href={subscribe} rel="noopener" target="_blank">
+          Subscribe on YouTube<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+        <p class="weekly">New videos every week.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-heading">
+    <div class="wrap about">
+      <h2 id="about-heading">About</h2>
+      <p>
+        Late Watch Defense covers security news and practical defense in plain language, for
+        analysts, IT folks and curious learners. "Late watch" means standing the overnight watch,
+        and that's the angle here: calm takes on what happened, why it matters, and what to do
+        about it. Defense first. No exploit tutorials, no fear-mongering, no clickbait.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="pillars" aria-labelledby="pillars-heading">
+    <div class="wrap">
+      <h2 id="pillars-heading">Content pillars</h2>
+      <ol class="pillars">
+        {
+          pillars.map((pillar, index) => (
+            <li>
+              <span class="num" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <h3>{pillar.title}</h3>
+              <p>{pillar.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="links" aria-labelledby="links-heading">
+    <div class="wrap">
+      <h2 id="links-heading">Links</h2>
+      <div class="cards">
+        {
+          secondary.map((item) => (
+            <a class="card" href={item.href} rel="noopener" target="_blank">
+              <h3>
+                {item.label}
+                <span class="visually-hidden"> (opens in a new tab)</span>
+              </h3>
+              <p>{item.text}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>
