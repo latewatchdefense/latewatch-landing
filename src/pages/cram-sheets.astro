@@ -1,8 +1,8 @@
 ---
-import { Image, Picture } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
-import logo from '../assets/logo-shield-clock.png';
+import heroCram from '../assets/brand/hero-cram-sheets-2400x640.webp';
 import studyPackCover from '../assets/study-pack-cover.jpg';
 import sheets from '../data/cram-sheets.json';
 
@@ -45,20 +45,17 @@ const highlights = [
 
 <Base title={title} description={description} canonicalPath="/cram-sheets">
   <section class="cs-hero" aria-labelledby="cram-heading">
+    <img
+      class="cs-hero-art"
+      src={heroCram.src}
+      alt=""
+      width={heroCram.width}
+      height={heroCram.height}
+      decoding="async"
+      fetchpriority="high"
+      loading="eager"
+    />
     <div class="wrap">
-      <div class="cs-lockup">
-        <Image
-          src={logo}
-          alt=""
-          width={144}
-          height={144}
-          format="webp"
-          quality={82}
-          loading="eager"
-          decoding="async"
-        />
-        <p>Late Watch Defense™</p>
-      </div>
       <h1 id="cram-heading">Free Security+ <span>PBQ Cram Sheets</span></h1>
       <p class="cs-lede">{description}</p>
       <ul class="cs-telemetry" aria-label={telemetry.join(' · ')}>
@@ -195,50 +192,50 @@ const highlights = [
 
 <style>
   .cs-hero {
-    padding-block: 2rem 1.6rem;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: clamp(22rem, 38vw, 28rem);
+    padding-block: 2.6rem 2.15rem;
     border-bottom: 1px solid var(--line);
-    background-color: var(--navy);
-    background-image:
-      radial-gradient(ellipse 95% 80% at 50% 42%, transparent 28%, var(--navy) 78%),
-      radial-gradient(
-        ellipse 68% 46% at 50% -6%,
-        color-mix(in oklch, var(--amber) 34%, transparent),
-        transparent 64%
-      ),
-      repeating-linear-gradient(
-        to right,
-        color-mix(in oklch, var(--blue) 18%, transparent) 0 1px,
-        transparent 1px 32px
-      ),
-      repeating-linear-gradient(
-        to bottom,
-        color-mix(in oklch, var(--blue) 18%, transparent) 0 1px,
-        transparent 1px 32px
-      );
+    background: var(--navy);
   }
 
-  .cs-lockup {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-    min-width: 0;
+  .cs-hero-art {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    pointer-events: none;
   }
 
-  .cs-lockup :global(img) {
-    width: 72px;
-    height: 72px;
+  .cs-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      #06122a 0%,
+      #06122a 36%,
+      rgba(6, 18, 42, 0.94) 52%,
+      rgba(6, 18, 42, 0.2) 72%,
+      rgba(6, 18, 42, 0.02) 100%
+    );
   }
 
-  .cs-lockup p {
-    margin: 0;
-    font-size: 1.125rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+  .cs-hero .wrap {
+    position: relative;
+    z-index: 2;
   }
 
   .cs-hero h1 {
-    max-width: 12em;
-    margin-top: 1.15rem;
+    max-width: min(11em, 32rem);
+    margin-top: 0;
     color: var(--text);
     font-size: clamp(2.55rem, 7.4vw, 5.05rem);
     line-height: 0.94;
@@ -707,6 +704,26 @@ const highlights = [
     margin-top: 0.85rem;
   }
 
+  @media (max-width: 720px) {
+    .cs-hero {
+      min-height: 24rem;
+    }
+
+    .cs-hero::before {
+      background: linear-gradient(
+        90deg,
+        #06122a 0%,
+        #06122a 64%,
+        rgba(6, 18, 42, 0.92) 84%,
+        rgba(6, 18, 42, 0.25) 100%
+      );
+    }
+
+    .cs-hero h1 {
+      max-width: 100%;
+    }
+  }
+
   @media (min-width: 720px) {
     .cs-points {
       grid-template-columns: 1fr 1fr;
@@ -715,7 +732,8 @@ const highlights = [
 
   @media (min-width: 900px) {
     .cs-hero {
-      padding-block: 2.4rem 2rem;
+      min-height: 26rem;
+      padding-block: 3rem 2.6rem;
     }
 
     .cs-library {

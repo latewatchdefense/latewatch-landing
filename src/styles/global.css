@@ -125,9 +125,22 @@ a:hover {
   color: var(--amber);
 }
 
-.brand img {
-  width: 48px;
-  height: 48px;
+.brand picture,
+.footer-brand picture {
+  display: block;
+  line-height: 0;
+}
+
+.brand picture img {
+  display: block;
+  width: auto;
+  height: 38px;
+}
+
+.footer-brand picture img {
+  display: block;
+  width: auto;
+  height: 32px;
 }
 
 .nav-list {
@@ -169,34 +182,53 @@ a:hover {
 }
 
 .hero {
-  padding-block: 1.5rem 2.75rem;
-}
-
-.hero-grid {
+  position: relative;
+  isolation: isolate;
   display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.hero-picture {
-  display: block;
-  margin: 0;
-  background: var(--navy);
-  border: 1px solid rgba(255, 159, 28, 0.7);
-  border-radius: 6px;
+  align-items: center;
+  min-height: clamp(26rem, 50vw, 34rem);
+  padding-block: 2.5rem 2.75rem;
   overflow: hidden;
+  background: var(--navy);
 }
 
-.hero-picture img {
-  display: block;
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  pointer-events: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #06122a 0%,
+    #06122a 42%,
+    rgba(6, 18, 42, 0.92) 58%,
+    rgba(6, 18, 42, 0.28) 78%,
+    rgba(6, 18, 42, 0.05) 100%
+  );
+}
+
+.hero .wrap {
+  position: relative;
+  z-index: 2;
 }
 
 .hero-copy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  max-width: min(34rem, 100%);
   min-width: 0;
 }
 
@@ -368,11 +400,6 @@ a:hover {
   text-decoration: none;
 }
 
-.footer-brand img {
-  width: 48px;
-  height: 48px;
-}
-
 .footer-brand:hover {
   color: var(--amber);
 }
@@ -428,16 +455,21 @@ a:hover {
   }
 }
 
+@media (max-width: 720px) {
+  .hero::after {
+    background: linear-gradient(
+      90deg,
+      #06122a 0%,
+      #06122a 62%,
+      rgba(6, 18, 42, 0.9) 82%,
+      rgba(6, 18, 42, 0.2) 100%
+    );
+  }
+}
+
 @media (min-width: 960px) {
   .hero {
-    padding-block: 2.25rem 3.5rem;
-  }
-
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr);
-    align-items: center;
-    gap: 2.5rem;
+    padding-block: 3rem 3.4rem;
   }
 
   .section {

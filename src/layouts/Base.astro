@@ -4,8 +4,8 @@ import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-600.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
 import '../styles/global.css';
-import { Image } from 'astro:assets';
-import logo from '../assets/logo-shield-clock.png';
+import { Picture } from 'astro:assets';
+import lockup from '../assets/brand/logo-lockup-dark.png';
 
 interface Props {
   title: string;
@@ -18,9 +18,9 @@ const site = Astro.site ?? new URL('https://example.invalid');
 const canonical = new URL(canonicalPath, site).href;
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const cramCurrent = currentPath === '/cram-sheets';
-const shareImage = new URL('/social-share-1200x630.jpg', site).href;
+const shareImage = new URL('/og-card-1200x630.png', site).href;
 const shareAlt =
-  'Late Watch Defense crescent-shield mark and the line Defense notes from the night shift, over a night horizon.';
+  'Late Watch Defense™ shield with the host, and the line Defense-First Cyber Guides and Security+ PBQ Cram Sheets.';
 const subscribe = 'https://www.youtube.com/@latewatchdefense';
 
 const jsonLd = {
@@ -43,15 +43,15 @@ const jsonLd = {
     <meta name="robots" content="noindex" />
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#06122A" />
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" type="image/png" href="/favicon-512.png" sizes="512x512" />
-    <link rel="apple-touch-icon" href="/favicon-512.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={shareImage} />
-    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={shareAlt} />
@@ -67,17 +67,17 @@ const jsonLd = {
     <header class="site-header" id="top">
       <div class="wrap header-bar">
         <a class="brand" href="/#top">
-          <Image
-            src={logo}
-            alt=""
-            width={96}
-            height={96}
-            format="webp"
-            quality={80}
+          <Picture
+            src={lockup}
+            formats={['avif', 'webp']}
+            fallbackFormat="png"
+            widths={[400, 600]}
+            sizes="12rem"
+            alt="Late Watch Defense™"
             loading="eager"
+            decoding="async"
             fetchpriority="low"
           />
-          <span>Late Watch Defense™</span>
         </a>
         <nav aria-label="Primary">
           <ul class="nav-list">
@@ -102,16 +102,16 @@ const jsonLd = {
     <footer class="site-footer">
       <div class="wrap footer-lockup">
         <a class="footer-brand" href="/#top">
-          <Image
-            src={logo}
-            alt=""
-            width={96}
-            height={96}
-            format="webp"
-            quality={80}
+          <Picture
+            src={lockup}
+            formats={['avif', 'webp']}
+            fallbackFormat="png"
+            widths={[320, 480]}
+            sizes="10rem"
+            alt="Late Watch Defense™"
             loading="lazy"
+            decoding="async"
           />
-          <span>Late Watch Defense™</span>
         </a>
         <div>
           <p>Defense first. Subscribe to keep watch with us.</p>

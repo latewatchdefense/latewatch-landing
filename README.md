@@ -19,7 +19,7 @@ No channel domain is registered yet. `astro.config.mjs` sets `site` to `https://
 
 ## Page
 
-The home route is `index`. Copy is the recommended landing draft: hero, about, content pillars, YouTube subscribe link, secondary links, and footer. The hero image is the cartoon banner (`src/assets/hero-banner.png`). The build emits AVIF, WebP, and JPEG versions at 480, 768, and 1024 pixels wide. Fonts are self-hosted with `@fontsource` (Anton, Inter, JetBrains Mono). No analytics, cookies, or third-party scripts.
+The home route is `index`. Copy is the recommended landing draft: hero, about, content pillars, YouTube subscribe link, secondary links, and footer. The home and cram-sheet heroes use the host banners in `src/assets/brand/`. Fonts are self-hosted with `@fontsource` (Anton, Inter, JetBrains Mono). No analytics, cookies, or third-party scripts.
 
 ## Cram sheets
 
