@@ -15,7 +15,7 @@ Node.js 22 or newer is required.
 
 ## Site URL
 
-No channel domain is registered yet. `astro.config.mjs` sets `site` to `https://example.invalid` so canonical and social image URLs resolve. There is a TODO in that file to replace the placeholder before launch.
+`astro.config.mjs` sets `site` to `https://latewatchdefense.com`. Canonical and social image URLs use that origin.
 
 ## Page
 

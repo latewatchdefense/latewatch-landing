@@ -47,7 +47,6 @@ const ALLOWLIST = ${JSON.stringify(allowlist, null, 2)};
 
 const PRIVATE_HEADERS = {
   "Cache-Control": "no-store",
-  "X-Robots-Tag": "noindex",
 };
 
 function notFound() {

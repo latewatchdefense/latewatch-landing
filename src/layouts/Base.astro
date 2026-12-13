@@ -14,7 +14,7 @@ interface Props {
 }
 
 const { title, description, canonicalPath = '/' } = Astro.props;
-const site = Astro.site ?? new URL('https://example.invalid');
+const site = Astro.site ?? new URL('https://latewatchdefense.com');
 const canonical = new URL(canonicalPath, site).href;
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const cramCurrent = currentPath === '/cram-sheets';
@@ -40,7 +40,6 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="noindex" />
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#06122A" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
