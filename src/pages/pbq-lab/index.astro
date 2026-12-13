@@ -1,0 +1,141 @@
+---
+import { Picture } from 'astro:assets';
+import Lab from '../../layouts/Lab.astro';
+import HubStatus from '../../components/pbq/HubStatus';
+import { loadDrills } from '../../lib/pbq/catalog';
+import { INDEPENDENT_NOTICE, ORIGINAL_NOTICE, STUDY_PACK_URL } from '../../lib/links';
+import hero from '../../assets/brand/hero-cram-sheets-2400x640.webp';
+import studyPackCover from '../../assets/study-pack-cover.jpg';
+
+const drills = loadDrills();
+const title = 'Interactive Security+ PBQ Lab — Late Watch Defense™';
+const description =
+  'Four original Late Watch Defense™ practice drills for firewalls, logs, vulnerability triage, and infected-host timelines. Study in the browser. No account.';
+---
+
+<Lab title={title} description={description} canonicalPath="/pbq-lab/">
+  <section class="lab-hero" aria-labelledby="lab-heading">
+    <img
+      class="lab-hero-art"
+      src={hero.src}
+      alt=""
+      width={hero.width}
+      height={hero.height}
+      decoding="async"
+      fetchpriority="high"
+    />
+    <div class="wrap">
+      <h1 id="lab-heading">Interactive Security+ <span>PBQ Lab</span></h1>
+      <p class="lab-lede">
+        Place the appliances, read the logs, and grade the drill in this browser. Four original practice
+        labs, a 5-minute readiness quiz, and a 90-minute SY0-701 practice exam.
+      </p>
+      <ul class="lab-telemetry" aria-label="Lab snapshot">
+        <li>4 playable drills</li>
+        <li>5-minute readiness quiz</li>
+        <li>90-minute practice exam</li>
+        <li>Scores stay on this device</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap lab-section" aria-labelledby="exam-cta-heading">
+    <div class="cta-grid">
+      <a class="exam-cta" href="/pbq-lab/exam/">
+        <p class="kicker">Practice exam</p>
+        <h2 id="exam-cta-heading">90-Minute SY0-701 Practice Exam</h2>
+        <p>80 questions: the four interactive drills up front, then 76 original scenario questions across all five domains.</p>
+        <span class="cta-go">Start the practice exam →</span>
+      </a>
+      <div class="exam-cta readiness-cta">
+        <div class="lab-card-top">
+          <p class="kicker">Readiness quiz</p>
+          <p class="status-pill" data-pbq-status="readiness" data-testid="status-readiness">Not Started</p>
+        </div>
+        <h2 id="readiness-cta-heading">5-Minute SY0-701 Readiness Quiz</h2>
+        <p>15 original scenarios, three for each domain. Untimed, or a 5:00 sprint. Your best score stays on this device.</p>
+        <a class="cta-go" href="/pbq-lab/readiness/">Start the 5-minute quiz →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap lab-section" aria-labelledby="drills-heading">
+    <h2 id="drills-heading">Drills</h2>
+    <HubStatus client:load slugs={[...drills.map((drill) => drill.slug), 'readiness']} />
+    <ol class="lab-grid">
+      {
+        drills.map((drill, index) => (
+          <li class={`lab-card lab-card-${drill.accent}`}>
+            <div class="lab-card-top">
+              <p class="lab-id">
+                <span class="lab-num">{String(index + 1).padStart(2, '0')}</span>
+                {drill.code}
+              </p>
+              <p class="status-pill" data-pbq-status={drill.slug} data-testid={`status-${drill.slug}`}>
+                Not Started
+              </p>
+            </div>
+            <ul class="lab-exams" aria-label={`Exams for ${drill.code}`}>
+              {drill.exams.map((exam) => (
+                <li>{exam}</li>
+              ))}
+            </ul>
+            <p class="template-badge">{drill.template}</p>
+            <h3>{drill.title}</h3>
+            <p>{drill.summary}</p>
+            <p class="minutes">{drill.minutes} min</p>
+            <div class="lab-actions">
+              <a class="lab-btn lab-btn-primary" href={`/pbq-lab/${drill.slug}/`}>
+                Open drill
+              </a>
+              <a class="text-link" href={`/dl/${drill.slug}`}>
+                Download PDF
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="wrap lab-section">
+    <p>
+      <a href="/cram-sheets/">Back to the cram sheets</a>
+    </p>
+  </section>
+
+  <section class="wrap lab-section" aria-labelledby="pack-heading">
+    <div class="pack-card">
+      <div class="pack-cover">
+        <Picture
+          src={studyPackCover}
+          formats={['avif', 'webp']}
+          fallbackFormat="jpg"
+          widths={[280, 420]}
+          sizes="9rem"
+          alt="Cover of the Late Watch Security Fundamentals Study Pack"
+          quality={64}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div>
+        <p class="kicker">Study pack</p>
+        <h2 id="pack-heading">Late Watch Security Fundamentals Study Pack (Kindle)</h2>
+        <p>
+          Short study sheets for all five SY0-801 domains, with comparison tables, a ports reference, and a
+          study planner. A review beside a full course.
+        </p>
+        <a class="lab-btn lab-btn-primary" href={STUDY_PACK_URL} target="_blank" rel="noopener noreferrer">
+          View Study Pack on Amazon<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap lab-notices" aria-labelledby="notices-heading">
+    <h2 id="notices-heading">Notices</h2>
+    <p>{INDEPENDENT_NOTICE}</p>
+    <p>{ORIGINAL_NOTICE}</p>
+  </section>
+</Lab>

@@ -130,6 +130,10 @@ const highlights = [
                       Open Drive folder
                       <span class="visually-hidden"> for {sheet.code} (opens in a new tab)</span>
                     </a>
+                    <a class="cs-lab" href={`/pbq-lab/${sheet.slug}/`}>
+                      Try Interactive PBQ <span aria-hidden="true">→</span>
+                      <span class="visually-hidden"> for {sheet.code}</span>
+                    </a>
                   </div>
                 </div>
               </li>
@@ -550,6 +554,29 @@ const highlights = [
   }
 
   .cs-folder:hover {
+    color: var(--amber);
+    text-decoration-color: var(--amber);
+  }
+
+  .cs-lab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: 0.2rem 0.5rem;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: underline;
+    text-decoration-color: var(--amber);
+    text-underline-offset: 0.28em;
+  }
+
+  .cs-lab:hover {
     color: var(--amber);
     text-decoration-color: var(--amber);
   }

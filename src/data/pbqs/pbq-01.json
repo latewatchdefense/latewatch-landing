@@ -1,0 +1,236 @@
+{
+  "slug": "pbq-01",
+  "code": "PBQ-01",
+  "title": "Firewalls, ACLs & Network Diagrams",
+  "summary": "Place the zone appliances, then fix rule order and the port traps for WEB-01, FILE-01, LOG-01, DIR-01, and MAIL-IN.",
+  "exams": ["SY0-701", "SY0-801"],
+  "minutes": 18,
+  "timedSeconds": 1080,
+  "accent": "sky",
+  "template": "Zone + ACL",
+  "scenario": "Original practice lab. Internet clients use 198.51.100.0/24. The screened subnet is 203.0.113.0/24. Internal users are 192.168.10.0/24, servers are 192.168.20.0/24, and admins are 192.168.99.0/24. Read top to bottom, the way the firewall does.",
+  "parts": [
+    {
+      "id": "placement",
+      "type": "zone-placement",
+      "domain": "D3",
+      "title": "Part A — Network zone and appliance placement",
+      "instructions": "Place each device once. A compromised web server must still cross FW-INT before it can reach the database. A tap IDS can alert. It cannot block.",
+      "zones": [
+        { "id": "internet-edge", "label": "Internet edge", "detail": "Between the internet (198.51.100.0/24) and everything else" },
+        { "id": "inline-path", "label": "Inline path", "detail": "In the traffic path, right behind the border firewall, so it can block" },
+        { "id": "dmz", "label": "Screened subnet / DMZ", "detail": "203.0.113.0/24. Internet-facing servers live here" },
+        { "id": "internal-firewall", "label": "DMZ to internal boundary", "detail": "Between the screened subnet and the internal network" },
+        { "id": "internal-servers", "label": "Internal server tier", "detail": "192.168.20.0/24. Reachable only through the internal firewall" },
+        { "id": "internal-admin", "label": "Internal admin segment", "detail": "192.168.99.0/24. Admins land here first" },
+        { "id": "tap", "label": "Tap / monitor port", "detail": "A copy of traffic off the internal switch. Alerts only" }
+      ],
+      "items": [
+        {
+          "id": "fw-edge",
+          "label": "FW-EDGE",
+          "detail": "Border firewall",
+          "answer": "internet-edge",
+          "why": "The border firewall is the first filter on inbound and outbound traffic.",
+          "trap": "putting the border firewall inside the server tier, so the internet reaches the DMZ with no first filter."
+        },
+        {
+          "id": "ips-01",
+          "label": "IPS-01",
+          "detail": "Inline IPS",
+          "answer": "inline-path",
+          "why": "Inline means it sits in the path and can drop a packet. Place it right behind FW-EDGE.",
+          "trap": "parking the IPS on a tap and still expecting it to block. A tap only sees a copy."
+        },
+        {
+          "id": "web-01",
+          "label": "WEB-01",
+          "detail": "DMZ web server 203.0.113.10",
+          "answer": "dmz",
+          "why": "WEB-01 is internet-facing, so it belongs in the screened subnet. A compromise should not land on the internal LAN.",
+          "trap": "sitting the public web server on the internal server tier next to the database."
+        },
+        {
+          "id": "mail-01",
+          "label": "MAIL-01",
+          "detail": "DMZ mail server 203.0.113.25",
+          "answer": "dmz",
+          "why": "MAIL-01 is also internet-facing. It shares the screened subnet with WEB-01.",
+          "trap": "treating public mail like an internal-only server and hiding it behind FW-INT with no DMZ."
+        },
+        {
+          "id": "fw-int",
+          "label": "FW-INT",
+          "detail": "Internal firewall",
+          "answer": "internal-firewall",
+          "why": "Traffic between the screened subnet and the internal network goes through this firewall so policy can still apply.",
+          "trap": "using one flat network and calling the border firewall enough."
+        },
+        {
+          "id": "db-01",
+          "label": "DB-01",
+          "detail": "Internal database 192.168.20.30",
+          "answer": "internal-servers",
+          "why": "The database holds data and should be reachable only through FW-INT.",
+          "trap": "dropping DB-01 in the DMZ because the web server needs it. That skips the internal firewall."
+        },
+        {
+          "id": "jump-01",
+          "label": "JUMP-01",
+          "detail": "Jump host 192.168.99.5",
+          "answer": "internal-admin",
+          "why": "Admins land on the jump host in the admin segment. They do not come straight in from an untrusted zone.",
+          "trap": "putting the jump host in the DMZ, which makes the admin foothold internet-adjacent."
+        },
+        {
+          "id": "ids-01",
+          "label": "IDS-01",
+          "detail": "Tap IDS",
+          "answer": "tap",
+          "why": "IDS-01 watches a copy on a tap or monitor port and alerts. It is not in the forwarding path.",
+          "trap": "placing a passive IDS inline and expecting it to drop packets. Exam clues for IDS are tap, monitor, passive, and alert."
+        }
+      ]
+    },
+    {
+      "id": "acl",
+      "type": "acl-builder",
+      "domain": "D3",
+      "title": "Part B — Firewall ACL rule order and port/protocol builder",
+      "instructions": "The table starts broken, on purpose. Goal for WEB-01 (203.0.113.10): HTTPS from anywhere, SSH only from the admin subnet 192.168.99.0/24, and nothing else. Then fill the port tray. Top-down, first match. Implicit deny ends the list.",
+      "goal": "HTTPS from anywhere to 203.0.113.10. SSH only from 192.168.99.0/24 to 203.0.113.10. Everything else is denied.",
+      "fields": {
+        "action": ["ALLOW", "DENY"],
+        "proto": ["TCP", "UDP", "IP"],
+        "source": ["ANY", "192.168.99.0/24", "192.168.10.0/24", "192.168.20.0/24", "198.51.100.0/24"],
+        "destination": ["ANY", "203.0.113.10", "192.168.20.15", "192.168.20.50", "192.168.20.10", "192.168.20.25"],
+        "port": ["ANY", "443", "22", "80", "23", "21", "514", "389", "636", "143", "993", "115"]
+      },
+      "startRules": [
+        { "id": "r1", "action": "ALLOW", "proto": "TCP", "source": "ANY", "destination": "ANY", "port": "ANY" },
+        { "id": "r2", "action": "ALLOW", "proto": "TCP", "source": "ANY", "destination": "203.0.113.10", "port": "443" },
+        { "id": "r3", "action": "DENY", "proto": "TCP", "source": "ANY", "destination": "203.0.113.10", "port": "22" },
+        { "id": "r4", "action": "ALLOW", "proto": "TCP", "source": "192.168.99.0/24", "destination": "203.0.113.10", "port": "22" }
+      ],
+      "cases": [
+        {
+          "id": "https",
+          "label": "HTTPS from 198.51.100.50 to WEB-01 port 443",
+          "proto": "TCP",
+          "source": "198.51.100.50",
+          "destination": "203.0.113.10",
+          "port": "443",
+          "expect": "ALLOW",
+          "why": "The goal allows HTTPS from anywhere. A specific TCP 443 allow to 203.0.113.10 has to be reachable.",
+          "trap": "leaving ALLOW ANY to ANY any port at the top. Later rules never run, even when this one packet happens to be allowed."
+        },
+        {
+          "id": "admin-ssh",
+          "label": "SSH from 192.168.99.5 to WEB-01 port 22",
+          "proto": "TCP",
+          "source": "192.168.99.5",
+          "destination": "203.0.113.10",
+          "port": "22",
+          "expect": "ALLOW",
+          "why": "Admin SSH is the narrow allow. It has to sit above any deny that would also match that admin packet.",
+          "trap": "a DENY SSH from ANY above the admin allow. Admin SSH matches the deny first, and the allow is dead code."
+        },
+        {
+          "id": "internet-ssh",
+          "label": "SSH from 198.51.100.50 to WEB-01 port 22",
+          "proto": "TCP",
+          "source": "198.51.100.50",
+          "destination": "203.0.113.10",
+          "port": "22",
+          "expect": "DENY",
+          "why": "SSH from the internet is not the admin subnet. It should miss the admin allow and hit the implicit deny.",
+          "trap": "the broad ALLOW ANY at the top. An SSH attempt from the internet is allowed before any later deny is seen."
+        },
+        {
+          "id": "telnet",
+          "label": "Telnet from 198.51.100.50 to WEB-01 port 23",
+          "proto": "TCP",
+          "source": "198.51.100.50",
+          "destination": "203.0.113.10",
+          "port": "23",
+          "expect": "DENY",
+          "why": "Telnet is not in the goal. Cleartext remote login stays denied.",
+          "trap": "an ANY port on an allow. Specific rules first. The permissive rule, if you need one at all, goes last."
+        },
+        {
+          "id": "http",
+          "label": "HTTP from 192.168.10.20 to WEB-01 port 80",
+          "proto": "TCP",
+          "source": "192.168.10.20",
+          "destination": "203.0.113.10",
+          "port": "80",
+          "expect": "DENY",
+          "why": "Only 443, and admin SSH, are permitted. Port 80 falls through to implicit deny.",
+          "trap": "writing a deny for every port you dislike. The implicit deny already covers the rest. A deny-all above the allows would also block the traffic you meant to permit."
+        }
+      ],
+      "portRows": [
+        {
+          "id": "sftp",
+          "source": "192.168.99.0/24 admins",
+          "destination": "192.168.20.15 FILE-01",
+          "requirement": "Secure file transfer",
+          "options": [
+            { "id": "tcp-22", "text": "TCP/22" },
+            { "id": "tcp-21", "text": "TCP/21" },
+            { "id": "tcp-115", "text": "TCP/115" },
+            { "id": "tcp-23", "text": "TCP/23" }
+          ],
+          "answer": "tcp-22",
+          "why": "SFTP is the SSH File Transfer Protocol and runs over SSH, TCP 22.",
+          "trap": "IANA port 115 is Simple File Transfer Protocol, a different historic protocol. FTP 21 is cleartext. Telnet 23 is never the secure choice."
+        },
+        {
+          "id": "syslog",
+          "source": "192.168.20.0/24 servers",
+          "destination": "192.168.20.50 LOG-01",
+          "requirement": "Standard syslog",
+          "options": [
+            { "id": "udp-514", "text": "UDP/514" },
+            { "id": "tcp-514", "text": "TCP/514" },
+            { "id": "tcp-6514", "text": "TCP/6514" },
+            { "id": "tcp-22", "text": "TCP/22" }
+          ],
+          "answer": "udp-514",
+          "why": "Standard syslog is UDP 514. Encrypted log forwarding would be TCP 6514, and this row does not ask for that.",
+          "trap": "TCP 514 is shell (rsh), not syslog."
+        },
+        {
+          "id": "ldaps",
+          "source": "192.168.20.0/24 apps",
+          "destination": "192.168.20.10 DIR-01",
+          "requirement": "Encrypted directory lookups",
+          "options": [
+            { "id": "tcp-636", "text": "TCP/636" },
+            { "id": "tcp-389", "text": "TCP/389" },
+            { "id": "tcp-993", "text": "TCP/993" },
+            { "id": "udp-514", "text": "UDP/514" }
+          ],
+          "answer": "tcp-636",
+          "why": "Encrypted directory lookups are LDAPS, TCP 636.",
+          "trap": "LDAP 389 is cleartext."
+        },
+        {
+          "id": "imaps",
+          "source": "192.168.10.0/24 users",
+          "destination": "192.168.20.25 MAIL-IN",
+          "requirement": "Encrypted mail retrieval",
+          "options": [
+            { "id": "tcp-993", "text": "TCP/993" },
+            { "id": "tcp-143", "text": "TCP/143" },
+            { "id": "tcp-995", "text": "TCP/995" },
+            { "id": "tcp-110", "text": "TCP/110" }
+          ],
+          "answer": "tcp-993",
+          "why": "The keyed answer for this row is IMAPS, TCP 993.",
+          "trap": "IMAP 143 is cleartext. POP3S 995 is encrypted too, but it is not the answer key for this row."
+        }
+      ]
+    }
+  ]
+}
