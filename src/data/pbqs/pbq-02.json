@@ -1,0 +1,209 @@
+{
+  "slug": "pbq-02",
+  "code": "PBQ-02",
+  "title": "Log Analysis, SIEM Alerts & Attack Identification",
+  "summary": "Count, compare, and connect three original log boards: a web access log, a Windows Security log, and a four-source SIEM timeline.",
+  "exams": ["SY0-701", "SY0-801"],
+  "minutes": 15,
+  "timedSeconds": 900,
+  "accent": "violet",
+  "template": "SIEM triage",
+  "scenario": "Original practice lab for shop.example.com, WS-ACCT-07.example.org, and LAPTOP-FIN-03. Addresses are documentation ranges only. Count, compare, then connect the sources on one clock.",
+  "parts": [
+    {
+      "id": "web",
+      "type": "triage",
+      "domain": "D4",
+      "title": "Practice 1 — Read the web access log",
+      "instructions": "shop.example.com logged these lines. Which address stands out, what is it trying, and do the status codes say it worked?",
+      "layout": "logs",
+      "evidence": [
+        { "id": "w1", "tag": "Normal", "text": "198.51.100.14 - - [12/Dec/2026:21:03:52 -0500] \"GET /products?id=1042 HTTP/1.1\" 200 5120" },
+        { "id": "w2", "tag": "Normal", "text": "198.51.100.22 - - [12/Dec/2026:21:03:58 -0500] \"GET /img/logo.png HTTP/1.1\" 304 0" },
+        { "id": "w3", "tag": "Suspicious", "text": "203.0.113.45 - - [12/Dec/2026:21:04:11 -0500] \"GET /products?id=<INJECTION-STYLE-INPUT> HTTP/1.1\" 500 512" },
+        { "id": "w4", "tag": "Suspicious", "text": "203.0.113.45 - - [12/Dec/2026:21:04:13 -0500] \"GET /download?file=<TRAVERSAL-STYLE-SEQUENCE> HTTP/1.1\" 403 199" },
+        { "id": "w5", "tag": "Suspicious", "text": "203.0.113.45 - - [12/Dec/2026:21:04:14 -0500] \"GET /old-admin HTTP/1.1\" 404 196" },
+        { "id": "w6", "tag": "Normal", "text": "198.51.100.31 - - [12/Dec/2026:21:04:20 -0500] \"GET /cart HTTP/1.1\" 200 2048" }
+      ],
+      "prompts": [
+        {
+          "id": "who",
+          "label": "Which address stands out?",
+          "options": [
+            { "id": "odd", "text": "203.0.113.45" },
+            { "id": "a", "text": "198.51.100.14" },
+            { "id": "b", "text": "198.51.100.22" },
+            { "id": "c", "text": "198.51.100.31" }
+          ],
+          "answer": "odd",
+          "why": "203.0.113.45 sends three unusual requests in three seconds. The 198.51.100.x clients load normal pages.",
+          "trap": "counting ordinary 200s as the attack. Count the odd requests, not the popular pages."
+        },
+        {
+          "id": "attack",
+          "label": "Attack type",
+          "options": [
+            { "id": "inj", "text": "Injection-style input and directory traversal" },
+            { "id": "brute", "text": "Brute force" },
+            { "id": "spray", "text": "Password spraying" },
+            { "id": "stuff", "text": "Credential stuffing" }
+          ],
+          "answer": "inj",
+          "why": "The products request carries injection-style input. The download request carries a traversal-style sequence. Both come from one source.",
+          "trap": "calling it credential stuffing because a status code changed. Stuffing replays stolen pairs. This log is about the request content."
+        },
+        {
+          "id": "worked",
+          "label": "Do the status codes say it worked?",
+          "options": [
+            { "id": "no", "text": "No. 500 means the app hit an unexpected condition. 403 and 404 refused the other two." },
+            { "id": "yes500", "text": "Yes. The 500 proves the injection succeeded." },
+            { "id": "yes404", "text": "Yes. The 404 proves /old-admin exists and is safe to ignore." },
+            { "id": "yes403", "text": "Yes. The 403 means the file was downloaded." }
+          ],
+          "answer": "no",
+          "why": "500 is a hint the app mishandled the input, not proof of success. 403 was understood and refused. 404 was not found. None of those is a win, and none means you are safe.",
+          "trap": "treating the 500 as proof the attack worked, or the 404 as proof of safety."
+        },
+        {
+          "id": "fix",
+          "label": "Primary remediation",
+          "options": [
+            { "id": "fix", "text": "Block or rate-limit 203.0.113.45, add a WAF rule, then input validation and parameterized queries. Keep the log." },
+            { "id": "forever", "text": "Block only 203.0.113.45 forever and close the ticket." },
+            { "id": "reboot", "text": "Reboot the web server to clear the 500." },
+            { "id": "off", "text": "Turn the access log off so the noise stops." }
+          ],
+          "answer": "fix",
+          "why": "Contain it at the edge and fix the root cause. The same pattern from a new address, such as 198.51.100.77, still reaches a flawed app.",
+          "trap": "blocking one address forever and calling the app fixed."
+        }
+      ]
+    },
+    {
+      "id": "auth",
+      "type": "triage",
+      "domain": "D4",
+      "title": "Practice 2 — Brute force, spraying, or stuffing?",
+      "instructions": "Windows Security log from WS-ACCT-07.example.org. Which pattern is which, and which later event is the real alarm?",
+      "layout": "logs",
+      "evidence": [
+        { "id": "a1", "tag": "Auth", "text": "21:20:00 to 21:24:30 | 4625 x 312 | TargetUserName=svc-backup | Status=0xC000006A | SourceNetworkAddress=192.0.2.41" },
+        { "id": "a2", "tag": "Auth", "text": "21:24:31 | 4740 | svc-backup locked out | Caller Computer Name=WS-ACCT-07" },
+        { "id": "a3", "tag": "Auth", "text": "21:30:02 to 21:31:10 | 4625 x 1 or 2 each | TargetUserName=alice, bob, carol, erin, frank, grace (40 accounts) | Status=0xC000006A | SourceNetworkAddress=192.0.2.77" },
+        { "id": "a4", "tag": "Alarm", "text": "21:31:15 | 4624 | TargetUserName=erin | Logon Type 3 (Network) | SourceNetworkAddress=192.0.2.77" },
+        { "id": "a5", "tag": "Alarm", "text": "21:31:16 | 4672 | erin | Special privileges assigned to new logon" },
+        { "id": "a6", "tag": "Alarm", "text": "21:33:40 | 4720 | erin created user account helpdesk-tmp" }
+      ],
+      "prompts": [
+        {
+          "id": "x",
+          "label": "Pattern X (192.0.2.41, one account, 312 failures, then 4740)",
+          "options": [
+            { "id": "brute", "text": "Brute force" },
+            { "id": "spray", "text": "Password spraying" },
+            { "id": "stuff", "text": "Credential stuffing" },
+            { "id": "enum", "text": "User enumeration" }
+          ],
+          "answer": "brute",
+          "why": "One account, many guesses, then a lockout. One door, many keys.",
+          "trap": "calling it spraying because the status is 0xC000006A. That status is a bad password. Spraying is many accounts."
+        },
+        {
+          "id": "y",
+          "label": "Pattern Y (192.0.2.77, 40 accounts, one or two failures each, no lockout)",
+          "options": [
+            { "id": "spray", "text": "Password spraying" },
+            { "id": "brute", "text": "Brute force" },
+            { "id": "tamper", "text": "Log tampering" },
+            { "id": "c2", "text": "C2 beaconing" }
+          ],
+          "answer": "spray",
+          "why": "Many accounts, one or two failures each, kept under the lockout threshold on purpose. One key, many doors.",
+          "trap": "no lockouts, no attack. Spraying is built to avoid 4740."
+        },
+        {
+          "id": "alarm",
+          "label": "Which later event is the real alarm?",
+          "options": [
+            { "id": "chain", "text": "4624 success for erin, then 4672 special privileges, then 4720 helpdesk-tmp" },
+            { "id": "lock", "text": "The 4740 lockout of svc-backup, and nothing after it" },
+            { "id": "fail", "text": "The 4625 failures, because no success matters" },
+            { "id": "clear", "text": "Event 1102, because the log looks busy" }
+          ],
+          "answer": "chain",
+          "why": "A success from the spraying address, admin-level privileges, then a new account is the intrusion.",
+          "trap": "stopping at the lockout, or unlocking svc-backup before checking who got in afterward."
+        },
+        {
+          "id": "contain",
+          "label": "Primary containment",
+          "options": [
+            { "id": "contain", "text": "Contain erin's account and sessions, reset credentials, preserve evidence of helpdesk-tmp, and enforce MFA" },
+            { "id": "unlock", "text": "Unlock svc-backup first so the backup job can run" },
+            { "id": "clear", "text": "Clear the Security log to reduce noise" },
+            { "id": "off", "text": "Disable lockouts so users are not inconvenienced" }
+          ],
+          "answer": "contain",
+          "why": "The success, the privileges, and the new account are the incident. Keep helpdesk-tmp as evidence.",
+          "trap": "unlocking the noisy account first and never learning which login succeeded. Clearing logs looks like tampering."
+        }
+      ]
+    },
+    {
+      "id": "siem",
+      "type": "triage",
+      "domain": "D4",
+      "title": "Practice 3 — Correlate the SIEM alert",
+      "instructions": "Four events, a few minutes apart. What is the first containment step, and what evidence do you lose if you pick wrong?",
+      "layout": "logs",
+      "evidence": [
+        { "id": "s1", "tag": "EDR", "text": "22:10:02 | EDR | LAPTOP-FIN-03 (198.51.100.20) | Unsigned process started from a user temp folder" },
+        { "id": "s2", "tag": "DNS", "text": "22:10:30 to 22:18:30 | DNS | LAPTOP-FIN-03 to rare, newly seen subdomains of updates.example.org, about every 60 s (example interval, not a rule)" },
+        { "id": "s3", "tag": "Firewall", "text": "22:10:31 to 22:18:31 | Firewall | LAPTOP-FIN-03 to 203.0.113.90:443, small outbound HTTPS check-ins, then one large upload at 22:19:05" },
+        { "id": "s4", "tag": "Auth", "text": "22:21:12 | Auth | FILE-SRV-02 (198.51.100.30) | Unexpected remote-service logon from LAPTOP-FIN-03" }
+      ],
+      "prompts": [
+        {
+          "id": "tie",
+          "label": "What ties the alerts together?",
+          "options": [
+            { "id": "host", "text": "LAPTOP-FIN-03 on one clock" },
+            { "id": "file", "text": "FILE-SRV-02 started the unsigned process" },
+            { "id": "split", "text": "Four sources means four unrelated incidents" },
+            { "id": "upload", "text": "The upload is unrelated to the DNS queries" }
+          ],
+          "answer": "host",
+          "why": "One host ties EDR, DNS, the firewall, and the later logon. Synced clocks make the timeline valid.",
+          "trap": "closing each source as its own ticket and missing the chain."
+        },
+        {
+          "id": "what",
+          "label": "What is the activity?",
+          "options": [
+            { "id": "c2", "text": "Possible C2 beaconing, possible exfiltration, and possible lateral movement" },
+            { "id": "spray", "text": "Password spraying against FILE-SRV-02" },
+            { "id": "trav", "text": "Directory traversal on the laptop" },
+            { "id": "ok", "text": "Normal HTTPS, because the port is 443" }
+          ],
+          "answer": "c2",
+          "why": "Steady small check-ins to rare new subdomains, one large upload, then an unexpected logon to FILE-SRV-02.",
+          "trap": "calling the beacon normal HTTPS because the port is 443. Read the rhythm and the rare names."
+        },
+        {
+          "id": "first",
+          "label": "First containment step",
+          "options": [
+            { "id": "isolate", "text": "Isolate LAPTOP-FIN-03, keep it powered on, preserve volatile data, and follow the IR plan" },
+            { "id": "reboot", "text": "Reboot LAPTOP-FIN-03 to stop the process" },
+            { "id": "clear", "text": "Clear the logs so the noise stops" },
+            { "id": "wipe", "text": "Shut down and reimage before anyone collects memory" }
+          ],
+          "answer": "isolate",
+          "why": "Quarantine the host while it stays powered on so memory and live connections survive. Then scope FILE-SRV-02.",
+          "trap": "rebooting or wiping first. RAM evidence is gone. Clearing logs writes an audit-clear event and looks like attacker tampering."
+        }
+      ]
+    }
+  ]
+}

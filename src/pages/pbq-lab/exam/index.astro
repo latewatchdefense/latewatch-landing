@@ -1,0 +1,43 @@
+---
+import Lab from '../../../layouts/Lab.astro';
+import ExamApp from '../../../components/exam/ExamApp';
+import exam from '../../../data/exams/sy0-701-practice-1.json';
+import { validateExam } from '../../../lib/exam/grade';
+import type { PracticeExam } from '../../../lib/exam/types';
+import { loadDrills } from '../../../lib/pbq/catalog';
+import { INDEPENDENT_NOTICE, ORIGINAL_NOTICE, STUDY_PACK_URL } from '../../../lib/links';
+
+const drills = loadDrills();
+const practice = exam as PracticeExam;
+validateExam(practice, drills);
+
+const title = '90-Minute SY0-701 Practice Exam — Late Watch Defense™';
+const description =
+  'An 80-question Late Watch Defense™ practice exam: four interactive PBQs and 76 original scenario questions across the five SY0-701 domains.';
+---
+
+<Lab title={title} description={description} canonicalPath="/pbq-lab/exam/">
+  <article class="wrap drill-page">
+    <p class="kicker">Practice exam</p>
+    <h1>90-Minute SY0-701 Practice Exam</h1>
+    <p class="lab-lede">
+      Questions 1 through 4 are the interactive drills. Questions 5 through 80 are original scenarios. Flag
+      anything you want to revisit. A refresh keeps this attempt on this device.
+    </p>
+    <p class="notice">{INDEPENDENT_NOTICE}</p>
+    <p class="notice">{ORIGINAL_NOTICE}</p>
+    <noscript>
+      <p>The exam runs in your browser. Enable JavaScript to start the timer and submit it.</p>
+    </noscript>
+    <ExamApp client:load exam={practice} drills={drills} />
+    <p>
+      <a href="/pbq-lab/">Back to the lab</a>
+      {' · '}
+      <a href="/cram-sheets/">Cram sheets</a>
+      {' · '}
+      <a href={STUDY_PACK_URL} target="_blank" rel="noopener noreferrer">
+        View Study Pack on Amazon<span class="visually-hidden"> (opens in a new tab)</span>
+      </a>
+    </p>
+  </article>
+</Lab>

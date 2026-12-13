@@ -1,0 +1,269 @@
+{
+  "slug": "pbq-03",
+  "code": "PBQ-03",
+  "title": "Vulnerability Scan Triage & Incident Response",
+  "summary": "Rank five scan findings by exposure instead of score, pick the containment step, and order volatile evidence.",
+  "exams": ["SY0-701", "SY0-801"],
+  "minutes": 15,
+  "timedSeconds": 900,
+  "accent": "emerald",
+  "template": "Scan + IR",
+  "scenario": "Original practice lab. Scores marked example are not a real CVSS vector. No CVE identifiers. Exposure, active exploitation, and whether you can patch decide the order.",
+  "parts": [
+    {
+      "id": "findings",
+      "type": "triage",
+      "domain": "D4",
+      "title": "Practice 1 — Triage the scan",
+      "instructions": "One maintenance window, five lab hosts. What goes first, which result might be wrong, and what do you do with the box you cannot patch?",
+      "layout": "findings",
+      "evidence": [
+        { "id": "fa", "tag": "Internet-facing", "text": "Finding A | WEB-01 www.example.com 203.0.113.10 | Internet-facing | Critical, CVSS v3.1 base 8.1 (example) | ON CISA KEV: YES | EPSS 0.91 (example) | Patch available" },
+        { "id": "fb", "tag": "Internal", "text": "Finding B | FILE-SRV-01 198.51.100.20 | Internal | Critical, CVSS v3.1 base 9.8 (example) | KEV: NO | EPSS 0.02 (example) | Detected from version banner only, non-credentialed" },
+        { "id": "fc", "tag": "Internal", "text": "Finding C | CTRL-EOL-01 198.51.100.30 | Internal plant network | High, CVSS v3.1 base 7.5 (example) | Vendor end-of-life: NO PATCH" },
+        { "id": "fd", "tag": "Workstation", "text": "Finding D | ws-014.example.org 198.51.100.40 | Workstation | 0 findings | Scan type: non-credentialed" },
+        { "id": "fe", "tag": "Printer", "text": "Finding E | PRN-03 198.51.100.50 | Internal printer | Low, informational (example)" }
+      ],
+      "prompts": [
+        {
+          "id": "pa",
+          "label": "Finding A remediation",
+          "options": [
+            { "id": "first", "text": "Remediate first. It is internet-facing and on the KEV catalog." },
+            { "id": "confirm", "text": "Confirm with a credentialed check before acting." },
+            { "id": "comp", "text": "Compensating control: segment or isolate, and plan replacement." },
+            { "id": "routine", "text": "Schedule it in the routine cycle." }
+          ],
+          "answer": "first",
+          "why": "Internet-facing plus reliable evidence of active exploitation outranks a higher score on an internal host.",
+          "trap": "sorting strictly by the 9.8 score and doing Finding B first."
+        },
+        {
+          "id": "pb",
+          "label": "Finding B remediation",
+          "options": [
+            { "id": "confirm", "text": "Confirm with a credentialed check. Banner-only detection may be a false positive." },
+            { "id": "first", "text": "Remediate first because 9.8 is the highest score." },
+            { "id": "comp", "text": "Nothing to do. There is no KEV entry." },
+            { "id": "routine", "text": "Accept it because the scanner could not log in." }
+          ],
+          "answer": "confirm",
+          "why": "A non-credentialed banner hit can be wrong. Confirm it before you spend the window.",
+          "trap": "treating a version banner as a confirmed vulnerability."
+        },
+        {
+          "id": "pc",
+          "label": "Finding C remediation",
+          "options": [
+            { "id": "comp", "text": "Compensating control: segment or isolate, restrict access, and plan replacement." },
+            { "id": "nothing", "text": "Nothing to do, because there is no patch." },
+            { "id": "first", "text": "Remediate first with a patch that does not exist." },
+            { "id": "routine", "text": "Leave it on the plant network until the next hardware cycle with no other control." }
+          ],
+          "answer": "comp",
+          "why": "No patch exists. Isolate it, restrict who can reach it, and plan the replacement.",
+          "trap": "treating no patch as nothing to do."
+        },
+        {
+          "id": "pd",
+          "label": "Finding D remediation",
+          "options": [
+            { "id": "rescan", "text": "Rescan with credentials. A clean non-credentialed scan may be a false negative." },
+            { "id": "close", "text": "Close the host. Zero findings means it is done." },
+            { "id": "first", "text": "Treat zero findings as the highest priority." },
+            { "id": "comp", "text": "Isolate it because the scan was quiet." }
+          ],
+          "answer": "rescan",
+          "why": "A network-only scan mainly sees open ports. The credentialed rescan in this lab finds a missing local patch.",
+          "trap": "trusting a scan that could not log in."
+        },
+        {
+          "id": "pe",
+          "label": "Finding E remediation",
+          "options": [
+            { "id": "routine", "text": "Schedule it in the routine cycle." },
+            { "id": "first", "text": "Drop everything else and patch the printer now." },
+            { "id": "comp", "text": "Isolate the printer as if it were on the KEV catalog." },
+            { "id": "ignore", "text": "Delete the finding so the report stays short." }
+          ],
+          "answer": "routine",
+          "why": "Low and informational, on an internal printer. Document it and take it in the normal cycle.",
+          "trap": "giving it the same window as the internet-facing KEV finding."
+        },
+        {
+          "id": "close",
+          "label": "What closes a ticket after a fix?",
+          "options": [
+            { "id": "rescan", "text": "A validation rescan" },
+            { "id": "exit", "text": "The installer's exit code alone" },
+            { "id": "same", "text": "Moving the ticket to Done the same day" },
+            { "id": "score", "text": "A lower score on a different host" }
+          ],
+          "answer": "rescan",
+          "why": "Rescan to verify, then close and report. A ticket is not closed until a rescan says the finding is gone.",
+          "trap": "closing it when the package installs, before anyone checks the host again."
+        }
+      ]
+    },
+    {
+      "id": "phase",
+      "type": "triage",
+      "domain": "D4",
+      "title": "Practice 2 — Pick the phase",
+      "instructions": "srv-app-02.example.org (192.0.2.50) makes small outbound check-ins to 203.0.113.77:443 every 60 seconds (example interval). Analysis is complete. The incident is confirmed.",
+      "layout": "logs",
+      "evidence": [
+        { "id": "p1", "tag": "Host", "text": "srv-app-02.example.org (192.0.2.50) to 203.0.113.77:443 about every 60 s. Analysis is done. Confirmed incident." }
+      ],
+      "prompts": [
+        {
+          "id": "which-phase",
+          "label": "Which phase are you in?",
+          "options": [
+            { "id": "contain", "text": "Containment" },
+            { "id": "prep", "text": "Preparation" },
+            { "id": "erad", "text": "Eradication" },
+            { "id": "lessons", "text": "Lessons learned" }
+          ],
+          "answer": "contain",
+          "why": "Detection and analysis are done. Next is containment: quarantine or isolate.",
+          "trap": "jumping to eradication, or to a restore, before the host is contained."
+        },
+        {
+          "id": "action",
+          "label": "Which option comes next?",
+          "options": [
+            { "id": "c", "text": "Isolate from the network, keep it powered on, and preserve evidence" },
+            { "id": "a", "text": "Reboot and re-image now" },
+            { "id": "b", "text": "Restore last night's backup" },
+            { "id": "d", "text": "Close the alert and watch" }
+          ],
+          "answer": "c",
+          "why": "Isolate, keep power on, preserve evidence, and follow the IR plan. Then eradicate the root cause, recover from a known-clean backup, monitor, and finish with lessons learned.",
+          "trap": "turn it off and on again, then restore before the hole is closed. The backup is right only after eradication. Rebooting destroys memory."
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "type": "triage",
+      "domain": "D4",
+      "title": "Practice 3 — Order the evidence",
+      "instructions": "srv-app-02 is isolated and still running. Order the six items from most volatile to least. Then name the paperwork that travels with every item.",
+      "layout": "findings",
+      "evidence": [
+        { "id": "o1", "tag": "Volatile", "text": "CPU registers and cache" },
+        { "id": "o2", "tag": "Volatile", "text": "Memory, routing table, and process table" },
+        { "id": "o3", "tag": "Volatile", "text": "Temporary file systems" },
+        { "id": "o4", "tag": "Disk", "text": "Disk" },
+        { "id": "o5", "tag": "Remote", "text": "Remote log server data" },
+        { "id": "o6", "tag": "Archive", "text": "Archived backup media" }
+      ],
+      "prompts": [
+        {
+          "id": "cpu",
+          "label": "CPU registers and cache",
+          "options": [
+            { "id": "1", "text": "1 — collect first" },
+            { "id": "2", "text": "2" },
+            { "id": "3", "text": "3" },
+            { "id": "4", "text": "4" },
+            { "id": "5", "text": "5" },
+            { "id": "6", "text": "6 — collect last" }
+          ],
+          "answer": "1",
+          "why": "Registers and cache fade first. Collect from the volatile toward the less volatile.",
+          "trap": "imaging the disk first because it feels like the real evidence."
+        },
+        {
+          "id": "mem",
+          "label": "Memory, routing table, and process table",
+          "options": [
+            { "id": "1", "text": "1 — collect first" },
+            { "id": "2", "text": "2" },
+            { "id": "3", "text": "3" },
+            { "id": "4", "text": "4" },
+            { "id": "5", "text": "5" },
+            { "id": "6", "text": "6 — collect last" }
+          ],
+          "answer": "2",
+          "why": "Memory, the routing table, and the process table come right after registers and cache.",
+          "trap": "shutting the host down to be safe before this capture. Power-off takes the memory with it."
+        },
+        {
+          "id": "temp",
+          "label": "Temporary file systems",
+          "options": [
+            { "id": "1", "text": "1 — collect first" },
+            { "id": "2", "text": "2" },
+            { "id": "3", "text": "3" },
+            { "id": "4", "text": "4" },
+            { "id": "5", "text": "5" },
+            { "id": "6", "text": "6 — collect last" }
+          ],
+          "answer": "3",
+          "why": "Temporary file systems are next, still ahead of the disk.",
+          "trap": "treating temp files as less urgent than the archive tapes."
+        },
+        {
+          "id": "disk",
+          "label": "Disk",
+          "options": [
+            { "id": "1", "text": "1 — collect first" },
+            { "id": "2", "text": "2" },
+            { "id": "3", "text": "3" },
+            { "id": "4", "text": "4" },
+            { "id": "5", "text": "5" },
+            { "id": "6", "text": "6 — collect last" }
+          ],
+          "answer": "4",
+          "why": "The disk is fourth. It waits until the more volatile items are collected.",
+          "trap": "starting with a disk image because it is the biggest artifact."
+        },
+        {
+          "id": "logs",
+          "label": "Remote log server data",
+          "options": [
+            { "id": "1", "text": "1 — collect first" },
+            { "id": "2", "text": "2" },
+            { "id": "3", "text": "3" },
+            { "id": "4", "text": "4" },
+            { "id": "5", "text": "5" },
+            { "id": "6", "text": "6 — collect last" }
+          ],
+          "answer": "5",
+          "why": "Remote logs are already off the host. They come after the disk and before the archives.",
+          "trap": "pulling the remote logs first and skipping memory because the SIEM already has a story."
+        },
+        {
+          "id": "archive",
+          "label": "Archived backup media",
+          "options": [
+            { "id": "1", "text": "1 — collect first" },
+            { "id": "2", "text": "2" },
+            { "id": "3", "text": "3" },
+            { "id": "4", "text": "4" },
+            { "id": "5", "text": "5" },
+            { "id": "6", "text": "6 — collect last" }
+          ],
+          "answer": "6",
+          "why": "Archived backup media is the least volatile of these six.",
+          "trap": "restoring the archive as the first collection step."
+        },
+        {
+          "id": "paper",
+          "label": "Paperwork that travels with every item",
+          "options": [
+            { "id": "chain", "text": "Chain of custody: where, when, and by whom it was found, handled, and transferred" },
+            { "id": "later", "text": "A label written the next day from memory" },
+            { "id": "mail", "text": "An unsigned email that says someone grabbed it" },
+            { "id": "shot", "text": "A screenshot with no timestamps" }
+          ],
+          "answer": "chain",
+          "why": "Record who had it, when, and how custody changed. Label the evidence at collection, not later.",
+          "trap": "labeling the bag later, after the handoffs are already fuzzy."
+        }
+      ]
+    }
+  ]
+}

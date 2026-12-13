@@ -1,0 +1,2165 @@
+{
+  "id": "sy0-701-practice-1",
+  "title": "90-Minute SY0-701 Practice Exam",
+  "minutes": 90,
+  "seconds": 5400,
+  "benchmark": 78,
+  "questions": [
+    {
+      "id": "q01",
+      "n": 1,
+      "kind": "pbq",
+      "slug": "pbq-01",
+      "stem": "Interactive drill. Place the zone appliances, then fix the WEB-01 rule order and the port tray. You can flag this question and come back."
+    },
+    {
+      "id": "q02",
+      "n": 2,
+      "kind": "pbq",
+      "slug": "pbq-02",
+      "stem": "Interactive drill. Read the web log, the Windows Security log, and the SIEM timeline, then choose the attack and the containment step."
+    },
+    {
+      "id": "q03",
+      "n": 3,
+      "kind": "pbq",
+      "slug": "pbq-03",
+      "stem": "Interactive drill. Triage the five scan findings, pick the incident-response step, and order the evidence from most volatile to least."
+    },
+    {
+      "id": "q04",
+      "n": 4,
+      "kind": "pbq",
+      "slug": "pbq-04",
+      "stem": "Interactive drill. Mark each host, match each attack to its fix, and restore the DNS records for portal.northstar-ops.example."
+    },
+    {
+      "id": "q05",
+      "n": 5,
+      "kind": "mcq",
+      "domain": "D1",
+      "stem": "A lobby camera records everyone who badges through a door after hours. The door itself still opens for any valid badge. Which control type is the camera?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Detective"
+        },
+        {
+          "id": "B",
+          "text": "Preventive"
+        },
+        {
+          "id": "C",
+          "text": "Corrective"
+        },
+        {
+          "id": "D",
+          "text": "Compensating"
+        }
+      ],
+      "answer": "A",
+      "why": "The camera records the event. It does not stop the entry.",
+      "trap": "A preventive control would keep the wrong person from opening the door. Recording is detection."
+    },
+    {
+      "id": "q06",
+      "n": 6,
+      "kind": "mcq",
+      "domain": "D1",
+      "stem": "A legacy billing app on billing.example.net cannot support MFA this quarter. Until it is replaced, access is limited to a jump host and extra logging is turned on. What kind of control is that arrangement?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Compensating"
+        },
+        {
+          "id": "B",
+          "text": "The risk is eliminated"
+        },
+        {
+          "id": "C",
+          "text": "Deterrent only, because a sign was updated"
+        },
+        {
+          "id": "D",
+          "text": "Corrective, because the app was rewritten"
+        }
+      ],
+      "answer": "A",
+      "why": "The missing MFA is not fixed. Another control reduces the exposure until the real fix exists.",
+      "trap": "A policy sentence that says \"use MFA\" does not compensate for an app that cannot do it."
+    },
+    {
+      "id": "q07",
+      "n": 7,
+      "kind": "mcq",
+      "domain": "D1",
+      "stem": "An analyst must confirm a firmware file from updates.example.com was not altered in transit. The publisher posted a SHA-256 digest beside the download. What should the analyst do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Compute a SHA-256 of the downloaded file and compare it to the published digest"
+        },
+        {
+          "id": "B",
+          "text": "Encrypt the file with AES and delete the digest"
+        },
+        {
+          "id": "C",
+          "text": "Base64-encode the file and store the encoding as proof"
+        },
+        {
+          "id": "D",
+          "text": "Zip the file with a shared password"
+        }
+      ],
+      "answer": "A",
+      "why": "A published hash is an integrity check. Matching digests means the bytes did not change.",
+      "trap": "Encryption protects confidentiality. It does not, by itself, prove you received the publisher's file."
+    },
+    {
+      "id": "q08",
+      "n": 8,
+      "kind": "mcq",
+      "domain": "D1",
+      "stem": "A contractor later denies approving a firewall change. The approval was a document signed with the contractor's private key, and the signature verifies. What does that signature provide?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Non-repudiation"
+        },
+        {
+          "id": "B",
+          "text": "Proof that everyone who knows the team passphrase approved it"
+        },
+        {
+          "id": "C",
+          "text": "Confidentiality of the rule set"
+        },
+        {
+          "id": "D",
+          "text": "Availability of the firewall"
+        }
+      ],
+      "answer": "A",
+      "why": "A signature made with a private key the contractor controls ties that person to the approval.",
+      "trap": "A shared team passphrase cannot show which person used it."
+    },
+    {
+      "id": "q09",
+      "n": 9,
+      "kind": "mcq",
+      "domain": "D1",
+      "stem": "Remote users land on a flat VPN and can reach every server VLAN. Leadership wants access decided per application, for a healthy device, with no standing trust in the network location. Which design matches that?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Authenticate the user and the device, then grant only the application they need"
+        },
+        {
+          "id": "B",
+          "text": "Trust the session because the VPN concentrator already authenticated it"
+        },
+        {
+          "id": "C",
+          "text": "Give VPN users local admin so fewer tickets are opened"
+        },
+        {
+          "id": "D",
+          "text": "Disable logging on the tunnel to make it faster"
+        }
+      ],
+      "answer": "A",
+      "why": "Zero trust treats the network location as untrusted. Each request is verified, and the grant stays narrow.",
+      "trap": "A VPN login is not a reason to open the whole internal network."
+    },
+    {
+      "id": "q10",
+      "n": 10,
+      "kind": "mcq",
+      "domain": "D1",
+      "stem": "A fake API key is committed in a private repo. An alert fires if that key is ever used. No decoy server was built. What is the fake key?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A honeytoken"
+        },
+        {
+          "id": "B",
+          "text": "A honeypot"
+        },
+        {
+          "id": "C",
+          "text": "A honeynet"
+        },
+        {
+          "id": "D",
+          "text": "A jump host"
+        }
+      ],
+      "answer": "A",
+      "why": "A honeytoken is decoy data, such as a credential, planted so its use is a signal.",
+      "trap": "A honeypot is a decoy system. This control is a credential, not a host."
+    },
+    {
+      "id": "q11",
+      "n": 11,
+      "kind": "mcq",
+      "domain": "D1",
+      "stem": "A password database stores a unique salt with each slow password hash. What does the salt change?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Two identical passwords no longer produce the same stored hash, which defeats a precomputed table of those hashes"
+        },
+        {
+          "id": "B",
+          "text": "The password becomes reversible for the help desk"
+        },
+        {
+          "id": "C",
+          "text": "The salt replaces the need for a slow hash"
+        },
+        {
+          "id": "D",
+          "text": "The salt encrypts the password with AES"
+        }
+      ],
+      "answer": "A",
+      "why": "A unique salt means an attacker cannot look up one precomputed hash and match every account that chose the same password.",
+      "trap": "A salt is not a decryption key, and it is not a substitute for a slow password hash."
+    },
+    {
+      "id": "q12",
+      "n": 12,
+      "kind": "mcq",
+      "domain": "D1",
+      "stem": "During an outage an engineer opens an any-any firewall rule and does not record it. The service recovers. What does change management still require?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The emergency change is documented and reviewed after the fact"
+        },
+        {
+          "id": "B",
+          "text": "Emergency changes are exempt from any record"
+        },
+        {
+          "id": "C",
+          "text": "Only changes scheduled a week ahead need a ticket"
+        },
+        {
+          "id": "D",
+          "text": "The any-any can stay if nobody opens a ticket"
+        }
+      ],
+      "answer": "A",
+      "why": "Urgency changes when approval happens. It does not erase the duty to record what changed and review it.",
+      "trap": "Recovering the service is not the same as closing the change."
+    },
+    {
+      "id": "q13",
+      "n": 13,
+      "kind": "mcq",
+      "domain": "D1",
+      "stem": "A storage bucket for exports.example.com is world-readable. The files are unmodified and the site is up. Which security goal failed?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Confidentiality"
+        },
+        {
+          "id": "B",
+          "text": "Integrity"
+        },
+        {
+          "id": "C",
+          "text": "Availability"
+        },
+        {
+          "id": "D",
+          "text": "Non-repudiation"
+        }
+      ],
+      "answer": "A",
+      "why": "People who should not see the exports can read them. That is a confidentiality failure.",
+      "trap": "The files being intact means integrity held. The site being up means availability held."
+    },
+    {
+      "id": "q14",
+      "n": 14,
+      "kind": "mcq",
+      "domain": "D2",
+      "stem": "One account, svc-nightly, shows 400 failed logons from 198.51.100.70 and then a lockout. No other account is touched. Which attack fits?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Brute force"
+        },
+        {
+          "id": "B",
+          "text": "Password spraying"
+        },
+        {
+          "id": "C",
+          "text": "A distributed denial of service"
+        },
+        {
+          "id": "D",
+          "text": "Log clearing"
+        }
+      ],
+      "answer": "A",
+      "why": "One account and many guesses, ending in a lockout, is brute force. One door, many keys.",
+      "trap": "Spraying spreads a few guesses across many accounts so the lockout never trips."
+    },
+    {
+      "id": "q15",
+      "n": 15,
+      "kind": "mcq",
+      "domain": "D2",
+      "stem": "Forty accounts on corp.example.org each show one or two failures from 203.0.113.70. No account locks. Which attack fits?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Password spraying"
+        },
+        {
+          "id": "B",
+          "text": "Brute force against one account"
+        },
+        {
+          "id": "C",
+          "text": "Impossible travel"
+        },
+        {
+          "id": "D",
+          "text": "A SYN flood"
+        }
+      ],
+      "answer": "A",
+      "why": "Many accounts, few guesses each, staying under the lockout threshold. One key, many doors.",
+      "trap": "No lockout is the point of spraying, not proof that nothing happened."
+    },
+    {
+      "id": "q16",
+      "n": 16,
+      "kind": "mcq",
+      "domain": "D2",
+      "stem": "Staff use portal.example.com. A mail lure sends them to portai.example.com, which copies the real login page. What technique is the look-alike name?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Typosquatting"
+        },
+        {
+          "id": "B",
+          "text": "A watering-hole compromise of portal.example.com itself"
+        },
+        {
+          "id": "C",
+          "text": "Tailgating at the office door"
+        },
+        {
+          "id": "D",
+          "text": "Shoulder surfing"
+        }
+      ],
+      "answer": "A",
+      "why": "The lure depends on a name a tired reader will misread as the real portal.",
+      "trap": "The real portal was not compromised. The look-alike host is the trick."
+    },
+    {
+      "id": "q17",
+      "n": 17,
+      "kind": "mcq",
+      "domain": "D2",
+      "stem": "Attackers compromise a trade forum that the finance staff already visit, and the forum starts serving a malicious script to those browsers. What is that?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A watering-hole attack"
+        },
+        {
+          "id": "B",
+          "text": "Smishing"
+        },
+        {
+          "id": "C",
+          "text": "Tailgating"
+        },
+        {
+          "id": "D",
+          "text": "A voice pretext with no website involved"
+        }
+      ],
+      "answer": "A",
+      "why": "The attacker poisons a site the targets already trust, instead of emailing each person.",
+      "trap": "Smishing is a text message. This payload is on a site the group already uses."
+    },
+    {
+      "id": "q18",
+      "n": 18,
+      "kind": "mcq",
+      "domain": "D2",
+      "stem": "A finance clerk exports the customer table after hours with a valid personal login. No malware is found. Which actor type fits best?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Insider"
+        },
+        {
+          "id": "B",
+          "text": "A nation-state zero-day with no valid login"
+        },
+        {
+          "id": "C",
+          "text": "Ransomware"
+        },
+        {
+          "id": "D",
+          "text": "A botnet of cameras"
+        }
+      ],
+      "answer": "A",
+      "why": "The person already had the access and used it outside the job. That is an insider action.",
+      "trap": "A valid login does not make the export authorized."
+    },
+    {
+      "id": "q19",
+      "n": 19,
+      "kind": "mcq",
+      "domain": "D2",
+      "stem": "The log for shop.example.com shows query-syntax characters in an id parameter, then database errors. What closes the hole in the application?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Parameterized queries and input validation"
+        },
+        {
+          "id": "B",
+          "text": "A longer database password and no code change"
+        },
+        {
+          "id": "C",
+          "text": "Moving the database into the same subnet as the web server"
+        },
+        {
+          "id": "D",
+          "text": "Turning TLS off so a filter can see more"
+        }
+      ],
+      "answer": "A",
+      "why": "The database must receive the input as data, not as part of the query. Parameters do that.",
+      "trap": "A WAF rule can reduce exposure. It does not fix the query the application still builds by hand."
+    },
+    {
+      "id": "q20",
+      "n": 20,
+      "kind": "mcq",
+      "domain": "D2",
+      "stem": "A comment field stores markup that later runs in other users' browsers when they open the page. What is that?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Stored cross-site scripting"
+        },
+        {
+          "id": "B",
+          "text": "A SQL injection that the database executes as script"
+        },
+        {
+          "id": "C",
+          "text": "A SYN flood"
+        },
+        {
+          "id": "D",
+          "text": "Directory traversal of the web root"
+        }
+      ],
+      "answer": "A",
+      "why": "The payload is stored and then runs in the victim's browser.",
+      "trap": "The database is not the component executing the script. The browser is."
+    },
+    {
+      "id": "q21",
+      "n": 21,
+      "kind": "mcq",
+      "domain": "D2",
+      "stem": "A name field longer than the buffer the service reserved crashes the process and sometimes redirects execution. What vulnerability class is that?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Buffer overflow"
+        },
+        {
+          "id": "B",
+          "text": "A time-of-check to time-of-use race"
+        },
+        {
+          "id": "C",
+          "text": "Cross-site scripting"
+        },
+        {
+          "id": "D",
+          "text": "Credential stuffing"
+        }
+      ],
+      "answer": "A",
+      "why": "The program writes past the memory it set aside for the input.",
+      "trap": "A race is about the gap between a check and a use, not about an oversized field."
+    },
+    {
+      "id": "q22",
+      "n": 22,
+      "kind": "mcq",
+      "domain": "D2",
+      "stem": "Customers who installed the vendor's signed update on schedule were hit. The update channel itself carried a backdoored build. What kind of compromise is that?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Supply chain"
+        },
+        {
+          "id": "B",
+          "text": "A user downloading a random toolbar"
+        },
+        {
+          "id": "C",
+          "text": "Shoulder surfing"
+        },
+        {
+          "id": "D",
+          "text": "A weak guest Wi-Fi password only"
+        }
+      ],
+      "answer": "A",
+      "why": "The thing they were supposed to trust, the update, was already poisoned.",
+      "trap": "The patch process worked. The supplier's build was the problem."
+    },
+    {
+      "id": "q23",
+      "n": 23,
+      "kind": "mcq",
+      "domain": "D2",
+      "stem": "A team pastes a production API key into a personal chat product the company has not reviewed, so a bot can post alerts. What is that?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Shadow IT"
+        },
+        {
+          "id": "B",
+          "text": "Federation"
+        },
+        {
+          "id": "C",
+          "text": "A compensating control for the key"
+        },
+        {
+          "id": "D",
+          "text": "High availability"
+        }
+      ],
+      "answer": "A",
+      "why": "The service is outside the company's review, and a production secret is now in it.",
+      "trap": "Convenience does not make an unreviewed destination approved."
+    },
+    {
+      "id": "q24",
+      "n": 24,
+      "kind": "mcq",
+      "domain": "D2",
+      "stem": "A new appliance at 192.168.50.10 still answers on its management page with the password printed in the vendor guide. What should happen before it is reachable?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Change or disable that default credential"
+        },
+        {
+          "id": "B",
+          "text": "Hide the same password on a sticker under the device"
+        },
+        {
+          "id": "C",
+          "text": "Publish the password on the intranet so nobody is locked out"
+        },
+        {
+          "id": "D",
+          "text": "Wait for the first incident, then rotate it"
+        }
+      ],
+      "answer": "A",
+      "why": "Default credentials are a known door. Close them before the management page is on the network.",
+      "trap": "Obscuring the sticker does not change the password the guide already published."
+    },
+    {
+      "id": "q25",
+      "n": 25,
+      "kind": "mcq",
+      "domain": "D2",
+      "stem": "An end-of-life protocol server must stay up for one season and cannot be patched. What is the fitting treatment?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Segment it, restrict who can reach it, and plan the replacement"
+        },
+        {
+          "id": "B",
+          "text": "Publish it on the internet so the vendor can see it"
+        },
+        {
+          "id": "C",
+          "text": "Call the remaining risk zero because no patch exists"
+        },
+        {
+          "id": "D",
+          "text": "Turn logging off so vulnerability scans look clean"
+        }
+      ],
+      "answer": "A",
+      "why": "You cannot patch it, so you reduce who can touch it and you schedule its retirement.",
+      "trap": "No patch is not the same as no action."
+    },
+    {
+      "id": "q26",
+      "n": 26,
+      "kind": "mcq",
+      "domain": "D2",
+      "stem": "The same VPN account succeeds from Denver at 07:44 from 198.51.100.42 and from Frankfurt at 08:52 from 203.0.113.88. Both lines say Success. Which indicator fits?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Impossible travel"
+        },
+        {
+          "id": "B",
+          "text": "Account lockout"
+        },
+        {
+          "id": "C",
+          "text": "Blocked content"
+        },
+        {
+          "id": "D",
+          "text": "A cleared audit log"
+        }
+      ],
+      "answer": "A",
+      "why": "The locations are about 5,000 miles apart and the gap is a little over an hour. That is too fast.",
+      "trap": "Lockout would be failures, then a lock. Every row here succeeded."
+    },
+    {
+      "id": "q27",
+      "n": 27,
+      "kind": "mcq",
+      "domain": "D2",
+      "stem": "During an investigation the security log on one host has a gap, and a sister host records that its audit log was cleared. Which indicator is that?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Missing or cleared logs"
+        },
+        {
+          "id": "B",
+          "text": "Proof the attacker failed"
+        },
+        {
+          "id": "C",
+          "text": "A healthy log-rotation policy by itself"
+        },
+        {
+          "id": "D",
+          "text": "A false positive because the disk was large"
+        }
+      ],
+      "answer": "A",
+      "why": "A gap and a clear are signals. Silence is not the same as a quiet day.",
+      "trap": "Do not treat a missing stretch of log as \"nothing happened.\""
+    },
+    {
+      "id": "q28",
+      "n": 28,
+      "kind": "mcq",
+      "domain": "D2",
+      "stem": "A job checks a file's permissions, then writes it. Another process changes the permissions in the gap. What is that?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A time-of-check to time-of-use race"
+        },
+        {
+          "id": "B",
+          "text": "A hash collision"
+        },
+        {
+          "id": "C",
+          "text": "Phishing"
+        },
+        {
+          "id": "D",
+          "text": "Load balancing"
+        }
+      ],
+      "answer": "A",
+      "why": "The check was true, and the condition changed before the use. That gap is the race.",
+      "trap": "A hash collision is two inputs with the same digest, not a timing gap."
+    },
+    {
+      "id": "q29",
+      "n": 29,
+      "kind": "mcq",
+      "domain": "D2",
+      "stem": "The help desk gets a phone call from someone claiming to be an executive, rushing a payment-detail change. There is no email and no text. What is the channel?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Vishing"
+        },
+        {
+          "id": "B",
+          "text": "Smishing"
+        },
+        {
+          "id": "C",
+          "text": "A watering hole"
+        },
+        {
+          "id": "D",
+          "text": "Typosquatting"
+        }
+      ],
+      "answer": "A",
+      "why": "Vishing is social engineering by voice.",
+      "trap": "Smishing is text messaging. This request arrived as a call."
+    },
+    {
+      "id": "q30",
+      "n": 30,
+      "kind": "mcq",
+      "domain": "D2",
+      "stem": "A contractor account was added to the domain admin group \"so the project goes faster.\" The contract names three application servers. What is the fitting fix?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Remove the extra privilege and grant only those three servers"
+        },
+        {
+          "id": "B",
+          "text": "Share the domain admin password in the project ticket"
+        },
+        {
+          "id": "C",
+          "text": "Disable MFA for contractor accounts"
+        },
+        {
+          "id": "D",
+          "text": "Move the contractor mailbox into the screened subnet"
+        }
+      ],
+      "answer": "A",
+      "why": "Least privilege means the account can do the contracted work and nothing broader.",
+      "trap": "Speed is not a reason to hand out domain admin."
+    },
+    {
+      "id": "q31",
+      "n": 31,
+      "kind": "mcq",
+      "domain": "D3",
+      "stem": "A public web server for www.example.com must be reachable from the internet, and its database must not be. Where does the web server go?",
+      "options": [
+        {
+          "id": "A",
+          "text": "In a screened subnet, with an internal firewall between it and the database"
+        },
+        {
+          "id": "B",
+          "text": "On the internal server VLAN beside the database"
+        },
+        {
+          "id": "C",
+          "text": "On the admin jump-host subnet"
+        },
+        {
+          "id": "D",
+          "text": "On the internet with no firewall"
+        }
+      ],
+      "answer": "A",
+      "why": "Internet-facing systems sit in the screened subnet so a compromise does not land on the internal LAN.",
+      "trap": "Putting the web server next to the database skips the internal firewall."
+    },
+    {
+      "id": "q32",
+      "n": 32,
+      "kind": "mcq",
+      "domain": "D3",
+      "stem": "A sensor must drop malicious packets, not only alert. Where does it sit?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Inline, as an IPS"
+        },
+        {
+          "id": "B",
+          "text": "On a tap, as an IDS"
+        },
+        {
+          "id": "C",
+          "text": "On a log collector that sees events after the fact"
+        },
+        {
+          "id": "D",
+          "text": "On a monitor port that cannot affect forwarding"
+        }
+      ],
+      "answer": "A",
+      "why": "Inline means the packet has to pass through it, so it can drop.",
+      "trap": "A tap sees a copy. It cannot stop the original packet."
+    },
+    {
+      "id": "q33",
+      "n": 33,
+      "kind": "mcq",
+      "domain": "D3",
+      "stem": "Attacks against a public app are getting through a firewall that simply allows TCP 443. The payload is HTTP. Which control understands that conversation?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A web application firewall"
+        },
+        {
+          "id": "B",
+          "text": "Another firewall rule that also allows 443"
+        },
+        {
+          "id": "C",
+          "text": "Disabling TLS"
+        },
+        {
+          "id": "D",
+          "text": "A longer Wi-Fi password"
+        }
+      ],
+      "answer": "A",
+      "why": "A network allow for 443 does not inspect the application. A WAF can.",
+      "trap": "Opening 443 again does not add inspection."
+    },
+    {
+      "id": "q34",
+      "n": 34,
+      "kind": "mcq",
+      "domain": "D3",
+      "stem": "One compromised worker in the app tier can reach every database on a flat internal network. What reduces that path?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Microsegment the tiers so only the app tier can reach the database port"
+        },
+        {
+          "id": "B",
+          "text": "An any-any rule between all internal VLANs"
+        },
+        {
+          "id": "C",
+          "text": "Move the database into the screened subnet"
+        },
+        {
+          "id": "D",
+          "text": "Remove the internal firewall"
+        }
+      ],
+      "answer": "A",
+      "why": "East-west traffic should be limited to the pairs that actually need to talk.",
+      "trap": "A flat any-any is the condition you are trying to leave."
+    },
+    {
+      "id": "q35",
+      "n": 35,
+      "kind": "mcq",
+      "domain": "D3",
+      "stem": "Mail for the company is a vendor-hosted product. The vendor patches the mail platform. The company still chooses MFA and decides which mailboxes exist. Which model is this?",
+      "options": [
+        {
+          "id": "A",
+          "text": "SaaS, with a shared responsibility for identities and data use"
+        },
+        {
+          "id": "B",
+          "text": "IaaS, so the company must patch the vendor's mail servers"
+        },
+        {
+          "id": "C",
+          "text": "The vendor owns phishing-resistant MFA even if the company turns it off"
+        },
+        {
+          "id": "D",
+          "text": "On-premises, because the browser runs locally"
+        }
+      ],
+      "answer": "A",
+      "why": "The provider runs the application. The customer still owns accounts, MFA choices, and how data is used.",
+      "trap": "You do not patch the vendor's mail servers in this model. You still configure identity."
+    },
+    {
+      "id": "q36",
+      "n": 36,
+      "kind": "mcq",
+      "domain": "D3",
+      "stem": "The checkout site must stay up when one web node dies. What belongs in the design?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A load balancer in front of at least two nodes, with a health check"
+        },
+        {
+          "id": "B",
+          "text": "One larger server and no spare"
+        },
+        {
+          "id": "C",
+          "text": "A one-week DNS TTL pointed at a single server"
+        },
+        {
+          "id": "D",
+          "text": "Health checks disabled so failover stays manual only"
+        }
+      ],
+      "answer": "A",
+      "why": "The balancer stops sending work to a dead node and the other node keeps serving.",
+      "trap": "A single server has no failover, however large it is."
+    },
+    {
+      "id": "q37",
+      "n": 37,
+      "kind": "mcq",
+      "domain": "D3",
+      "stem": "Two offices need their internal networks linked. Users are not the ones dialing in. Which VPN fits?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Site-to-site"
+        },
+        {
+          "id": "B",
+          "text": "A remote-access profile installed on every laptop only"
+        },
+        {
+          "id": "C",
+          "text": "Public Wi-Fi at both offices with no tunnel"
+        },
+        {
+          "id": "D",
+          "text": "An any-any rule on the internet edge"
+        }
+      ],
+      "answer": "A",
+      "why": "Site-to-site connects the two networks. Remote-access is for a person's device.",
+      "trap": "An any-any on the edge is not a private link between the offices."
+    },
+    {
+      "id": "q38",
+      "n": 38,
+      "kind": "mcq",
+      "domain": "D3",
+      "stem": "Customer records sit on an encrypted disk, and the same records are posted to an API over TLS. Which statement is right?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The disk is encryption at rest and the API is encryption in transit"
+        },
+        {
+          "id": "B",
+          "text": "TLS also encrypts the disk after the server is powered off"
+        },
+        {
+          "id": "C",
+          "text": "Hashing the disk lets you decrypt it with the hash"
+        },
+        {
+          "id": "D",
+          "text": "Base64 is the encryption used on the disk"
+        }
+      ],
+      "answer": "A",
+      "why": "At rest and in transit are different states and different controls.",
+      "trap": "TLS stops when the bytes are written. Base64 is encoding, not encryption."
+    },
+    {
+      "id": "q39",
+      "n": 39,
+      "kind": "mcq",
+      "domain": "D3",
+      "stem": "Policy says card numbers must not leave by email. A control inspects outbound mail and blocks messages that contain them. What control is that?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Data loss prevention"
+        },
+        {
+          "id": "B",
+          "text": "A honeypot"
+        },
+        {
+          "id": "C",
+          "text": "Load balancing"
+        },
+        {
+          "id": "D",
+          "text": "RAID"
+        }
+      ],
+      "answer": "A",
+      "why": "DLP watches the channel the data is trying to leave and stops the restricted content.",
+      "trap": "RAID is about disk survival, not about a message leaving the company."
+    },
+    {
+      "id": "q40",
+      "n": 40,
+      "kind": "mcq",
+      "domain": "D3",
+      "stem": "Ransomware encrypted the file server and the only backup, because the backup share was online with the same domain-admin credential. What would have kept a copy?",
+      "options": [
+        {
+          "id": "A",
+          "text": "An offline or immutable copy the ransomware account cannot rewrite"
+        },
+        {
+          "id": "B",
+          "text": "The only backup stored on the same file server"
+        },
+        {
+          "id": "C",
+          "text": "Emailing the backup to a personal account"
+        },
+        {
+          "id": "D",
+          "text": "Shortening retention to one hour"
+        }
+      ],
+      "answer": "A",
+      "why": "A copy the attacked account cannot change survives the encryption of the live share.",
+      "trap": "A backup on the same server, with the same admin, is the same incident."
+    },
+    {
+      "id": "q41",
+      "n": 41,
+      "kind": "mcq",
+      "domain": "D3",
+      "stem": "Only corporate laptops that pass a health check should join the office LAN. Guests get a separate network. What enforces that?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Network access control"
+        },
+        {
+          "id": "B",
+          "text": "A hub with no segmentation"
+        },
+        {
+          "id": "C",
+          "text": "A web application firewall on the database"
+        },
+        {
+          "id": "D",
+          "text": "Disabling 802.1X because it adds a step"
+        }
+      ],
+      "answer": "A",
+      "why": "NAC checks the device before it gets a production network, and it can park guests elsewhere.",
+      "trap": "A hub gives every plug the same network."
+    },
+    {
+      "id": "q42",
+      "n": 42,
+      "kind": "mcq",
+      "domain": "D3",
+      "stem": "The inline IPS fails. The design says uninspected traffic must not pass. Which failure mode is that?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Fail closed"
+        },
+        {
+          "id": "B",
+          "text": "Fail open"
+        },
+        {
+          "id": "C",
+          "text": "Fail to a tap that cannot block"
+        },
+        {
+          "id": "D",
+          "text": "Fail by also disabling the firewall"
+        }
+      ],
+      "answer": "A",
+      "why": "Fail closed stops forwarding when the inspection device cannot do its job.",
+      "trap": "Fail open keeps the traffic moving, including the attack."
+    },
+    {
+      "id": "q43",
+      "n": 43,
+      "kind": "mcq",
+      "domain": "D3",
+      "stem": "Remote staff should reach one application by identity, not by landing on a flat VPN subnet that contains every server. Which pattern fits?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Per-application access decided by identity, rather than a full internal landing zone"
+        },
+        {
+          "id": "B",
+          "text": "A full-tunnel VPN that drops every user on the server VLAN"
+        },
+        {
+          "id": "C",
+          "text": "A shared local admin password"
+        },
+        {
+          "id": "D",
+          "text": "Port-forwarding RDP to the internet"
+        }
+      ],
+      "answer": "A",
+      "why": "The user is granted the application, not a seat on the server network.",
+      "trap": "A flat VPN landing zone is the design this requirement is rejecting."
+    },
+    {
+      "id": "q44",
+      "n": 44,
+      "kind": "mcq",
+      "domain": "D3",
+      "stem": "Administrators must reach servers only after they land on a hardened admin host. They must not SSH from a cafe laptop straight to the server. Where does that host belong?",
+      "options": [
+        {
+          "id": "A",
+          "text": "In the internal admin segment, with management protocols limited to it"
+        },
+        {
+          "id": "B",
+          "text": "In the screened subnet, with SSH allowed from anywhere"
+        },
+        {
+          "id": "C",
+          "text": "On the public web server, with RDP published"
+        },
+        {
+          "id": "D",
+          "text": "On the database, used as the jump host"
+        }
+      ],
+      "answer": "A",
+      "why": "The jump host is an internal admin foothold. Management access is limited to it.",
+      "trap": "A jump host in the DMZ, open from anywhere, becomes an internet-adjacent admin door."
+    },
+    {
+      "id": "q45",
+      "n": 45,
+      "kind": "mcq",
+      "domain": "D4",
+      "stem": "A non-credentialed scan of a workstation reports no findings. The host never accepted a scan account. What should happen next?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Rescan with credentials. A network-only scan can miss local patches."
+        },
+        {
+          "id": "B",
+          "text": "Close the host as remediated"
+        },
+        {
+          "id": "C",
+          "text": "Treat every quiet host as a false positive"
+        },
+        {
+          "id": "D",
+          "text": "Disable credentialed scanning so reports stay green"
+        }
+      ],
+      "answer": "A",
+      "why": "Without a login, the scanner mainly sees open ports. A quiet report can be a false negative.",
+      "trap": "Zero findings from a scan that could not log in is not a clean bill of health."
+    },
+    {
+      "id": "q46",
+      "n": 46,
+      "kind": "mcq",
+      "domain": "D4",
+      "stem": "Two findings arrive the same morning. One is internet-facing, with reliable evidence it is being exploited, and a patch exists. The other is internal, with a higher severity score and no evidence of exploitation. What goes first?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The internet-facing finding that is being exploited"
+        },
+        {
+          "id": "B",
+          "text": "Always the higher severity score"
+        },
+        {
+          "id": "C",
+          "text": "The internal finding, because a bigger number outranks exposure"
+        },
+        {
+          "id": "D",
+          "text": "Neither, until the annual review"
+        }
+      ],
+      "answer": "A",
+      "why": "Exposure plus active exploitation outranks a larger score on a host the internet cannot reach.",
+      "trap": "Sorting only by the score misses the host that is already being used."
+    },
+    {
+      "id": "q47",
+      "n": 47,
+      "kind": "mcq",
+      "domain": "D4",
+      "stem": "A live incident host is isolated and still powered on. What do you capture before a disk image?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memory, including the process list and live connections"
+        },
+        {
+          "id": "B",
+          "text": "Last year's backup tapes"
+        },
+        {
+          "id": "C",
+          "text": "The rack diagram"
+        },
+        {
+          "id": "D",
+          "text": "A photo of the lobby"
+        }
+      ],
+      "answer": "A",
+      "why": "Memory fades first. Processes and live connections are in it.",
+      "trap": "The disk is later in the order. The tapes are later still."
+    },
+    {
+      "id": "q48",
+      "n": 48,
+      "kind": "mcq",
+      "domain": "D4",
+      "stem": "Analysis of a beaconing host is finished. The host is still checking in. What comes next?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Containment: isolate it, keep it powered on, and preserve evidence"
+        },
+        {
+          "id": "B",
+          "text": "A lessons-learned meeting before anyone isolates it"
+        },
+        {
+          "id": "C",
+          "text": "Restore yesterday's image before the root cause is closed"
+        },
+        {
+          "id": "D",
+          "text": "Wipe it, then figure out what it was"
+        }
+      ],
+      "answer": "A",
+      "why": "Detection and analysis are done. Containment is the next phase.",
+      "trap": "Wiping first destroys the volatile evidence you have not collected."
+    },
+    {
+      "id": "q49",
+      "n": 49,
+      "kind": "mcq",
+      "domain": "D4",
+      "stem": "Evidence bags are labeled the next day from memory, after several people have handled them. What was skipped?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Chain of custody starting at collection"
+        },
+        {
+          "id": "B",
+          "text": "An optional label, because the analyst remembers"
+        },
+        {
+          "id": "C",
+          "text": "A shared admin account as a precise custodian name"
+        },
+        {
+          "id": "D",
+          "text": "Custody, because this is only incident response"
+        }
+      ],
+      "answer": "A",
+      "why": "Write down who found it, when, where, and every time custody changed. Label it when you collect it.",
+      "trap": "A memory from the next day does not reconstruct the handoffs."
+    },
+    {
+      "id": "q50",
+      "n": 50,
+      "kind": "mcq",
+      "domain": "D4",
+      "stem": "EDR, DNS, and the firewall each opened a ticket. The timestamps line up on one laptop, LAPTOP-FIN-03 at 198.51.100.20. What should the analyst do before closing any of them?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Treat them as one incident and keep the timeline"
+        },
+        {
+          "id": "B",
+          "text": "Close the DNS ticket because DNS is noisy"
+        },
+        {
+          "id": "C",
+          "text": "Reboot between tickets so they cannot be related"
+        },
+        {
+          "id": "D",
+          "text": "Wait for three more alerts of the same severity"
+        }
+      ],
+      "answer": "A",
+      "why": "One host on one clock is the correlation. Separate tickets can be one activity.",
+      "trap": "Closing the noisy source first can hide the chain."
+    },
+    {
+      "id": "q51",
+      "n": 51,
+      "kind": "mcq",
+      "domain": "D4",
+      "stem": "Which Windows Security event is a successful logon?",
+      "options": [
+        {
+          "id": "A",
+          "text": "4624"
+        },
+        {
+          "id": "B",
+          "text": "4625"
+        },
+        {
+          "id": "C",
+          "text": "4740"
+        },
+        {
+          "id": "D",
+          "text": "1102"
+        }
+      ],
+      "answer": "A",
+      "why": "4624 is a successful logon. A success after many failures is often the alarm that matters.",
+      "trap": "4625 is a failure. 4740 is a lockout. 1102 is the audit log being cleared."
+    },
+    {
+      "id": "q52",
+      "n": 52,
+      "kind": "mcq",
+      "domain": "D4",
+      "stem": "A rule must allow standard syslog from servers to the collector. Which port and transport is that?",
+      "options": [
+        {
+          "id": "A",
+          "text": "UDP 514"
+        },
+        {
+          "id": "B",
+          "text": "TCP 514"
+        },
+        {
+          "id": "C",
+          "text": "TCP 22"
+        },
+        {
+          "id": "D",
+          "text": "TCP 389"
+        }
+      ],
+      "answer": "A",
+      "why": "Standard syslog is UDP 514.",
+      "trap": "TCP 514 is the shell service, not syslog. Encrypted syslog would be a different port, and the question asked for standard syslog."
+    },
+    {
+      "id": "q53",
+      "n": 53,
+      "kind": "mcq",
+      "domain": "D4",
+      "stem": "Counsel says messages about a dispute must be kept. The mailbox policy would delete them on Friday. What should the team do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Place a legal hold and suspend deletion for the in-scope mail"
+        },
+        {
+          "id": "B",
+          "text": "Delete them so the archive stays small"
+        },
+        {
+          "id": "C",
+          "text": "Export them to a personal cloud drive"
+        },
+        {
+          "id": "D",
+          "text": "Shorten retention for every mailbox"
+        }
+      ],
+      "answer": "A",
+      "why": "A legal hold is a notice to keep information that may matter in a legal matter, and routine deletion stops for that scope.",
+      "trap": "Deleting the mail to save space is the opposite of the hold."
+    },
+    {
+      "id": "q54",
+      "n": 54,
+      "kind": "mcq",
+      "domain": "D4",
+      "stem": "The same phishing-containment steps are typed by hand each time, and one step keeps getting skipped. What reduces that miss?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A SOAR playbook that runs the checked steps and records what it did"
+        },
+        {
+          "id": "B",
+          "text": "A longer email signature"
+        },
+        {
+          "id": "C",
+          "text": "Turning off the ticketing system"
+        },
+        {
+          "id": "D",
+          "text": "Giving every analyst domain admin"
+        }
+      ],
+      "answer": "A",
+      "why": "The playbook performs the same containment steps and leaves a record.",
+      "trap": "More privilege does not make a skipped step happen."
+    },
+    {
+      "id": "q55",
+      "n": 55,
+      "kind": "mcq",
+      "domain": "D4",
+      "stem": "Each quarter, managers must confirm that their people still need the access they have. What is that review?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Access attestation"
+        },
+        {
+          "id": "B",
+          "text": "Setting every password to a published default"
+        },
+        {
+          "id": "C",
+          "text": "Sharing one service account"
+        },
+        {
+          "id": "D",
+          "text": "Waiting for the annual party to remove leavers"
+        }
+      ],
+      "answer": "A",
+      "why": "Attestation is the recurring confirmation that access is still right.",
+      "trap": "A shared account makes that review impossible, because you cannot see who used it."
+    },
+    {
+      "id": "q56",
+      "n": 56,
+      "kind": "mcq",
+      "domain": "D4",
+      "stem": "Staff should sign in to a SaaS app with the company identity provider, and the app should not store a separate password. What is that pattern?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Federation"
+        },
+        {
+          "id": "B",
+          "text": "Emailing the vendor a spreadsheet of passwords"
+        },
+        {
+          "id": "C",
+          "text": "One shared local account on the SaaS tenant"
+        },
+        {
+          "id": "D",
+          "text": "SMTP"
+        }
+      ],
+      "answer": "A",
+      "why": "Federation lets the identity provider authenticate the user. The app trusts that assertion.",
+      "trap": "A second password stored at the app is the thing this design avoids."
+    },
+    {
+      "id": "q57",
+      "n": 57,
+      "kind": "mcq",
+      "domain": "D4",
+      "stem": "Responders cannot line up a firewall log with a server log. The clocks differ by four minutes. What fixes the method?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Sync both to an approved time source"
+        },
+        {
+          "id": "B",
+          "text": "Turn one log off"
+        },
+        {
+          "id": "C",
+          "text": "Use a desktop clock and ignore NTP"
+        },
+        {
+          "id": "D",
+          "text": "Delete the lines that do not align"
+        }
+      ],
+      "answer": "A",
+      "why": "Correlation depends on clocks that agree. Approved time sync is what makes one timeline real.",
+      "trap": "Deleting the offset lines destroys the evidence you were trying to read."
+    },
+    {
+      "id": "q58",
+      "n": 58,
+      "kind": "mcq",
+      "domain": "D4",
+      "stem": "A detection fires on the backup account every night at 02:00 because the rule ignored the backup window. The account and the schedule are known. What is the right treatment?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Tune the rule so the known job is not an incident, and keep alerting on any other account"
+        },
+        {
+          "id": "B",
+          "text": "Declare every backup an incident"
+        },
+        {
+          "id": "C",
+          "text": "Disable the SIEM"
+        },
+        {
+          "id": "D",
+          "text": "Clear the log so the rule stops"
+        }
+      ],
+      "answer": "A",
+      "why": "A known scheduled job is a false positive. Tuning should not hide a different account at 02:00.",
+      "trap": "Turning the SIEM off removes the detections you still need."
+    },
+    {
+      "id": "q59",
+      "n": 59,
+      "kind": "mcq",
+      "domain": "D4",
+      "stem": "The plan says to quarantine a host. An analyst powers it off \"to be safe\" before any memory capture. What was lost?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Volatile evidence: running processes and live connections"
+        },
+        {
+          "id": "B",
+          "text": "Nothing. Memory is still on the disk after power-off"
+        },
+        {
+          "id": "C",
+          "text": "Nothing. Powering off is always the first step"
+        },
+        {
+          "id": "D",
+          "text": "Only the wallpaper"
+        }
+      ],
+      "answer": "A",
+      "why": "Memory is gone after power-off. Isolate the host and leave it on.",
+      "trap": "The plan's quarantine step is not a shutdown."
+    },
+    {
+      "id": "q60",
+      "n": 60,
+      "kind": "mcq",
+      "domain": "D4",
+      "stem": "A patch was deployed to the internet-facing hosts. What proves the finding is gone?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A validation rescan of those hosts"
+        },
+        {
+          "id": "B",
+          "text": "The change ticket moving to Done"
+        },
+        {
+          "id": "C",
+          "text": "A lower score on a different host"
+        },
+        {
+          "id": "D",
+          "text": "The vendor's blog post"
+        }
+      ],
+      "answer": "A",
+      "why": "Rescan the hosts you patched. The ticket closes when the finding is gone.",
+      "trap": "A ticket status is not a measurement of the host."
+    },
+    {
+      "id": "q61",
+      "n": 61,
+      "kind": "mcq",
+      "domain": "D4",
+      "stem": "Network gear still uses SNMPv2c with the community string \"public,\" and the queries are reachable beyond the monitoring hosts. What is the fix?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Move to SNMPv3 with authentication and encryption, and restrict who can query"
+        },
+        {
+          "id": "B",
+          "text": "Publish the community string so monitoring is easy"
+        },
+        {
+          "id": "C",
+          "text": "Rename the string to \"private\" and leave it world-reachable"
+        },
+        {
+          "id": "D",
+          "text": "Drop authentication because SNMP is UDP"
+        }
+      ],
+      "answer": "A",
+      "why": "SNMPv3 can authenticate and encrypt. The older community string is a shared password, and \"public\" is the well-known one.",
+      "trap": "Renaming the string and leaving it exposed does not add encryption."
+    },
+    {
+      "id": "q62",
+      "n": 62,
+      "kind": "mcq",
+      "domain": "D4",
+      "stem": "Which incident-response phase includes writing the playbook and running a tabletop before anything is on fire?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Preparation"
+        },
+        {
+          "id": "B",
+          "text": "Containment"
+        },
+        {
+          "id": "C",
+          "text": "Eradication"
+        },
+        {
+          "id": "D",
+          "text": "The lessons-learned meeting after this incident only"
+        }
+      ],
+      "answer": "A",
+      "why": "Preparation is the work you do so the first time someone reads the plan is not mid-incident.",
+      "trap": "Lessons learned is after an incident. It does not replace the playbook you needed today."
+    },
+    {
+      "id": "q63",
+      "n": 63,
+      "kind": "mcq",
+      "domain": "D4",
+      "stem": "EDR can quarantine a laptop that is online and mid-travel. The plan's isolation step allows that. What should happen now?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Quarantine it with EDR and leave it powered on"
+        },
+        {
+          "id": "B",
+          "text": "Wait until the user returns next week"
+        },
+        {
+          "id": "C",
+          "text": "Email a signature update and take no other step"
+        },
+        {
+          "id": "D",
+          "text": "Format the disk over the management channel with no memory capture"
+        }
+      ],
+      "answer": "A",
+      "why": "The host is reachable, the plan allows EDR quarantine, and power stays on so volatile data survives.",
+      "trap": "Waiting a week leaves the beacon and the lateral path in place."
+    },
+    {
+      "id": "q64",
+      "n": 64,
+      "kind": "mcq",
+      "domain": "D4",
+      "stem": "A high-severity alert hits a lab printer with no sensitive data. A medium-severity alert hits the payroll server. Which do you work first, and why?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Payroll. Asset value and exposure outrank the badge alone."
+        },
+        {
+          "id": "B",
+          "text": "The printer, because the badge says high"
+        },
+        {
+          "id": "C",
+          "text": "Payroll can wait, because the badge says medium"
+        },
+        {
+          "id": "D",
+          "text": "Whichever hostname comes first alphabetically"
+        }
+      ],
+      "answer": "A",
+      "why": "Severity is one input. What the asset is, and what it can reach, reorders the queue.",
+      "trap": "A high badge on a lab printer is not automatically the incident."
+    },
+    {
+      "id": "q65",
+      "n": 65,
+      "kind": "mcq",
+      "domain": "D4",
+      "stem": "The weekly scan is emailed, but nobody assigns an owner or a due date. What is missing from the vulnerability process?",
+      "options": [
+        {
+          "id": "A",
+          "text": "An owner, a due date, and a reported status for each finding"
+        },
+        {
+          "id": "B",
+          "text": "Proof that a sent email is a managed program"
+        },
+        {
+          "id": "C",
+          "text": "Deleting findings older than a day"
+        },
+        {
+          "id": "D",
+          "text": "Reporting only the findings that are already patched"
+        }
+      ],
+      "answer": "A",
+      "why": "A report that nobody owns does not get remediated. Assign the owner and the date, then track it.",
+      "trap": "Sending the mail is the start of the work, not the end."
+    },
+    {
+      "id": "q66",
+      "n": 66,
+      "kind": "mcq",
+      "domain": "D5",
+      "stem": "An analyst needs the exact clicks to isolate a host. Which document is supposed to carry those clicks?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A procedure"
+        },
+        {
+          "id": "B",
+          "text": "A policy, which stays at the level of \"you must isolate\""
+        },
+        {
+          "id": "C",
+          "text": "A standard that only names an approved tool version"
+        },
+        {
+          "id": "D",
+          "text": "An optional guideline"
+        }
+      ],
+      "answer": "A",
+      "why": "The policy says isolate. The procedure says how.",
+      "trap": "Looking for click-by-click steps in the policy is looking in the wrong document."
+    },
+    {
+      "id": "q67",
+      "n": 67,
+      "kind": "mcq",
+      "domain": "D5",
+      "stem": "The risk owner reads the analysis and signs that the business will live with the remaining risk for six months. What response is that?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Risk acceptance"
+        },
+        {
+          "id": "B",
+          "text": "Risk avoidance, because they read it"
+        },
+        {
+          "id": "C",
+          "text": "Risk mitigation, because a signature is a technical control"
+        },
+        {
+          "id": "D",
+          "text": "Risk transfer, because the owner is a person"
+        }
+      ],
+      "answer": "A",
+      "why": "Acceptance is a conscious decision to live with the remaining risk, for a stated time, by someone who can own it.",
+      "trap": "Reading the analysis is not the same as reducing it. A signature is not a firewall rule."
+    },
+    {
+      "id": "q68",
+      "n": 68,
+      "kind": "mcq",
+      "domain": "D5",
+      "stem": "Leadership wants a yearly loss figure for an outage, built from historical losses and how often the outage happens. Which analysis is that?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Quantitative"
+        },
+        {
+          "id": "B",
+          "text": "A ranking of high, medium, and low with no figures"
+        },
+        {
+          "id": "C",
+          "text": "Ignoring likelihood"
+        },
+        {
+          "id": "D",
+          "text": "Removing the asset, which is avoidance"
+        }
+      ],
+      "answer": "A",
+      "why": "Quantitative analysis uses numbers: loss and frequency.",
+      "trap": "High, medium, and low, with no currency, is qualitative."
+    },
+    {
+      "id": "q69",
+      "n": 69,
+      "kind": "mcq",
+      "domain": "D5",
+      "stem": "The business can be down for 4 hours. It cannot lose more than 15 minutes of transactions. Which pairing is right?",
+      "options": [
+        {
+          "id": "A",
+          "text": "RTO 4 hours, RPO 15 minutes"
+        },
+        {
+          "id": "B",
+          "text": "RTO 15 minutes, RPO 4 hours"
+        },
+        {
+          "id": "C",
+          "text": "Both numbers mean the same thing"
+        },
+        {
+          "id": "D",
+          "text": "RPO is how long the building stays closed"
+        }
+      ],
+      "answer": "A",
+      "why": "RTO is how long you can be down. RPO is how much data, measured in time, you can afford to lose.",
+      "trap": "Swapping them plans a 4-hour data loss the business did not accept."
+    },
+    {
+      "id": "q70",
+      "n": 70,
+      "kind": "mcq",
+      "domain": "D5",
+      "stem": "Before the continuity plan is written, the company needs to know which processes matter and what they depend on. What is that analysis?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A business impact analysis"
+        },
+        {
+          "id": "B",
+          "text": "A port scan"
+        },
+        {
+          "id": "C",
+          "text": "A wireless penetration test"
+        },
+        {
+          "id": "D",
+          "text": "A logo review"
+        }
+      ],
+      "answer": "A",
+      "why": "The business impact analysis identifies critical processes and their dependencies.",
+      "trap": "A port scan does not tell you which business process fails if a system dies."
+    },
+    {
+      "id": "q71",
+      "n": 71,
+      "kind": "mcq",
+      "domain": "D5",
+      "stem": "The contract with a log-hosting vendor must state uptime and how fast support responds. Which agreement is the right place for those terms?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A service level agreement"
+        },
+        {
+          "id": "B",
+          "text": "A non-disclosure agreement, which covers secrecy"
+        },
+        {
+          "id": "C",
+          "text": "A handshake"
+        },
+        {
+          "id": "D",
+          "text": "A job description"
+        }
+      ],
+      "answer": "A",
+      "why": "An SLA states the service levels: uptime, response, and what happens if they are missed.",
+      "trap": "An NDA covers what must stay secret. It does not set uptime."
+    },
+    {
+      "id": "q72",
+      "n": 72,
+      "kind": "mcq",
+      "domain": "D5",
+      "stem": "A new payroll vendor will see employee data. What belongs in the review before production is connected?",
+      "options": [
+        {
+          "id": "A",
+          "text": "What data they touch, how they protect it, and which controls are actually in the contract"
+        },
+        {
+          "id": "B",
+          "text": "Connect production first and review it if there is an incident"
+        },
+        {
+          "id": "C",
+          "text": "Send a full employee export so they can estimate the quote"
+        },
+        {
+          "id": "D",
+          "text": "Skip the review because the vendor is well known"
+        }
+      ],
+      "answer": "A",
+      "why": "Third-party review looks at the data, the vendor's controls, and the contract before the data moves.",
+      "trap": "Popularity is not due diligence."
+    },
+    {
+      "id": "q73",
+      "n": 73,
+      "kind": "mcq",
+      "domain": "D5",
+      "stem": "A customer asks the company to delete personal data it no longer has a reason to keep. A legal hold also covers part of that data. What is the right handling?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Honor the deletion for data outside the hold, and keep the data the hold names"
+        },
+        {
+          "id": "B",
+          "text": "Delete everything, including the data under the hold"
+        },
+        {
+          "id": "C",
+          "text": "Keep all of it forever in a personal mailbox"
+        },
+        {
+          "id": "D",
+          "text": "Post it publicly so the customer can see that it existed"
+        }
+      ],
+      "answer": "A",
+      "why": "A deletion request is real, and so is the hold. The hold wins for the data it covers.",
+      "trap": "Deleting data a hold told you to keep breaks the hold."
+    },
+    {
+      "id": "q74",
+      "n": 74,
+      "kind": "mcq",
+      "domain": "D5",
+      "stem": "Security logs that contain personal data are kept for seven years \"just in case.\" The retention schedule says 90 days. What should the team do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Follow the schedule. Extra copies are extra exposure."
+        },
+        {
+          "id": "B",
+          "text": "Treat the longest habit in the building as the policy"
+        },
+        {
+          "id": "C",
+          "text": "Email the logs to former employees"
+        },
+        {
+          "id": "D",
+          "text": "Decide retention does not apply to security logs"
+        }
+      ],
+      "answer": "A",
+      "why": "Retention is a maximum as well as a minimum. Keeping personal data past the schedule adds exposure.",
+      "trap": "A habit is not the schedule."
+    },
+    {
+      "id": "q75",
+      "n": 75,
+      "kind": "mcq",
+      "domain": "D5",
+      "stem": "Phishing lures keep landing in inboxes the mail filter did not catch, and people click them. A proposal says to replace the firewall brand and skip training. What belongs in the program response?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Realistic practice and a measured report-phish path, along with the technical filter"
+        },
+        {
+          "id": "B",
+          "text": "Remove the report button so the inbox stays quiet"
+        },
+        {
+          "id": "C",
+          "text": "Publish an executive password as a teaching example"
+        },
+        {
+          "id": "D",
+          "text": "Skip practice because a filter exists"
+        }
+      ],
+      "answer": "A",
+      "why": "The misses are on the human path the filter did not catch. Practice and an easy way to report are the program controls that fit.",
+      "trap": "A new firewall brand does not teach anyone to recognize the lure that already arrived."
+    },
+    {
+      "id": "q76",
+      "n": 76,
+      "kind": "mcq",
+      "domain": "D5",
+      "stem": "An external party will test the company's controls against the written requirements and keep the working papers. Which word fits?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Audit"
+        },
+        {
+          "id": "B",
+          "text": "A lunch-and-learn"
+        },
+        {
+          "id": "C",
+          "text": "Risk acceptance"
+        },
+        {
+          "id": "D",
+          "text": "A load test of a content network only"
+        }
+      ],
+      "answer": "A",
+      "why": "An audit checks practice against criteria and keeps evidence of that check.",
+      "trap": "An informal gap conversation is not the same as an audit with working papers."
+    },
+    {
+      "id": "q77",
+      "n": 77,
+      "kind": "mcq",
+      "domain": "D5",
+      "stem": "The company buys cyber insurance and keeps its firewall program. What did the insurance do?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Transferred some of the financial impact. It did not remove the operational risk."
+        },
+        {
+          "id": "B",
+          "text": "The insurer now patches the servers"
+        },
+        {
+          "id": "C",
+          "text": "Incidents no longer need a response plan"
+        },
+        {
+          "id": "D",
+          "text": "Avoided the risk entirely"
+        }
+      ],
+      "answer": "A",
+      "why": "Transfer shifts some of the loss. The incident can still happen, so the controls and the plan stay.",
+      "trap": "A policy is not a patch, and it is not avoidance."
+    },
+    {
+      "id": "q78",
+      "n": 78,
+      "kind": "mcq",
+      "domain": "D5",
+      "stem": "Two companies will share threat indicators and want the secrecy terms written down before the feed is turned on. Which agreement fits?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A non-disclosure agreement"
+        },
+        {
+          "id": "B",
+          "text": "A service level agreement for a product neither company is buying"
+        },
+        {
+          "id": "C",
+          "text": "A public blog post of the indicators"
+        },
+        {
+          "id": "D",
+          "text": "A trademark filing"
+        }
+      ],
+      "answer": "A",
+      "why": "An NDA is the secrecy agreement you put in place before the sensitive feed starts.",
+      "trap": "An SLA is about service levels, and there is no service being purchased here."
+    },
+    {
+      "id": "q79",
+      "n": 79,
+      "kind": "mcq",
+      "domain": "D5",
+      "stem": "Who sets how much risk the organization is willing to carry?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Leadership, as the risk appetite the governance process names"
+        },
+        {
+          "id": "B",
+          "text": "The newest analyst, because they see the tickets"
+        },
+        {
+          "id": "C",
+          "text": "The vulnerability scanner's default profile"
+        },
+        {
+          "id": "D",
+          "text": "A vendor brochure"
+        }
+      ],
+      "answer": "A",
+      "why": "Risk appetite is a governance decision. Leadership owns it.",
+      "trap": "A scanner default is a tool setting, not the organization's appetite."
+    },
+    {
+      "id": "q80",
+      "n": 80,
+      "kind": "mcq",
+      "domain": "D5",
+      "stem": "A regulation the company is subject to requires notice after a breach of personal data. The incident plan never mentions notice. What should change?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Name who decides, who is told, and the clock, and put that duty in the plan"
+        },
+        {
+          "id": "B",
+          "text": "Wait to see if anyone complains"
+        },
+        {
+          "id": "C",
+          "text": "Post it on a social network first"
+        },
+        {
+          "id": "D",
+          "text": "Keep the plan technical and skip notice"
+        }
+      ],
+      "answer": "A",
+      "why": "If notice is a duty, the plan has to say who makes the call and how fast.",
+      "trap": "A technical-only plan that omits a legal duty will miss the deadline."
+    }
+  ]
+}

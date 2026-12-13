@@ -1,0 +1,57 @@
+---
+import Lab from '../../layouts/Lab.astro';
+import DrillApp from '../../components/pbq/DrillApp';
+import { loadDrills } from '../../lib/pbq/catalog';
+import { INDEPENDENT_NOTICE, ORIGINAL_NOTICE, STUDY_PACK_URL } from '../../lib/links';
+import type { Drill } from '../../lib/pbq/types';
+
+export function getStaticPaths() {
+  return loadDrills().map((drill) => ({
+    params: { slug: drill.slug },
+    props: { drill },
+  }));
+}
+
+interface Props {
+  drill: Drill;
+}
+
+const { drill } = Astro.props;
+const drills = loadDrills();
+const index = drills.findIndex((item) => item.slug === drill.slug);
+const prev = index > 0 ? drills[index - 1] : null;
+const next = index < drills.length - 1 ? drills[index + 1] : null;
+const title = `${drill.code} ${drill.title} — Late Watch Defense™`;
+const description = `${drill.summary} Original practice lab from Late Watch Defense™.`;
+---
+
+<Lab title={title} description={description} canonicalPath={`/pbq-lab/${drill.slug}/`}>
+  <article class="wrap drill-page">
+    <p class="kicker">{drill.code}</p>
+    <h1>{drill.title}</h1>
+    <ul class="lab-exams" aria-label={`Exams for ${drill.code}`}>
+      {drill.exams.map((exam) => <li>{exam}</li>)}
+    </ul>
+    <p class="minutes">About {drill.minutes} minutes · {drill.template}</p>
+    <p class="notice">{INDEPENDENT_NOTICE}</p>
+    <p class="notice">{ORIGINAL_NOTICE}</p>
+    <p>
+      <a href={`/dl/${drill.slug}`}>Download this episode's cram sheet PDF</a>
+    </p>
+    <noscript>
+      <p>This drill runs in your browser. Enable JavaScript to place items and grade it. The PDF link above still works.</p>
+    </noscript>
+    <h2 class="board-heading">Interactive board</h2>
+    <DrillApp client:load drill={drill} />
+    <nav class="drill-nav" aria-label="Drill sequence">
+      {prev ? <a href={`/pbq-lab/${prev.slug}/`}>Previous: {prev.code}</a> : <span></span>}
+      <a href="/pbq-lab/">All drills</a>
+      {next ? <a href={`/pbq-lab/${next.slug}/`}>Next: {next.code}</a> : <a href="/pbq-lab/exam/">Practice exam</a>}
+    </nav>
+    <p>
+      <a href={STUDY_PACK_URL} target="_blank" rel="noopener noreferrer">
+        View Study Pack on Amazon<span class="visually-hidden"> (opens in a new tab)</span>
+      </a>
+    </p>
+  </article>
+</Lab>

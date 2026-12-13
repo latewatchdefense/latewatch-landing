@@ -18,6 +18,7 @@ const site = Astro.site ?? new URL('https://example.invalid');
 const canonical = new URL(canonicalPath, site).href;
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const cramCurrent = currentPath === '/cram-sheets';
+const labCurrent = currentPath === '/pbq-lab' || currentPath.startsWith('/pbq-lab/');
 const shareImage = new URL('/og-card-1200x630.png', site).href;
 const shareAlt =
   'Late Watch Defense™ shield with the host, and the line Defense-First Cyber Guides and Security+ PBQ Cram Sheets.';
@@ -86,6 +87,9 @@ const jsonLd = {
             <li><a href="/#links">Links</a></li>
             <li>
               <a href="/cram-sheets" aria-current={cramCurrent ? 'page' : undefined}>Cram Sheets</a>
+            </li>
+            <li>
+              <a href="/pbq-lab/" aria-current={labCurrent ? 'page' : undefined}>PBQ Lab</a>
             </li>
             <li>
               <a href={subscribe} rel="noopener" target="_blank">

@@ -1,0 +1,504 @@
+{
+  "slug": "pbq-04",
+  "code": "PBQ-04",
+  "title": "Infected Hosts, Impossible Travel & DNS",
+  "summary": "Mark the five hosts, match each attack to the fix that closes that path, and restore the DNS A records.",
+  "exams": ["SY0-701"],
+  "minutes": 18,
+  "timedSeconds": 1080,
+  "accent": "sunset",
+  "template": "Hosts + DNS",
+  "scenario": "Original practice lab for a fictional network behind FW-EDGE-01. Finance is 172.16.20.0/24. Operations is 10.40.8.0/24. 192.0.2.0/24 is the attacker side. 198.51.100.0/24 is legitimate web. The portal name is portal.northstar-ops.example. Let the timestamps decide.",
+  "parts": [
+    {
+      "id": "hosts",
+      "type": "match",
+      "domain": "D4",
+      "title": "Part A — Patient-zero host triage",
+      "instructions": "Mark each host once: Origin, Infected, or Clean. Do not balance the labels. Clean needs proof. Quarantined is not clean. Pinged is not infected.",
+      "logs": [
+        { "id": "l3", "tag": "Firewall", "text": "Row 3 | 10.40.8.11 to 192.0.2.77:443 | application http | 486,310 server bytes | HTTP on 443 (protocol/port mismatch)" },
+        { "id": "l3b", "tag": "Antivirus", "text": "11/03/2026 17:58 | 10.40.8.11 | Warn | New executable: lsas5.exe (looks like lsass.exe)" },
+        { "id": "l3c", "tag": "Antivirus", "text": "18:10 | 10.40.8.11 | Real-time protection off" },
+        { "id": "l4", "tag": "Firewall", "text": "Row 4 | 10.40.8.11 to 192.0.2.77:8443 | beacon" },
+        { "id": "l5", "tag": "Firewall", "text": "Row 5 | 11/03/2026 18:12:09 | 10.40.8.11 to 172.16.20.14:445 | smbv1" },
+        { "id": "l8", "tag": "Firewall", "text": "Rows 8-10 | 22:40 | 172.16.20.14 ICMP ping sweep, including 172.16.20.55" },
+        { "id": "l13", "tag": "Firewall", "text": "Rows 13-14 | 172.16.20.14 to 10.40.8.24 | SMBv2 445 and RPC 135" },
+        { "id": "l24", "tag": "Antivirus", "text": "10.40.8.24 | Run key added by lsas5.exe | HKCU\\...\\CurrentVersion\\Run\\LsaHelper" },
+        { "id": "l15", "tag": "Firewall", "text": "Row 15 | 10.40.8.24 to 192.0.2.84:8443 | ssl | 7,418,220 bytes out (7.4 MB)" },
+        { "id": "l16", "tag": "Firewall", "text": "Row 16 | 02:06:48 | 172.16.20.14 to 172.16.20.29:445 | smbv1" },
+        { "id": "l29", "tag": "Antivirus", "text": "11/04/2026 13:05 | 172.16.20.29 | File found lsas5.exe ... File quarantined" },
+        { "id": "l55", "tag": "Antivirus", "text": "11/04/2026 13:06-13:21 | 172.16.20.55 | Full scan | 412,876 files | removed 0 | quarantined 0 | boot sector clean" },
+        { "id": "l55b", "tag": "Firewall", "text": "Rows 1, 7, 17, 19, 21 | 172.16.20.55 | normal 443/ssl only to legitimate web (198.51.100.0/24)" }
+      ],
+      "rows": [
+        {
+          "id": "h11",
+          "title": "10.40.8.11",
+          "subtitle": "Operations",
+          "evidence": "First host to pull a payload from outside over plain HTTP on port 443. 17:58 new lsas5.exe. 18:10 real-time protection off. Beacons on 8443. 18:12:09 spreads over SMBv1 to 172.16.20.14.",
+          "fields": [
+            {
+              "id": "label",
+              "label": "Host status",
+              "options": [
+                { "id": "origin", "text": "Origin" },
+                { "id": "infected", "text": "Infected" },
+                { "id": "clean", "text": "Clean" }
+              ],
+              "answer": "origin",
+              "why": "The earliest compromise is the origin. Dot eleven pulls the payload, fakes lsass.exe, turns protection off, beacons, and then spreads.",
+              "trap": "marking the first host that got pinged, instead of the first host that pulled the payload."
+            }
+          ]
+        },
+        {
+          "id": "h14",
+          "title": "172.16.20.14",
+          "subtitle": "Finance",
+          "evidence": "First host reached from the origin over SMBv1. 22:40 ICMP ping sweep. Reaches 10.40.8.24 over SMBv2 445 and RPC 135. 02:06:48 reaches 172.16.20.29 over SMBv1.",
+          "fields": [
+            {
+              "id": "label",
+              "label": "Host status",
+              "options": [
+                { "id": "origin", "text": "Origin" },
+                { "id": "infected", "text": "Infected" },
+                { "id": "clean", "text": "Clean" }
+              ],
+              "answer": "infected",
+              "why": "Dot fourteen is the first host the origin reaches, and it keeps spreading. Infected, not the origin.",
+              "trap": "calling it the origin because it runs the ping sweep. The sweep is later. The download from outside was earlier, on dot eleven."
+            }
+          ]
+        },
+        {
+          "id": "h24",
+          "title": "10.40.8.24",
+          "subtitle": "Operations",
+          "evidence": "Run key added by lsas5.exe. Sends 7.4 MB out to 192.0.2.84 on 8443.",
+          "fields": [
+            {
+              "id": "label",
+              "label": "Host status",
+              "options": [
+                { "id": "origin", "text": "Origin" },
+                { "id": "infected", "text": "Infected" },
+                { "id": "clean", "text": "Clean" }
+              ],
+              "answer": "infected",
+              "why": "A run key from lsas5.exe plus a 7.4 MB outbound transfer means the host is infected.",
+              "trap": "calling the exfil host the origin because it moved the most data. The timeline starts earlier, on dot eleven."
+            }
+          ]
+        },
+        {
+          "id": "h29",
+          "title": "172.16.20.29",
+          "subtitle": "Finance",
+          "evidence": "11/04/2026 13:05 antivirus: File found lsas5.exe ... File quarantined. Landed, then caught.",
+          "fields": [
+            {
+              "id": "label",
+              "label": "Host status",
+              "options": [
+                { "id": "origin", "text": "Origin" },
+                { "id": "infected", "text": "Infected" },
+                { "id": "clean", "text": "Clean" }
+              ],
+              "answer": "infected",
+              "why": "The file landed, then the product quarantined it. Landed, then caught, is still infected.",
+              "trap": "quarantined is not clean."
+            }
+          ]
+        },
+        {
+          "id": "h55",
+          "title": "172.16.20.55",
+          "subtitle": "Finance",
+          "evidence": "Pinged during the sweep. Updated full scan: 0 removed, 0 quarantined, boot sector clean. Normal HTTPS on 443 only.",
+          "fields": [
+            {
+              "id": "label",
+              "label": "Host status",
+              "options": [
+                { "id": "origin", "text": "Origin" },
+                { "id": "infected", "text": "Infected" },
+                { "id": "clean", "text": "Clean" }
+              ],
+              "answer": "clean",
+              "why": "Clean needs proof: an updated scan, nothing removed, nothing quarantined, a clean boot sector, and normal 443 traffic. This host has that proof.",
+              "trap": "pinged is not infected. Being next to an infected host is not proof."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "matrix",
+      "type": "match",
+      "domain": "D2",
+      "title": "Part B — Attack-to-remediation and DNS A-record verification",
+      "instructions": "Match the keyword to the attack, then the fix that closes that exact door. On the DNS rows, name what changed and restore the records that should be published.",
+      "logs": [
+        { "id": "v5", "tag": "VPN", "text": "Day 5 #5 | 07:44:12 | Success | 198.51.100.42 | Denver-CO-USA" },
+        { "id": "v6", "tag": "VPN", "text": "Day 5 #6 | 08:52:19 | Success | 203.0.113.88 | Frankfurt-Germany" },
+        { "id": "v7", "tag": "VPN", "text": "Day 5 #7 | 08:54:03 | Success | 203.0.113.91 | Frankfurt-Germany" },
+        { "id": "v8", "tag": "VPN", "text": "Day 5 #8 | 09:01:47 | Success | 198.51.100.42 | Denver-CO-USA" },
+        { "id": "v9", "tag": "VPN", "text": "Day 5 #9 | 15:18:22 | Success | 198.51.100.42 | Denver-CO-USA" },
+        { "id": "d1", "tag": "DNS", "text": "Baseline | portal.northstar-ops.example | @ | A | 172.16.50.10 | TTL 3600" },
+        { "id": "d2", "tag": "DNS", "text": "Baseline | portal | A | 172.16.50.10 | TTL 3600" },
+        { "id": "d3", "tag": "DNS", "text": "Ten days later | @ | A | 203.0.113.199 | TTL 3600 | 203.0.113.199 is not owned by the organization" },
+        { "id": "d4", "tag": "DNS", "text": "Ten days later | portal | A | 203.0.113.199 | TTL 3600" }
+      ],
+      "rows": [
+        {
+          "id": "travel",
+          "title": "VPN log",
+          "subtitle": "One account, nine logins. Days 1-5 mornings succeed from Denver.",
+          "evidence": "Denver to Frankfurt in 68 min 07 s, then Frankfurt back to Denver in 7 min 44 s. About 5,000 miles. Every row says Success. No logout times are shown.",
+          "fields": [
+            {
+              "id": "indicator",
+              "label": "Indicator",
+              "options": [
+                { "id": "travel", "text": "Impossible travel" },
+                { "id": "concurrent", "text": "Concurrent session usage" },
+                { "id": "lock", "text": "Account lockout" },
+                { "id": "blocked", "text": "Blocked content" }
+              ],
+              "answer": "travel",
+              "why": "Far apart and too fast. Denver to Frankfurt and back cannot be one person on one path.",
+              "trap": "no logout times, so nothing proves two sessions overlapped. Every row says Success, so it is not a lockout. Blocked content is a proxy event, not this VPN login."
+            },
+            {
+              "id": "fix",
+              "label": "Fix",
+              "options": [
+                { "id": "mfa", "text": "Revoke active sessions, reset the password, and require phishing-resistant MFA on the VPN" },
+                { "id": "unlock", "text": "Unlock the account" },
+                { "id": "allow", "text": "Add the Frankfurt addresses to an allow list" },
+                { "id": "off", "text": "Disable the VPN until next quarter" }
+              ],
+              "answer": "mfa",
+              "why": "Revoke the sessions, reset the password, put phishing-resistant MFA on the VPN, then find the leak and review what the account touched.",
+              "trap": "treating a string of successes as harmless, or only killing one session and leaving the credential in place."
+            }
+          ]
+        },
+        {
+          "id": "worm",
+          "title": "Database cluster",
+          "evidence": "Malicious code spreads automatically across internal subnets and logs into PostgreSQL with factory-set admin credentials.",
+          "fields": [
+            {
+              "id": "attack",
+              "label": "Attack",
+              "options": [
+                { "id": "worm", "text": "Worm" },
+                { "id": "virus", "text": "Virus" },
+                { "id": "backdoor", "text": "Backdoor" },
+                { "id": "keylogger", "text": "Keylogger" },
+                { "id": "botnet", "text": "Botnet" },
+                { "id": "rat", "text": "RAT" },
+                { "id": "ransom", "text": "Ransomware" },
+                { "id": "spyware", "text": "Spyware" }
+              ],
+              "answer": "worm",
+              "why": "It spreads by itself across networks. A worm does not wait for a person to open it.",
+              "trap": "calling it a virus. A virus needs someone to run the program it is attached to."
+            },
+            {
+              "id": "fix",
+              "label": "Remediation",
+              "options": [
+                { "id": "app-pw", "text": "Change the default application password" },
+                { "id": "sys-pw", "text": "Change the default system password" },
+                { "id": "patch", "text": "Apply the latest patches" },
+                { "id": "review", "text": "Conduct a code review" },
+                { "id": "push", "text": "Implement 2FA using push notification" },
+                { "id": "ddos", "text": "Enable DDoS protection" },
+                { "id": "hips", "text": "Implement a host-based IPS" },
+                { "id": "rdp", "text": "Disable remote access services (RDP, SSH)" }
+              ],
+              "answer": "app-pw",
+              "why": "The database is an application. Change the factory application password. That is the door this worm is using.",
+              "trap": "patching does not change a default password. The patched servers still accept the factory admin login."
+            }
+          ]
+        },
+        {
+          "id": "backdoor",
+          "title": "Internal HR portal",
+          "evidence": "An undocumented maintenance login in a custom HR web portal skips normal authentication.",
+          "fields": [
+            {
+              "id": "attack",
+              "label": "Attack",
+              "options": [
+                { "id": "worm", "text": "Worm" },
+                { "id": "virus", "text": "Virus" },
+                { "id": "backdoor", "text": "Backdoor" },
+                { "id": "keylogger", "text": "Keylogger" },
+                { "id": "botnet", "text": "Botnet" },
+                { "id": "rat", "text": "RAT" },
+                { "id": "ransom", "text": "Ransomware" },
+                { "id": "spyware", "text": "Spyware" }
+              ],
+              "answer": "backdoor",
+              "why": "An undocumented login that skips authentication is a backdoor. Backdoor is exam-prep vocabulary here, not a quoted objectives term.",
+              "trap": "looking for it in a firewall rule. The hole is in the custom code."
+            },
+            {
+              "id": "fix",
+              "label": "Remediation",
+              "options": [
+                { "id": "app-pw", "text": "Change the default application password" },
+                { "id": "sys-pw", "text": "Change the default system password" },
+                { "id": "patch", "text": "Apply the latest patches" },
+                { "id": "review", "text": "Conduct a code review" },
+                { "id": "push", "text": "Implement 2FA using push notification" },
+                { "id": "ddos", "text": "Enable DDoS protection" },
+                { "id": "hips", "text": "Implement a host-based IPS" },
+                { "id": "rdp", "text": "Disable remote access services (RDP, SSH)" }
+              ],
+              "answer": "review",
+              "why": "Find the hidden login with a code review.",
+              "trap": "turning off RDP. This portal is a web login, not a remote-desktop service."
+            }
+          ]
+        },
+        {
+          "id": "keylog",
+          "title": "CFO workstation",
+          "evidence": "A small inline USB adapter behind the keyboard captures typed passwords and sends them wirelessly.",
+          "fields": [
+            {
+              "id": "attack",
+              "label": "Attack",
+              "options": [
+                { "id": "worm", "text": "Worm" },
+                { "id": "virus", "text": "Virus" },
+                { "id": "backdoor", "text": "Backdoor" },
+                { "id": "keylogger", "text": "Keylogger" },
+                { "id": "botnet", "text": "Botnet" },
+                { "id": "rat", "text": "RAT" },
+                { "id": "ransom", "text": "Ransomware" },
+                { "id": "spyware", "text": "Spyware" }
+              ],
+              "answer": "keylogger",
+              "why": "It captures what is typed. That is a keylogger, sitting in the keyboard path.",
+              "trap": "calling it spyware in general and stopping there. The keyword is the capture of keystrokes."
+            },
+            {
+              "id": "fix",
+              "label": "Remediation",
+              "options": [
+                { "id": "app-pw", "text": "Change the default application password" },
+                { "id": "sys-pw", "text": "Change the default system password" },
+                { "id": "patch", "text": "Apply the latest patches" },
+                { "id": "review", "text": "Conduct a code review" },
+                { "id": "push", "text": "Implement 2FA using push notification" },
+                { "id": "ddos", "text": "Enable DDoS protection" },
+                { "id": "hips", "text": "Implement a host-based IPS" },
+                { "id": "rdp", "text": "Disable remote access services (RDP, SSH)" }
+              ],
+              "answer": "push",
+              "why": "A stolen password alone should not be enough. Add a second factor. Push prompts can be spammed, so number matching or phishing-resistant MFA is stronger.",
+              "trap": "only resetting the password. The adapter is still in the keyboard path and will capture the new one."
+            }
+          ]
+        },
+        {
+          "id": "botnet",
+          "title": "Customer web portal",
+          "evidence": "Thousands of compromised IoT cameras flood the portal with half-open TCP SYN requests until legitimate users time out.",
+          "fields": [
+            {
+              "id": "attack",
+              "label": "Attack",
+              "options": [
+                { "id": "worm", "text": "Worm" },
+                { "id": "virus", "text": "Virus" },
+                { "id": "backdoor", "text": "Backdoor" },
+                { "id": "keylogger", "text": "Keylogger" },
+                { "id": "botnet", "text": "Botnet" },
+                { "id": "rat", "text": "RAT" },
+                { "id": "ransom", "text": "Ransomware" },
+                { "id": "spyware", "text": "Spyware" }
+              ],
+              "answer": "botnet",
+              "why": "Thousands of compromised devices, one flood. Botnet is exam-prep vocabulary here. The named activity is a DDoS SYN flood.",
+              "trap": "blocking one camera address and calling the flood over."
+            },
+            {
+              "id": "fix",
+              "label": "Remediation",
+              "options": [
+                { "id": "app-pw", "text": "Change the default application password" },
+                { "id": "sys-pw", "text": "Change the default system password" },
+                { "id": "patch", "text": "Apply the latest patches" },
+                { "id": "review", "text": "Conduct a code review" },
+                { "id": "push", "text": "Implement 2FA using push notification" },
+                { "id": "ddos", "text": "Enable DDoS protection" },
+                { "id": "hips", "text": "Implement a host-based IPS" },
+                { "id": "rdp", "text": "Disable remote access services (RDP, SSH)" }
+              ],
+              "answer": "ddos",
+              "why": "Turn on DDoS protection so the half-open floods are absorbed before users time out.",
+              "trap": "a host-based IPS on one camera does not stop thousands of other devices."
+            }
+          ]
+        },
+        {
+          "id": "rat",
+          "title": "Accounting laptop",
+          "evidence": "A trojanized invoice PDF is opened. A persistent outbound channel lets an attacker run commands remotely.",
+          "fields": [
+            {
+              "id": "attack",
+              "label": "Attack",
+              "options": [
+                { "id": "worm", "text": "Worm" },
+                { "id": "virus", "text": "Virus" },
+                { "id": "backdoor", "text": "Backdoor" },
+                { "id": "keylogger", "text": "Keylogger" },
+                { "id": "botnet", "text": "Botnet" },
+                { "id": "rat", "text": "RAT" },
+                { "id": "ransom", "text": "Ransomware" },
+                { "id": "spyware", "text": "Spyware" }
+              ],
+              "answer": "rat",
+              "why": "A trojan hides in something that looks useful. The remote-command channel makes this one a remote access trojan. RAT appears in the acronym list.",
+              "trap": "stopping at trojan and missing the remote control channel, which is the keyword for the RAT row."
+            },
+            {
+              "id": "fix",
+              "label": "Remediation",
+              "options": [
+                { "id": "app-pw", "text": "Change the default application password" },
+                { "id": "sys-pw", "text": "Change the default system password" },
+                { "id": "patch", "text": "Apply the latest patches" },
+                { "id": "review", "text": "Conduct a code review" },
+                { "id": "push", "text": "Implement 2FA using push notification" },
+                { "id": "ddos", "text": "Enable DDoS protection" },
+                { "id": "hips", "text": "Implement a host-based IPS" },
+                { "id": "rdp", "text": "Disable remote access services (RDP, SSH)" }
+              ],
+              "answer": "hips",
+              "why": "The trojan has its own outbound channel. A host-based IPS on the laptop can see and block that channel.",
+              "trap": "turning off remote desktop. The trojan's own channel stays open."
+            }
+          ]
+        },
+        {
+          "id": "dns-name",
+          "title": "DNS change",
+          "subtitle": "portal.northstar-ops.example",
+          "evidence": "Both A records moved from 172.16.50.10 to 203.0.113.199. TTL stayed 3600. The new address is not owned by the organization. The look-alike portal is up and answering.",
+          "fields": [
+            {
+              "id": "name",
+              "label": "What happened",
+              "options": [
+                { "id": "poison", "text": "DNS poisoning" },
+                { "id": "ransom", "text": "Ransomware compromise" },
+                { "id": "spy", "text": "Spyware infection" },
+                { "id": "ddos", "text": "DDoS attack" }
+              ],
+              "answer": "poison",
+              "why": "The records moved to an outside address the organization does not own, and the TTL did not change. Users are sent somewhere else. DNS poisoning is the exam-prep name. Field notes also say DNS hijacking or DNS infrastructure tampering.",
+              "trap": "a DDoS knocks a service over. It does not rewrite records. Ransomware encrypts. Spyware watches. This portal is up, fast, and answering from someone else's server."
+            }
+          ]
+        },
+        {
+          "id": "dns-apex",
+          "title": "Restore @",
+          "subtitle": "Authoritative record for @",
+          "evidence": "Baseline was A 172.16.50.10. Ten days later it is A 203.0.113.199. Put the real record back.",
+          "fields": [
+            {
+              "id": "type",
+              "label": "Record type",
+              "options": [
+                { "id": "a", "text": "A" },
+                { "id": "cname", "text": "CNAME" },
+                { "id": "mx", "text": "MX" },
+                { "id": "txt", "text": "TXT" }
+              ],
+              "answer": "a",
+              "why": "Both rows in this drill are A records. Restore type A. A CNAME value is a name, never an IP address.",
+              "trap": "pointing a CNAME at 172.16.50.10. That is not a valid CNAME, and this drill does not use CNAME at all."
+            },
+            {
+              "id": "value",
+              "label": "Record value",
+              "options": [
+                { "id": "good", "text": "172.16.50.10" },
+                { "id": "bad", "text": "203.0.113.199" },
+                { "id": "name", "text": "portal.northstar-ops.example" }
+              ],
+              "answer": "good",
+              "why": "Restore the baseline internal address, 172.16.50.10.",
+              "trap": "leaving 203.0.113.199 because the portal still loads. It loads from a server the organization does not own."
+            }
+          ]
+        },
+        {
+          "id": "dns-portal",
+          "title": "Restore portal",
+          "subtitle": "Authoritative record for portal",
+          "evidence": "The portal name moved with the apex name. Same TTL. Same outside address.",
+          "fields": [
+            {
+              "id": "type",
+              "label": "Record type",
+              "options": [
+                { "id": "a", "text": "A" },
+                { "id": "cname", "text": "CNAME" },
+                { "id": "mx", "text": "MX" },
+                { "id": "txt", "text": "TXT" }
+              ],
+              "answer": "a",
+              "why": "The portal row is an A record too. Do not alias it with a CNAME to an address.",
+              "trap": "a CNAME to an IP is not how this record is written, and it is not a legal CNAME target."
+            },
+            {
+              "id": "value",
+              "label": "Record value",
+              "options": [
+                { "id": "good", "text": "172.16.50.10" },
+                { "id": "bad", "text": "203.0.113.199" },
+                { "id": "name", "text": "portal.northstar-ops.example" }
+              ],
+              "answer": "good",
+              "why": "Point portal back at 172.16.50.10, the address from the baseline assessment.",
+              "trap": "setting the value to the portal's own name and calling that a fix."
+            }
+          ]
+        },
+        {
+          "id": "dns-fix",
+          "title": "DNS fix",
+          "evidence": "Someone who can edit the zone changed the real records. DNSSEC checks answers. It does not stop a stolen login at the DNS host.",
+          "fields": [
+            {
+              "id": "fix",
+              "label": "Primary fix",
+              "options": [
+                { "id": "restore", "text": "Restore both A records to 172.16.50.10, flush resolver caches, put MFA on the DNS hosting and registrar accounts, and enable DNSSEC" },
+                { "id": "delete", "text": "Delete the zone" },
+                { "id": "cname", "text": "Set both names to CNAME 203.0.113.199" },
+                { "id": "flush", "text": "Only flush the cache and leave the new addresses" }
+              ],
+              "answer": "restore",
+              "why": "Restore the authoritative A records, flush caches, lock the account that can change DNS, and enable DNSSEC. DNSSEC adds origin authentication and integrity, but a stolen DNS-account login changes the real records at the source, so account MFA matters most.",
+              "trap": "treating DNSSEC as a substitute for MFA on the account that edits the zone, or flushing caches while the bad A records stay in place."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
