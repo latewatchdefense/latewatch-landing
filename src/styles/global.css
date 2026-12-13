@@ -157,6 +157,17 @@ a:hover {
   text-decoration-color: var(--amber);
 }
 
+.nav-list a[aria-current='page'] {
+  color: var(--amber);
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--amber);
+}
+
+.site-header nav {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .hero {
   padding-block: 1.5rem 2.75rem;
 }

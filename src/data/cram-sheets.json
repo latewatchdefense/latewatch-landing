@@ -1,0 +1,46 @@
+[
+  {
+    "slug": "pbq-01",
+    "code": "PBQ-01",
+    "title": "Firewalls, ACLs & Network Diagrams",
+    "episodeTitle": "Security+ PBQs: Firewall ACLs & Network Diagrams (SY0-701/801)",
+    "exams": ["SY0-701", "SY0-801"],
+    "pages": 7,
+    "summary": "Common ports, ACL rule order, network zone placement, and three original practice PBQ walkthroughs.",
+    "pdfFileId": "1TwLZNzEC-Kr6LUbXyfsUFQPdXr0koCe4",
+    "folderUrl": "https://drive.google.com/drive/folders/1s74aGlQMwDNK1KjyYVla4pXBVu1fVzSf"
+  },
+  {
+    "slug": "pbq-02",
+    "code": "PBQ-02",
+    "title": "Log Analysis, SIEM Alerts & Attack Identification",
+    "episodeTitle": "Security+ PBQs: Log Analysis & SIEM Alerts (SY0-701/801)",
+    "exams": ["SY0-701", "SY0-801"],
+    "pages": 7,
+    "summary": "Windows/Linux event IDs, log paths, HTTP status codes, attack signatures, and three original practice PBQs.",
+    "pdfFileId": "100jDSQrF-YxFZa7Oc4ZPT3oUKeeBSW9_",
+    "folderUrl": "https://drive.google.com/drive/folders/1twja3Ems5e2C0jQiXrYH9IcKf7uLbYs1"
+  },
+  {
+    "slug": "pbq-03",
+    "code": "PBQ-03",
+    "title": "Vulnerability Scan Triage & Incident Response",
+    "episodeTitle": "Security+ PBQs: Vuln Triage & Incident Response (SY0-701/801)",
+    "exams": ["SY0-701", "SY0-801"],
+    "pages": 7,
+    "summary": "Domain 4 vulnerability scan triage, prioritization, and incident response walkthroughs.",
+    "pdfFileId": "1NEEHC-46keTdbfQzbiw3BhQFAQ_wupL2",
+    "folderUrl": "https://drive.google.com/drive/folders/16QXh_ATzEz0lQc_DV1ZWfopzSdMaHb1R"
+  },
+  {
+    "slug": "pbq-04",
+    "code": "PBQ-04",
+    "title": "Infected Hosts, Impossible Travel & DNS",
+    "episodeTitle": "Security+ PBQs: Infected Hosts, Impossible Travel & DNS (SY0-701)",
+    "exams": ["SY0-701"],
+    "pages": 2,
+    "summary": "Domain 2 and Domain 4 practice drills covering infected hosts, impossible travel alerts, and DNS analysis.",
+    "pdfFileId": "14LsZrTpsMXPOBgpcUYy__EyTbK1tLEz8",
+    "folderUrl": "https://drive.google.com/drive/folders/1bDDVvwUnWA1P-Bv__HqWzZmdCchEe-ZC?usp=sharing"
+  }
+]
