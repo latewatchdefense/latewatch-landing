@@ -8,7 +8,8 @@
     "pages": 7,
     "summary": "Common ports, ACL rule order, network zone placement, and three original practice PBQ walkthroughs.",
     "pdfFileId": "1TwLZNzEC-Kr6LUbXyfsUFQPdXr0koCe4",
-    "folderUrl": "https://drive.google.com/drive/folders/1s74aGlQMwDNK1KjyYVla4pXBVu1fVzSf"
+    "folderUrl": "https://drive.google.com/drive/folders/1s74aGlQMwDNK1KjyYVla4pXBVu1fVzSf",
+    "preview": "pbq-01-preview.png"
   },
   {
     "slug": "pbq-02",
@@ -19,7 +20,8 @@
     "pages": 7,
     "summary": "Windows/Linux event IDs, log paths, HTTP status codes, attack signatures, and three original practice PBQs.",
     "pdfFileId": "100jDSQrF-YxFZa7Oc4ZPT3oUKeeBSW9_",
-    "folderUrl": "https://drive.google.com/drive/folders/1twja3Ems5e2C0jQiXrYH9IcKf7uLbYs1"
+    "folderUrl": "https://drive.google.com/drive/folders/1twja3Ems5e2C0jQiXrYH9IcKf7uLbYs1",
+    "preview": "pbq-02-preview.png"
   },
   {
     "slug": "pbq-03",
@@ -30,7 +32,8 @@
     "pages": 7,
     "summary": "Domain 4 vulnerability scan triage, prioritization, and incident response walkthroughs.",
     "pdfFileId": "1NEEHC-46keTdbfQzbiw3BhQFAQ_wupL2",
-    "folderUrl": "https://drive.google.com/drive/folders/16QXh_ATzEz0lQc_DV1ZWfopzSdMaHb1R"
+    "folderUrl": "https://drive.google.com/drive/folders/16QXh_ATzEz0lQc_DV1ZWfopzSdMaHb1R",
+    "preview": "pbq-03-preview.png"
   },
   {
     "slug": "pbq-04",
@@ -41,6 +44,7 @@
     "pages": 2,
     "summary": "Domain 2 and Domain 4 practice drills covering infected hosts, impossible travel alerts, and DNS analysis.",
     "pdfFileId": "14LsZrTpsMXPOBgpcUYy__EyTbK1tLEz8",
-    "folderUrl": "https://drive.google.com/drive/folders/1bDDVvwUnWA1P-Bv__HqWzZmdCchEe-ZC?usp=sharing"
+    "folderUrl": "https://drive.google.com/drive/folders/1bDDVvwUnWA1P-Bv__HqWzZmdCchEe-ZC?usp=sharing",
+    "preview": "pbq-04-preview.png"
   }
 ]

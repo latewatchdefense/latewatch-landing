@@ -25,7 +25,7 @@ The home route is `index`. Copy is the recommended landing draft: hero, about, c
 
 `/cram-sheets` lists the free PBQ PDF downloads. The list lives in `src/data/cram-sheets.json`.
 
-To add PBQ-05 or any later sheet, append one object to that file (`slug`, `code`, `title`, `episodeTitle`, `exams`, `pages`, `summary`, `pdfFileId`, `folderUrl`). Both the page and the download allowlist read that file, so one entry updates `/cram-sheets` and `dist/_worker.js` on the next build.
+To add PBQ-05 or any later sheet, append one object to that file (`slug`, `code`, `title`, `episodeTitle`, `exams`, `pages`, `summary`, `pdfFileId`, `folderUrl`, and an optional `preview` filename). Both the page and the download allowlist read that file, so one entry updates `/cram-sheets` and `dist/_worker.js` on the next build. A `preview` value such as `pbq-05-preview.png` points at a page-1 image in `src/assets/cram-sheets/`. If it is omitted, the card still renders.
 
 `npm run build` writes `dist/_routes.json` and `dist/_worker.js` after the static site. Cloudflare Pages runs the worker for `/dl/*`. A known slug redirects to that sheet's Google Drive PDF. `GET` records the download when the D1 binding `DB` is present. `HEAD` redirects and does not count. An unknown slug returns 404 and writes nothing. There is no public stats URL. Counts are read privately from D1.
 
