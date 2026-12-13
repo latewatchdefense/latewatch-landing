@@ -149,12 +149,24 @@
     0 18px 36px -14px rgba(0, 0, 0, 0.72);
 }
 
+.cta-grid {
+  display: grid;
+  gap: 0.8rem;
+}
+
 .exam-cta {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   padding: 1.2rem 1.15rem 1.3rem;
   border: 1.5px solid rgba(255, 179, 58, 0.7);
   color: var(--text);
   text-decoration: none;
+}
+
+.readiness-cta {
+  --accent: #7dd3fc;
+  border-color: rgba(125, 211, 252, 0.75);
 }
 
 .exam-cta h2 {
@@ -558,6 +570,20 @@ progress.is-weak,
   height: auto;
 }
 
+.next-steps {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.next-steps a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .lab-notices {
   padding-bottom: 2rem;
 }
@@ -582,6 +608,7 @@ button:disabled {
 }
 
 @media (min-width: 800px) {
+  .cta-grid,
   .lab-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

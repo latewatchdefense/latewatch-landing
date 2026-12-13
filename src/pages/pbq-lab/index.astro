@@ -28,10 +28,11 @@ const description =
       <h1 id="lab-heading">Interactive Security+ <span>PBQ Lab</span></h1>
       <p class="lab-lede">
         Place the appliances, read the logs, and grade the drill in this browser. Four original practice
-        labs, plus a 90-minute SY0-701 practice exam.
+        labs, a 5-minute readiness quiz, and a 90-minute SY0-701 practice exam.
       </p>
       <ul class="lab-telemetry" aria-label="Lab snapshot">
         <li>4 playable drills</li>
+        <li>5-minute readiness quiz</li>
         <li>90-minute practice exam</li>
         <li>Scores stay on this device</li>
       </ul>
@@ -39,17 +40,28 @@ const description =
   </section>
 
   <section class="wrap lab-section" aria-labelledby="exam-cta-heading">
-    <a class="exam-cta" href="/pbq-lab/exam/">
-      <p class="kicker">Practice exam</p>
-      <h2 id="exam-cta-heading">90-Minute SY0-701 Practice Exam</h2>
-      <p>80 questions: the four interactive drills up front, then 76 original scenario questions across all five domains.</p>
-      <span class="cta-go">Start the practice exam →</span>
-    </a>
+    <div class="cta-grid">
+      <a class="exam-cta" href="/pbq-lab/exam/">
+        <p class="kicker">Practice exam</p>
+        <h2 id="exam-cta-heading">90-Minute SY0-701 Practice Exam</h2>
+        <p>80 questions: the four interactive drills up front, then 76 original scenario questions across all five domains.</p>
+        <span class="cta-go">Start the practice exam →</span>
+      </a>
+      <div class="exam-cta readiness-cta">
+        <div class="lab-card-top">
+          <p class="kicker">Readiness quiz</p>
+          <p class="status-pill" data-pbq-status="readiness" data-testid="status-readiness">Not Started</p>
+        </div>
+        <h2 id="readiness-cta-heading">5-Minute SY0-701 Readiness Quiz</h2>
+        <p>15 original scenarios, three for each domain. Untimed, or a 5:00 sprint. Your best score stays on this device.</p>
+        <a class="cta-go" href="/pbq-lab/readiness/">Start the 5-minute quiz →</a>
+      </div>
+    </div>
   </section>
 
   <section class="wrap lab-section" aria-labelledby="drills-heading">
     <h2 id="drills-heading">Drills</h2>
-    <HubStatus client:load slugs={drills.map((drill) => drill.slug)} />
+    <HubStatus client:load slugs={[...drills.map((drill) => drill.slug), 'readiness']} />
     <ol class="lab-grid">
       {
         drills.map((drill, index) => (

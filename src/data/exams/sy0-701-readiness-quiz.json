@@ -1,0 +1,234 @@
+{
+  "id": "sy0-701-readiness-quiz",
+  "title": "5-Minute SY0-701 Readiness Quiz",
+  "minutes": 5,
+  "seconds": 300,
+  "benchmark": 78,
+  "questions": [
+    {
+      "id": "rq01",
+      "n": 1,
+      "domain": "D1",
+      "stem": "The hallway outside lobby.example.com has a posted sign that says the area is under watch. There is no camera, sensor, or lock on that hallway. Which control type is the sign?",
+      "options": [
+        { "id": "A", "text": "Deterrent" },
+        { "id": "B", "text": "Detective" },
+        { "id": "C", "text": "Corrective" },
+        { "id": "D", "text": "Compensating" }
+      ],
+      "answer": "A",
+      "why": "A deterrent is meant to discourage someone before they act. The sign does not record the act or stop it.",
+      "trap": "A camera would be detective. This hallway has only the sign."
+    },
+    {
+      "id": "rq02",
+      "n": 2,
+      "domain": "D1",
+      "stem": "The security lead lists where MFA is required, then marks the accounts on apps.example.org that still sign in with a password only. The list is the distance between the desired state and what is running. What is that comparison?",
+      "options": [
+        { "id": "A", "text": "A gap analysis" },
+        { "id": "B", "text": "A penetration test" },
+        { "id": "C", "text": "Risk transfer" },
+        { "id": "D", "text": "A tabletop exercise" }
+      ],
+      "answer": "A",
+      "why": "A gap analysis compares the current state with the target state.",
+      "trap": "Writing down the gap is not the same as attacking the systems to prove it."
+    },
+    {
+      "id": "rq03",
+      "n": 3,
+      "domain": "D1",
+      "stem": "Laptop disks are encrypted. An analyst has a customer export open in an editor, and the screen is unlocked. Which state is that open file in?",
+      "options": [
+        { "id": "A", "text": "Data in use" },
+        { "id": "B", "text": "Data at rest" },
+        { "id": "C", "text": "Data in transit" },
+        { "id": "D", "text": "Data in an offline archive" }
+      ],
+      "answer": "A",
+      "why": "The file is open in a running program. Disk encryption does not cover the unlocked screen.",
+      "trap": "At rest is the file sitting on the encrypted disk. In transit is the file moving across a network."
+    },
+    {
+      "id": "rq04",
+      "n": 4,
+      "domain": "D2",
+      "stem": "A scheduled job on jobs.example.net does nothing until a chosen date, then deletes the project shares. Nobody has to click it that day. What is that job?",
+      "options": [
+        { "id": "A", "text": "A logic bomb" },
+        { "id": "B", "text": "A worm" },
+        { "id": "C", "text": "A watering-hole attack" },
+        { "id": "D", "text": "Password spraying" }
+      ],
+      "answer": "A",
+      "why": "A logic bomb stays quiet until a condition is met, then it runs.",
+      "trap": "A worm spreads to other hosts by itself. This job waits on one system for a date."
+    },
+    {
+      "id": "rq05",
+      "n": 5,
+      "domain": "D2",
+      "stem": "A person without a badge follows an employee through the office door before it closes. No computer is involved. What is that?",
+      "options": [
+        { "id": "A", "text": "Shoulder surfing" },
+        { "id": "B", "text": "Tailgating" },
+        { "id": "C", "text": "Smishing" },
+        { "id": "D", "text": "Typosquatting" }
+      ],
+      "answer": "B",
+      "why": "Tailgating is following an authorized person through a physical entry.",
+      "trap": "Shoulder surfing is watching a screen or a keypad. This person used the door."
+    },
+    {
+      "id": "rq06",
+      "n": 6,
+      "domain": "D2",
+      "stem": "A login token captured from 203.0.113.40 is sent again, unchanged, an hour later. The app at auth.example.com accepts it. What is that resend?",
+      "options": [
+        { "id": "A", "text": "A buffer overflow" },
+        { "id": "B", "text": "Cross-site scripting" },
+        { "id": "C", "text": "A replay" },
+        { "id": "D", "text": "A brute-force guess" }
+      ],
+      "answer": "C",
+      "why": "Replay sends a previously valid message again. A short lifetime, a nonce, or binding the token to one session stops it.",
+      "trap": "Brute force is many guesses. This token was not guessed. It was reused."
+    },
+    {
+      "id": "rq07",
+      "n": 7,
+      "domain": "D3",
+      "stem": "The recovery office has racks, power, and network, plus last week's server images. Production is not running there today. Staff would need hours, not minutes, to bring it up. Which site is that?",
+      "options": [
+        { "id": "A", "text": "A hot site" },
+        { "id": "B", "text": "A warm site" },
+        { "id": "C", "text": "A cold site" },
+        { "id": "D", "text": "A honeypot" }
+      ],
+      "answer": "B",
+      "why": "A warm site is partly built. A hot site is already standing by. A cold site is an empty space.",
+      "trap": "Installed hardware does not make it hot. Hot means the service can take over almost immediately."
+    },
+    {
+      "id": "rq08",
+      "n": 8,
+      "domain": "D3",
+      "stem": "The file server uses RAID, so one disk can fail and the share stays up. Someone deletes a folder, and the delete is written to every disk in the set. What is still required?",
+      "options": [
+        { "id": "A", "text": "Another mirror on the same controller" },
+        { "id": "B", "text": "A separate backup the delete does not reach" },
+        { "id": "C", "text": "Turning RAID off so deletes are slower" },
+        { "id": "D", "text": "A longer password on the share" }
+      ],
+      "answer": "B",
+      "why": "RAID keeps the share up when a disk fails. It also copies a mistaken delete.",
+      "trap": "More disks in the same mirror do not bring the folder back."
+    },
+    {
+      "id": "rq09",
+      "n": 9,
+      "domain": "D3",
+      "stem": "The VPN at vpn.example.net should refuse sessions that geolocate outside the two countries where staff work. What control is that?",
+      "options": [
+        { "id": "A", "text": "A screened subnet" },
+        { "id": "B", "text": "Load balancing" },
+        { "id": "C", "text": "Tokenization" },
+        { "id": "D", "text": "Geofencing" }
+      ],
+      "answer": "D",
+      "why": "Geofencing allows or blocks by location.",
+      "trap": "A screened subnet is where a public server sits. It does not choose which countries may connect."
+    },
+    {
+      "id": "rq10",
+      "n": 10,
+      "domain": "D4",
+      "stem": "A staff laptop that can reach files.example.org is reported lost, and it is still online. What is the first useful step?",
+      "options": [
+        { "id": "A", "text": "Revoke its sessions and device certificate, and follow the lost-device plan" },
+        { "id": "B", "text": "Wait to see if the laptop turns up next week" },
+        { "id": "C", "text": "Email the laptop a longer password" },
+        { "id": "D", "text": "Post the serial number on a public site" }
+      ],
+      "answer": "A",
+      "why": "Cut off the account and the device while the plan runs. Do not leave the sessions valid.",
+      "trap": "Waiting leaves the files reachable from the lost machine."
+    },
+    {
+      "id": "rq11",
+      "n": 11,
+      "domain": "D4",
+      "stem": "The team can see that 192.168.20.15 talked to 198.51.100.20 on port 443, for how long, and how many bytes moved. They cannot see the page or the file. Which record is that?",
+      "options": [
+        { "id": "A", "text": "A NetFlow record" },
+        { "id": "B", "text": "A full packet capture of the payload" },
+        { "id": "C", "text": "A screenshot of the desktop" },
+        { "id": "D", "text": "An email header" }
+      ],
+      "answer": "A",
+      "why": "Flow records describe who talked to whom. They do not include the contents.",
+      "trap": "A packet capture would include the payload. This record does not."
+    },
+    {
+      "id": "rq12",
+      "n": 12,
+      "domain": "D4",
+      "stem": "Workstations may run only the applications the image installed. A new binary in a user folder is blocked before it starts. What control is that?",
+      "options": [
+        { "id": "A", "text": "A vulnerability scan" },
+        { "id": "B", "text": "Application allow-listing" },
+        { "id": "C", "text": "A warm site" },
+        { "id": "D", "text": "RAID" }
+      ],
+      "answer": "B",
+      "why": "Allow-listing permits known software and blocks everything else.",
+      "trap": "A scanner reports weaknesses. It does not stop a new binary from launching."
+    },
+    {
+      "id": "rq13",
+      "n": 13,
+      "domain": "D5",
+      "stem": "The handbook says a password manager is recommended, and staff are not written up if they use a different approved vault. Which document type is that recommendation?",
+      "options": [
+        { "id": "A", "text": "A guideline" },
+        { "id": "B", "text": "A mandatory policy" },
+        { "id": "C", "text": "A vendor contract" },
+        { "id": "D", "text": "A statute" }
+      ],
+      "answer": "A",
+      "why": "A guideline is recommended practice. A policy is the rule people must follow.",
+      "trap": "If the text says recommended and there is no penalty, it is not the mandatory policy."
+    },
+    {
+      "id": "rq14",
+      "n": 14,
+      "domain": "D5",
+      "stem": "The business reviews a new public file-share feature, decides the exposure is not worth it, and does not launch the feature. What risk response is that?",
+      "options": [
+        { "id": "A", "text": "Avoidance" },
+        { "id": "B", "text": "Acceptance" },
+        { "id": "C", "text": "Transfer" },
+        { "id": "D", "text": "Mitigation while still offering the feature" }
+      ],
+      "answer": "A",
+      "why": "Avoidance means you do not start the activity that carries the risk.",
+      "trap": "Acceptance would launch it and live with the exposure. Mitigation would launch it with extra controls."
+    },
+    {
+      "id": "rq15",
+      "n": 15,
+      "domain": "D5",
+      "stem": "The incident team sits in a room and walks through a lost-laptop story. No system is failed over. What kind of test is that?",
+      "options": [
+        { "id": "A", "text": "A tabletop exercise" },
+        { "id": "B", "text": "A full interruption test" },
+        { "id": "C", "text": "A parallel test that runs production at the recovery site" },
+        { "id": "D", "text": "A vulnerability scan" }
+      ],
+      "answer": "A",
+      "why": "A tabletop walks through the plan. It does not move production.",
+      "trap": "A full interruption test actually stops the live service. This meeting did not."
+    }
+  ]
+}

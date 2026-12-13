@@ -1,0 +1,36 @@
+---
+import Lab from '../../../layouts/Lab.astro';
+import ReadinessQuizApp from '../../../components/exam/ReadinessQuizApp';
+import quizFile from '../../../data/exams/sy0-701-readiness-quiz.json';
+import practiceFile from '../../../data/exams/sy0-701-practice-1.json';
+import { validateReadiness, type ReadinessQuiz } from '../../../lib/exam/readiness';
+import type { PracticeExam } from '../../../lib/exam/types';
+import { INDEPENDENT_NOTICE, ORIGINAL_NOTICE } from '../../../lib/links';
+
+const quiz = quizFile as ReadinessQuiz;
+validateReadiness(quiz, practiceFile as PracticeExam);
+
+const title = '5-Minute SY0-701 Readiness Quiz — Late Watch Defense™';
+const description =
+  'Fifteen original Late Watch Defense™ scenarios, three for each SY0-701 domain. A short check in the browser. No account.';
+---
+
+<Lab title={title} description={description} canonicalPath="/pbq-lab/readiness/">
+  <article class="wrap drill-page">
+    <p class="kicker">Readiness quiz</p>
+    <h1>5-Minute SY0-701 Readiness Quiz</h1>
+    <p class="lab-lede">
+      Three original scenarios for each of the five domains. Leave it untimed, or switch on the 5:00 sprint.
+      Nothing leaves this browser.
+    </p>
+    <p class="notice">{INDEPENDENT_NOTICE}</p>
+    <p class="notice">{ORIGINAL_NOTICE}</p>
+    <noscript>
+      <p>This quiz runs in your browser. Enable JavaScript to answer it.</p>
+    </noscript>
+    <ReadinessQuizApp client:load quiz={quiz} />
+    <p>
+      <a href="/pbq-lab/">Back to the lab</a>
+    </p>
+  </article>
+</Lab>
