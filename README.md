@@ -1,13 +1,13 @@
 # Late Watch Defense
 
-Static one-page site for the Late Watch Defense channel. Astro builds it to plain files in `dist/`.
+Static site for the Late Watch Defense channel. Astro builds it to plain files in `dist/`.
 
 ## Commands
 
 ```bash
 npm install
 npm run dev       # local dev server
-npm run build     # write the static site to dist/
+npm run build     # write the static site to dist/ and generate the download worker
 npm run preview   # serve dist/ locally
 ```
 
@@ -15,8 +15,33 @@ Node.js 22 or newer is required.
 
 ## Site URL
 
-No channel domain is registered yet. `astro.config.mjs` sets `site` to `https://example.invalid` so canonical and social image URLs resolve. There is a TODO in that file to replace the placeholder before launch.
+`astro.config.mjs` sets `site` to `https://latewatchdefense.com`. Canonical and social image URLs use that origin.
 
 ## Page
 
-One route, `index`. Copy is the recommended landing draft: hero, about, content pillars, YouTube subscribe link, secondary links, and footer. The hero image is the cartoon banner (`src/assets/hero-banner.png`). The build emits AVIF, WebP, and JPEG versions at 480, 768, and 1024 pixels wide. Fonts are self-hosted with `@fontsource` (Anton, Inter, JetBrains Mono). No analytics, cookies, or third-party scripts.
+The home route is `index`. Copy is the recommended landing draft: hero, about, content pillars, YouTube subscribe link, secondary links, and footer. The home and cram-sheet heroes use the host banners in `src/assets/brand/`. Fonts are self-hosted with `@fontsource` (Anton, Inter, JetBrains Mono). No analytics, cookies, or third-party scripts.
+
+## Cram sheets
+
+`/cram-sheets` lists the free PBQ PDF downloads. The list lives in `src/data/cram-sheets.json`.
+
+To add PBQ-05 or any later sheet, append one object to that file (`slug`, `code`, `title`, `episodeTitle`, `exams`, `pages`, `summary`, `pdfFileId`, `folderUrl`, and an optional `preview` filename). Both the page and the download allowlist read that file, so one entry updates `/cram-sheets` and `dist/_worker.js` on the next build. A `preview` value such as `pbq-05-preview.png` points at a page-1 image in `src/assets/cram-sheets/`. If it is omitted, the card still renders.
+
+`npm run build` writes `dist/_routes.json` and `dist/_worker.js` after the static site. Cloudflare Pages runs the worker for `/dl/*`. A known slug redirects to that sheet's Google Drive PDF. `GET` records the download when the D1 binding `DB` is present. `HEAD` redirects and does not count. An unknown slug returns 404 and writes nothing. There is no public stats URL. Counts are read privately from D1.
+
+`downloads` keeps one row per slug (`total`, `last_download_at`). `downloads_daily` keeps one row per slug per UTC day (`count`).
+
+```sql
+CREATE TABLE downloads (
+  slug TEXT PRIMARY KEY,
+  total INTEGER NOT NULL,
+  last_download_at TEXT NOT NULL
+);
+
+CREATE TABLE downloads_daily (
+  slug TEXT NOT NULL,
+  day TEXT NOT NULL,
+  count INTEGER NOT NULL,
+  PRIMARY KEY (slug, day)
+);
+```

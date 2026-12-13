@@ -1,0 +1,137 @@
+/**
+ * Writes dist/_routes.json and dist/_worker.js from src/data/cram-sheets.json.
+ * npm run build runs this after astro build.
+ */
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const sheets = JSON.parse(readFileSync(join(root, 'src/data/cram-sheets.json'), 'utf8'));
+
+if (!Array.isArray(sheets) || sheets.length === 0) {
+  throw new Error('src/data/cram-sheets.json must be a non-empty array');
+}
+
+const allowlist = {};
+
+for (const sheet of sheets) {
+  const slug = String(sheet.slug ?? '')
+    .trim()
+    .toLowerCase();
+  const fileId = String(sheet.pdfFileId ?? '').trim();
+
+  if (!/^[a-z0-9-]+$/.test(slug)) {
+    throw new Error(`Invalid cram sheet slug: ${sheet.slug}`);
+  }
+
+  if (!/^[A-Za-z0-9_-]+$/.test(fileId)) {
+    throw new Error(`Invalid pdfFileId for ${slug}`);
+  }
+
+  if (allowlist[slug]) {
+    throw new Error(`Duplicate cram sheet slug: ${slug}`);
+  }
+
+  allowlist[slug] = `https://drive.google.com/uc?export=download&id=${fileId}`;
+}
+
+const dist = join(root, 'dist');
+mkdirSync(dist, { recursive: true });
+
+const routes = { version: 1, include: ['/dl/*'], exclude: [] };
+writeFileSync(join(dist, '_routes.json'), `${JSON.stringify(routes)}\n`);
+
+const worker = `// Generated from src/data/cram-sheets.json by scripts/build-worker.mjs. Do not edit by hand.
+const ALLOWLIST = ${JSON.stringify(allowlist, null, 2)};
+
+const PRIVATE_HEADERS = {
+  "Cache-Control": "no-store",
+};
+
+function notFound() {
+  return new Response("Not Found", {
+    status: 404,
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      ...PRIVATE_HEADERS,
+    },
+  });
+}
+
+function redirect(target) {
+  return new Response(null, {
+    status: 302,
+    headers: {
+      Location: target,
+      ...PRIVATE_HEADERS,
+    },
+  });
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    const path = url.pathname.length > 1 ? url.pathname.replace(/\\/+$/, "") : url.pathname;
+    const match = /^\\/dl\\/([^/]+)$/i.exec(path);
+
+    if (!match) {
+      return env.ASSETS.fetch(request);
+    }
+
+    let slug = match[1];
+    try {
+      slug = decodeURIComponent(slug);
+    } catch {
+      return notFound();
+    }
+    slug = slug.toLowerCase();
+
+    const target = ALLOWLIST[slug];
+    if (!target) {
+      return notFound();
+    }
+
+    if (request.method === "HEAD") {
+      return redirect(target);
+    }
+
+    if (request.method !== "GET") {
+      return new Response("Method Not Allowed", {
+        status: 405,
+        headers: {
+          Allow: "GET, HEAD",
+          "Content-Type": "text/plain; charset=utf-8",
+          ...PRIVATE_HEADERS,
+        },
+      });
+    }
+
+    if (env?.DB) {
+      try {
+        const now = new Date().toISOString();
+        const day = now.slice(0, 10);
+        const pending = env.DB.batch([
+          env.DB.prepare(
+            "INSERT INTO downloads (slug, total, last_download_at) VALUES (?1, 1, ?2) ON CONFLICT(slug) DO UPDATE SET total = total + 1, last_download_at = excluded.last_download_at",
+          ).bind(slug, now),
+          env.DB.prepare(
+            "INSERT INTO downloads_daily (slug, day, count) VALUES (?1, ?2, 1) ON CONFLICT(slug, day) DO UPDATE SET count = count + 1",
+          ).bind(slug, day),
+        ]);
+        const recorded = Promise.resolve(pending).catch(() => {});
+        if (typeof ctx?.waitUntil === "function") {
+          ctx.waitUntil(recorded);
+        }
+      } catch {
+        // D1 errors must never break a download.
+      }
+    }
+
+    return redirect(target);
+  },
+};
+`;
+
+writeFileSync(join(dist, '_worker.js'), worker);
+console.log(`Wrote dist/_worker.js with ${Object.keys(allowlist).length} cram sheet slug(s).`);

@@ -4,20 +4,23 @@ import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-600.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
 import '../styles/global.css';
-import { Image } from 'astro:assets';
-import logo from '../assets/logo-mark.png';
+import { Picture } from 'astro:assets';
+import lockup from '../assets/brand/logo-lockup-dark.png';
 
 interface Props {
   title: string;
   description: string;
+  canonicalPath?: string;
 }
 
-const { title, description } = Astro.props;
-const site = Astro.site ?? new URL('https://example.invalid');
-const canonical = new URL('/', site).href;
-const shareImage = new URL('/social-share-1200x630.jpg', site).href;
+const { title, description, canonicalPath = '/' } = Astro.props;
+const site = Astro.site ?? new URL('https://latewatchdefense.com');
+const canonical = new URL(canonicalPath, site).href;
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const cramCurrent = currentPath === '/cram-sheets';
+const shareImage = new URL('/og-card-1200x630.png', site).href;
 const shareAlt =
-  'Late Watch Defense crescent-shield mark and the line Defense notes from the night shift, over a night horizon.';
+  'Late Watch Defense™ shield with the host, and the line Defense-First Cyber Guides and Security+ PBQ Cram Sheets.';
 const subscribe = 'https://www.youtube.com/@latewatchdefense';
 
 const jsonLd = {
@@ -39,15 +42,15 @@ const jsonLd = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#06122A" />
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" type="image/png" href="/favicon-512.png" sizes="512x512" />
-    <link rel="apple-touch-icon" href="/favicon-512.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={shareImage} />
-    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={shareAlt} />
@@ -56,30 +59,33 @@ const jsonLd = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={shareImage} />
     <meta name="twitter:image:alt" content={shareAlt} />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
     <header class="site-header" id="top">
       <div class="wrap header-bar">
-        <a class="brand" href="#top">
-          <Image
-            src={logo}
-            alt=""
-            width={96}
-            height={96}
-            format="webp"
-            quality={80}
+        <a class="brand" href="/#top">
+          <Picture
+            src={lockup}
+            formats={['avif', 'webp']}
+            fallbackFormat="png"
+            widths={[400, 600]}
+            sizes="12rem"
+            alt="Late Watch Defense™"
             loading="eager"
+            decoding="async"
             fetchpriority="low"
           />
-          <span>Late Watch Defense</span>
         </a>
         <nav aria-label="Primary">
           <ul class="nav-list">
-            <li><a href="#about">About</a></li>
-            <li><a href="#pillars">Content pillars</a></li>
-            <li><a href="#links">Links</a></li>
+            <li><a href="/#about">About</a></li>
+            <li><a href="/#pillars">Content pillars</a></li>
+            <li><a href="/#links">Links</a></li>
+            <li>
+              <a href="/cram-sheets" aria-current={cramCurrent ? 'page' : undefined}>Cram Sheets</a>
+            </li>
             <li>
               <a href={subscribe} rel="noopener" target="_blank">
                 Subscribe on YouTube<span class="visually-hidden"> (opens in a new tab)</span>
@@ -93,9 +99,23 @@ const jsonLd = {
       <slot />
     </main>
     <footer class="site-footer">
-      <div class="wrap">
-        <p>Defense first. Subscribe to keep watch with us.</p>
-        <p class="legal">© 2026 Late Watch Defense</p>
+      <div class="wrap footer-lockup">
+        <a class="footer-brand" href="/#top">
+          <Picture
+            src={lockup}
+            formats={['avif', 'webp']}
+            fallbackFormat="png"
+            widths={[320, 480]}
+            sizes="10rem"
+            alt="Late Watch Defense™"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+        <div>
+          <p>Defense first. Subscribe to keep watch with us.</p>
+          <p class="legal">© 2026 Late Watch Defense™</p>
+        </div>
       </div>
     </footer>
   </body>

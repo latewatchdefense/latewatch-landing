@@ -1,16 +1,12 @@
 ---
-import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import heroBanner from '../assets/hero-banner.png';
+import heroHome from '../assets/brand/hero-home-2400x900.webp';
 
 const title = 'Late Watch Defense';
 const description =
   "Plain-language breakdowns of the week's security news, plus practical defense you can actually use.";
 
 const subscribe = 'https://www.youtube.com/@latewatchdefense';
-
-const heroAlt =
-  'Cartoon of a tired night-shift security analyst in a hoodie and headset at a desk of glowing monitors, coffee cups and snacks, under a clock reading 02:47 AM STILL HERE and the Late Watch Defense logo.';
 
 const pillars = [
   {
@@ -61,21 +57,17 @@ const secondary = [
 
 <Base title={title} description={description}>
   <section class="hero" aria-labelledby="hero-heading">
-    <div class="wrap hero-grid">
-      <Picture
-        src={heroBanner}
-        formats={['avif', 'webp']}
-        fallbackFormat="jpeg"
-        widths={[480, 768, 1024]}
-        sizes="(min-width: 960px) 36rem, calc(100vw - 2.5rem)"
-        alt={heroAlt}
-        width={1024}
-        quality={72}
-        loading="eager"
-        decoding="async"
-        fetchpriority="high"
-        pictureAttributes={{ class: 'hero-picture' }}
-      />
+    <img
+      class="hero-backdrop"
+      src={heroHome.src}
+      alt=""
+      width={heroHome.width}
+      height={heroHome.height}
+      decoding="async"
+      fetchpriority="high"
+      loading="eager"
+    />
+    <div class="wrap">
       <div class="hero-copy">
         <h1 id="hero-heading">Defense notes from the night shift</h1>
         <p class="lede">{description}</p>
