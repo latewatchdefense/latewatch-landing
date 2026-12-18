@@ -1,0 +1,141 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const title = 'Late Watch Prep Privacy Policy — Late Watch Defense™';
+const description =
+  'Privacy policy for Late Watch Prep, published by Late Watch Defense™. Study data stays on your device. No account, no tracking SDKs, and no sale of personal information.';
+---
+
+<Base title={title} description={description} canonicalPath="/late-watch-prep/privacy/">
+  <article class="policy">
+    <div class="wrap">
+      <h1>Late Watch Prep Privacy Policy</h1>
+      <p class="policy-updated">
+        Last updated: <time datetime="2026-12-18">December 18, 2026</time>
+      </p>
+      <p class="policy-intro">
+        Late Watch Prep is published by Late Watch Defense. It is independent exam preparation for
+        the CompTIA Security+ exam. The Annual plan also includes original practice for CompTIA
+        CySA+ (CS0-003). CompTIA, Security+, and CySA+ are trademarks of CompTIA. CompTIA does not
+        sponsor or endorse this app.
+      </p>
+
+      <section aria-labelledby="on-device">
+        <h2 id="on-device">What stays on your device</h2>
+        <p>
+          Study progress, exam choice, flashcard marks, mock results, and the disclaimer
+          acknowledgement are stored locally on your device. Late Watch Prep does not require an
+          account, does not operate a login server, and does not sell personal information.
+          Uninstalling the app removes the data stored on your device.
+        </p>
+      </section>
+
+      <section aria-labelledby="purchases">
+        <h2 id="purchases">Purchases</h2>
+        <p>
+          Paid access on Android is an auto-renewing subscription processed by Google Play Billing.
+          Late Watch Prep Monthly is $9.99 per month. Late Watch Prep Annual is $39.99 per year.
+          Late Watch Prep does not collect or see your card number. Google handles payment,
+          renewal, cancellation, and receipts under Google's own privacy policy. A plan renews
+          unless it is canceled at least 24 hours before the current period ends. Manage or cancel
+          in Google Play under Payments and subscriptions. Uninstalling the app does not cancel a
+          subscription. Restore purchases asks Google Play whether your Google account already has
+          Late Watch Prep.
+        </p>
+      </section>
+
+      <section aria-labelledby="not-collected">
+        <h2 id="not-collected">What we do not collect</h2>
+        <p>
+          Late Watch Prep does not collect personal information from you. It does not include
+          third-party advertising, analytics, or tracking SDKs. It does not request access to your
+          contacts, photos, location, or microphone.
+        </p>
+      </section>
+
+      <section aria-labelledby="children">
+        <h2 id="children">Children</h2>
+        <p>
+          Late Watch Prep is a professional exam-prep tool for adults. It is not directed at
+          children under 13, and we do not knowingly collect personal information from children.
+        </p>
+      </section>
+
+      <section aria-labelledby="changes">
+        <h2 id="changes">Changes</h2>
+        <p>
+          If this policy changes, the updated version will be posted on this page with a new date.
+        </p>
+      </section>
+
+      <section aria-labelledby="contact">
+        <h2 id="contact">Contact</h2>
+        <p>
+          Late Watch Defense publishes Late Watch Prep. Privacy questions:
+          <a href="mailto:latewatchdefense@gmail.com">latewatchdefense@gmail.com</a>
+        </p>
+      </section>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .policy {
+    padding-block: 2.25rem 3.5rem;
+  }
+
+  .policy h1 {
+    max-width: 12em;
+    color: var(--amber);
+    font-size: clamp(2.2rem, 7.2vw, 3.75rem);
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  .policy-updated {
+    margin-top: 0.95rem;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .policy-intro,
+  .policy section p {
+    max-width: 42rem;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  .policy-intro {
+    margin-top: 1.35rem;
+  }
+
+  .policy section {
+    margin-top: 1.75rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .policy h2 {
+    margin-bottom: 0.75rem;
+    font-size: clamp(1.55rem, 3.2vw, 2.05rem);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  .policy a {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
+  }
+
+  @media (min-width: 960px) {
+    .policy {
+      padding-block: 3.25rem 4.5rem;
+    }
+  }
+</style>
