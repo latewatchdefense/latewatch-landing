@@ -6,7 +6,6 @@ import scamIcon from '../assets/apps/scam-log-check-icon.png';
 import scamFeature from '../assets/apps/scam-log-check-feature.png';
 import prepIcon from '../assets/apps/late-watch-prep-icon.png';
 import prepFeature from '../assets/apps/late-watch-prep-feature.png';
-import cramPreview from '../assets/cram-sheets/pbq-01-preview.png';
 
 const title = 'Late Watch Defense™';
 const description =
@@ -211,17 +210,24 @@ const signals = [
       <h2 id="resources-heading">Cram sheets and a one-page checklist</h2>
       <div class="resource-split">
         <a class="resource-preview" href="/cram-sheets/">
-          <Picture
-            src={cramPreview}
-            formats={['avif', 'webp']}
-            fallbackFormat="png"
-            widths={[480, 768, 1024]}
-            sizes="(min-width: 900px) 28rem, calc(100vw - 2.5rem)"
-            alt="Preview of the first free CompTIA Security+ PBQ cram sheet covering firewalls, ACLs, and network diagrams"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="resource-preview-caption">PBQ-01 preview · open the free sheets</span>
+          <div class="sheet-card">
+            <div class="sheet-card-mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48" focusable="false">
+                <rect x="8" y="5" width="32" height="38" rx="3" fill="#0B1B3B" stroke="#FF9F1C" stroke-width="2"></rect>
+                <path d="M15 16h18M15 23h18M15 30h12" fill="none" stroke="#2F80FF" stroke-width="2" stroke-linecap="round"></path>
+                <circle cx="34" cy="34" r="7" fill="#06122A" stroke="#FF9F1C" stroke-width="2"></circle>
+                <path d="M34 31.2v3.1l2 1.2" fill="none" stroke="#F7F9FF" stroke-width="1.6" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <p class="sheet-eyebrow">Free download · PBQ series</p>
+            <h3 class="sheet-title">CompTIA Security+ Cram Sheets</h3>
+            <ul class="sheet-list">
+              <li>Firewalls, ACLs &amp; Network Diagrams</li>
+              <li>Log Triage &amp; Incident Response</li>
+              <li>IAM, PKI &amp; Hardening</li>
+            </ul>
+          </div>
+          <span class="resource-preview-caption">Open the free sheets</span>
         </a>
         <div class="resource-copy">
           <p class="section-lede">
