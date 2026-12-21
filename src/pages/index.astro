@@ -1,12 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import heroHome from '../assets/brand/hero-home-2400x900.webp';
+import sheets from '../data/cram-sheets.json';
 
 const title = 'Late Watch Defense™';
 const description =
   "Plain-language breakdowns of the week's security news, plus practical defense you can actually use.";
 
 const subscribe = 'https://www.youtube.com/@latewatchdefense';
+const checklist = 'https://latewatcher1.gumroad.com/l/security-bot-checklist';
 
 const signals = [
   'Weekly security breakdowns',
@@ -89,6 +91,61 @@ const overview = [
             </article>
           ))
         }
+      </div>
+    </div>
+  </section>
+
+  <section class="section resources-band" aria-labelledby="resources-heading">
+    <div class="wrap">
+      <p class="eyebrow">Free study and defense resources</p>
+      <h2 id="resources-heading">Cram sheets and a one-page checklist</h2>
+      <div class="resource-split">
+        <a class="resource-preview" href="/cram-sheets/">
+          <div class="sheet-card">
+            <div class="sheet-card-mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48" focusable="false">
+                <rect x="8" y="5" width="32" height="38" rx="3" fill="#0B1B3B" stroke="#FF9F1C" stroke-width="2"></rect>
+                <path d="M15 16h18M15 23h18M15 30h12" fill="none" stroke="#2F80FF" stroke-width="2" stroke-linecap="round"></path>
+                <circle cx="34" cy="34" r="7" fill="#06122A" stroke="#FF9F1C" stroke-width="2"></circle>
+                <path d="M34 31.2v3.1l2 1.2" fill="none" stroke="#F7F9FF" stroke-width="1.6" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <p class="sheet-eyebrow">Free download · PBQ series</p>
+            <h3 class="sheet-title">CompTIA Security+ Cram Sheets</h3>
+            <ul class="sheet-list">
+              {
+                sheets.map((sheet) => (
+                  <li>
+                    <span class="sheet-code">{sheet.code}</span>
+                    <span>{sheet.title}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <span class="resource-preview-caption">Open the free sheets</span>
+        </a>
+        <div class="resource-copy">
+          <p class="section-lede">
+            Printable CompTIA Security+ PBQ cram sheets from the Late Watch Defense™ briefings. No
+            signup, no checkout, no paywall.
+          </p>
+          <a class="button" href="/cram-sheets/">Free CompTIA Security+ Cram Sheets</a>
+          <a
+            class="resource-card"
+            href={checklist}
+            rel="noopener"
+            target="_blank"
+          >
+            <p class="app-kicker">Gumroad · free download</p>
+            <h3>
+              Security Bot Checklist<span class="visually-hidden"> (opens in a new tab)</span>
+            </h3>
+            <p>
+              A free 1-page checklist for scoping a defensive security bot, with its guardrails.
+            </p>
+          </a>
+        </div>
       </div>
     </div>
   </section>
