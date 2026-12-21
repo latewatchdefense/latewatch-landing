@@ -17,6 +17,9 @@ const { title, description, canonicalPath = '/' } = Astro.props;
 const site = Astro.site ?? new URL('https://latewatchdefense.com');
 const canonical = new URL(canonicalPath, site).href;
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const appsCurrent = currentPath === '/apps';
+const coverCurrent = currentPath === '/what-we-cover';
+const aboutCurrent = currentPath === '/about';
 const cramCurrent = currentPath === '/cram-sheets';
 const shareImage = new URL('/og-card-1200x630.png', site).href;
 const shareAlt =
@@ -65,7 +68,7 @@ const jsonLd = {
     <a class="skip" href="#content">Skip to content</a>
     <header class="site-header" id="top">
       <div class="wrap header-bar">
-        <a class="brand" href="/#top">
+        <a class="brand" href="/">
           <Picture
             src={lockup}
             formats={['avif', 'webp']}
@@ -80,9 +83,11 @@ const jsonLd = {
         </a>
         <nav aria-label="Primary">
           <ul class="nav-list">
-            <li><a href="/#apps">Apps</a></li>
-            <li><a href="/#about">About</a></li>
-            <li><a href="/#pillars">What we cover</a></li>
+            <li><a href="/apps/" aria-current={appsCurrent ? 'page' : undefined}>Apps</a></li>
+            <li>
+              <a href="/what-we-cover/" aria-current={coverCurrent ? 'page' : undefined}>What we cover</a>
+            </li>
+            <li><a href="/about/" aria-current={aboutCurrent ? 'page' : undefined}>About</a></li>
             <li>
               <a href="/cram-sheets/" aria-current={cramCurrent ? 'page' : undefined}>Cram Sheets</a>
             </li>
@@ -100,7 +105,7 @@ const jsonLd = {
     </main>
     <footer class="site-footer">
       <div class="wrap footer-lockup">
-        <a class="footer-brand" href="/#top">
+        <a class="footer-brand" href="/">
           <Picture
             src={lockup}
             formats={['avif', 'webp']}

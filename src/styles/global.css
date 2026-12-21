@@ -400,6 +400,7 @@ a:hover {
   padding-block: var(--section-y);
 }
 
+.section h1,
 .section h2,
 .cta-band h2,
 .channels h2 {
@@ -421,6 +422,53 @@ a:hover {
     linear-gradient(180deg, rgba(17, 37, 77, 0.55), rgba(11, 27, 59, 0.92)),
     var(--surface-1);
   border-block: 1px solid var(--hairline);
+}
+
+.overview-band {
+  background: var(--navy);
+}
+
+.overview-strip {
+  display: grid;
+  gap: 1rem;
+}
+
+.overview-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+  min-width: 0;
+  padding: 1.2rem 1.2rem 1.3rem;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(47, 128, 255, 0.08), transparent 42%),
+    var(--surface-1);
+}
+
+.overview-card h3 {
+  color: var(--text);
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.overview-card p:not(.app-kicker) {
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 0.9rem;
+  margin-top: 1.75rem;
+}
+
+.page-actions .button {
+  margin-top: 0;
 }
 
 .app-showcase {
@@ -518,13 +566,18 @@ a:hover {
   text-transform: uppercase;
 }
 
+.app-body h2,
 .app-body h3,
 .resource-card h3,
 .channel-card h3,
+.overview-card h3,
+.pillars h2,
 .pillars h3 {
   color: var(--text);
+  font-family: var(--font-body);
   font-size: clamp(1.15rem, 2vw, 1.35rem);
   font-weight: 600;
+  letter-spacing: 0;
   line-height: 1.3;
 }
 
@@ -838,6 +891,7 @@ a:hover {
   letter-spacing: 0.06em;
 }
 
+.pillars h2,
 .pillars h3 {
   grid-column: 2;
 }
@@ -945,6 +999,10 @@ a:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
     gap: 1.25rem 1.35rem;
+  }
+
+  .overview-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .pillars {
