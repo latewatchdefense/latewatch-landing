@@ -668,7 +668,7 @@ a:hover {
 
 .sheet-list li {
   display: grid;
-  grid-template-columns: 1.1rem minmax(0, 1fr);
+  grid-template-columns: 4.4rem minmax(0, 1fr);
   gap: 0.65rem;
   align-items: start;
   color: var(--text);
@@ -676,14 +676,13 @@ a:hover {
   line-height: 1.45;
 }
 
-.sheet-list li::before {
-  content: "";
-  width: 0.7rem;
-  height: 0.7rem;
-  margin-top: 0.32rem;
-  border: 2px solid var(--amber);
-  border-radius: 2px;
-  background: rgba(255, 159, 28, 0.16);
+.sheet-code {
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.55;
 }
 
 .resource-preview-caption {

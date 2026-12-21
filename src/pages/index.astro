@@ -6,6 +6,7 @@ import scamIcon from '../assets/apps/scam-log-check-icon.png';
 import scamFeature from '../assets/apps/scam-log-check-feature.png';
 import prepIcon from '../assets/apps/late-watch-prep-icon.png';
 import prepFeature from '../assets/apps/late-watch-prep-feature.png';
+import sheets from '../data/cram-sheets.json';
 
 const title = 'Late Watch Defense™';
 const description =
@@ -222,9 +223,14 @@ const signals = [
             <p class="sheet-eyebrow">Free download · PBQ series</p>
             <h3 class="sheet-title">CompTIA Security+ Cram Sheets</h3>
             <ul class="sheet-list">
-              <li>Firewalls, ACLs &amp; Network Diagrams</li>
-              <li>Log Triage &amp; Incident Response</li>
-              <li>IAM, PKI &amp; Hardening</li>
+              {
+                sheets.map((sheet) => (
+                  <li>
+                    <span class="sheet-code">{sheet.code}</span>
+                    <span>{sheet.title}</span>
+                  </li>
+                ))
+              }
             </ul>
           </div>
           <span class="resource-preview-caption">Open the free sheets</span>
