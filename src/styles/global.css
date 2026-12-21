@@ -449,7 +449,11 @@ a:hover {
   height: auto;
 }
 
-.app-visual > picture:first-child {
+.app-visual > picture:first-child,
+.app-visual > .app-feature {
+  display: block;
+  width: 100%;
+  height: auto;
   aspect-ratio: 1024 / 500;
   overflow: hidden;
   border-radius: 14px 14px 0 0;
@@ -473,13 +477,15 @@ a:hover {
 }
 
 .app-icon picture,
-.app-icon img {
+.app-icon img,
+.app-icon svg {
   display: block;
   width: 5.5rem;
   height: 5.5rem;
 }
 
-.app-icon img {
+.app-icon img,
+.app-icon svg {
   object-fit: cover;
   border: 2px solid rgba(255, 159, 28, 0.7);
   border-radius: 18px;
@@ -579,6 +585,14 @@ a:hover {
 
 .text-link:hover {
   color: var(--amber-hover);
+}
+
+.app-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 1.15rem;
+  width: 100%;
 }
 
 .disclaimer {
@@ -875,6 +889,18 @@ a:hover {
 }
 
 @media (min-width: 720px) {
+  .app-showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 1.25rem 1.35rem;
+  }
+
+  .app-showcase .app-card:last-child {
+    grid-column: 1 / -1;
+    width: min(100%, calc((100% - 1.35rem) / 2));
+    justify-self: center;
+  }
+
   .pillars {
     grid-template-columns: 1fr 1fr;
   }
@@ -885,12 +911,6 @@ a:hover {
 }
 
 @media (min-width: 900px) {
-  .app-showcase {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: stretch;
-    gap: 1.5rem 1.75rem;
-  }
-
   .resource-split,
   .about-split,
   .cta-inner {
@@ -931,6 +951,17 @@ a:hover {
   }
 }
 
+@media (max-width: 360px) {
+  .wrap {
+    padding-inline: 0.9rem;
+  }
+
+  .status-pill {
+    font-size: 0.7rem;
+    letter-spacing: 0.02em;
+  }
+}
+
 @media (max-width: 720px) {
   .site-header {
     position: static;
@@ -958,13 +989,27 @@ a:hover {
 
   .app-icon,
   .app-icon picture,
-  .app-icon img {
+  .app-icon img,
+  .app-icon svg {
     width: 4.5rem;
     height: 4.5rem;
   }
 
   .app-icon {
     height: auto;
+  }
+}
+
+@media (min-width: 1100px) {
+  .app-showcase {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.35rem 1.25rem;
+  }
+
+  .app-showcase .app-card:last-child {
+    grid-column: auto;
+    width: auto;
+    justify-self: stretch;
   }
 }
 
