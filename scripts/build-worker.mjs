@@ -117,6 +117,41 @@ function redirect(target) {
   });
 }
 
+const INTEL_KV_CACHE_CONTROL = "public, max-age=300, s-maxage=900";
+
+function intelKvResponse(request, body) {
+  return new Response(request.method === "HEAD" ? null : body, {
+    status: 200,
+    headers: {
+      "Content-Type": "application/json",
+      "Cache-Control": INTEL_KV_CACHE_CONTROL,
+      "X-Intel-Source": "kv",
+    },
+  });
+}
+
+async function handleIntelJson(request, env) {
+  if ((request.method === "GET" || request.method === "HEAD") && env?.INTEL_KV) {
+    try {
+      const cached = await env.INTEL_KV.get("intel:latest");
+      if (cached) {
+        return intelKvResponse(request, cached);
+      }
+    } catch {
+      // Unbound, empty, or failing KV falls through to the live fetch.
+    }
+  }
+
+  const live = await handleIntelRequest(request);
+  const headers = new Headers(live.headers);
+  headers.set("X-Intel-Source", "live");
+  return new Response(live.body, {
+    status: live.status,
+    statusText: live.statusText,
+    headers,
+  });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -137,7 +172,7 @@ export default {
     }
 
     if (path === "/api/intel.json") {
-      return handleIntelRequest(request);
+      return handleIntelJson(request, env);
     }
 
     const appFallback = appStoreFallback(path);
