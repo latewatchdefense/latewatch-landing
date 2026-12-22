@@ -46,7 +46,6 @@ const overview = [
 <Base title={title} description={description}>
   <section class="home-watch-strip" aria-labelledby="whats-new-heading">
     <div class="wrap home-watch-inner">
-      <a class="intel-news-pill" href="/intel/">Intel News</a>
       <div class="whats-new">
         <div class="whats-new-top">
           <p class="whats-new-label" id="whats-new-heading">What's New:</p>
@@ -102,9 +101,12 @@ const overview = [
         <p class="lede">{description}</p>
         <div class="hero-actions">
           <a class="button" href="/apps/">Explore Apps</a>
-          <a class="button button-ghost" href={subscribe} rel="noopener" target="_blank">
-            Watch on YouTube<span class="visually-hidden"> (opens in a new tab)</span>
-          </a>
+          <div class="hero-intel-actions">
+            <a class="button button-ghost" href={subscribe} rel="noopener" target="_blank">
+              Watch on YouTube<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+            <a class="intel-news-pill" href="/intel/">Intel News</a>
+          </div>
         </div>
       </div>
       <ul class="signal-strip" aria-label="Channel signals">

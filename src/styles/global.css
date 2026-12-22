@@ -491,6 +491,13 @@ a:hover {
   margin-top: 0;
 }
 
+.hero-intel-actions {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.75rem 0.9rem;
+}
+
 .button:hover {
   background: var(--amber-hover);
   border-color: var(--amber-hover);
@@ -1298,24 +1305,24 @@ a:hover {
 
 .home-watch-inner {
   display: grid;
-  gap: 0.45rem;
 }
 
 .intel-news-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  justify-self: start;
-  min-height: 44px;
-  padding: 0.45rem 1rem;
+  min-height: 48px;
+  height: 48px;
+  padding: 0.75rem 1.2rem;
   border: 2px solid #7df9ff;
   border-radius: 999px;
   background: linear-gradient(180deg, #ff7a3d, #ff4d2e);
   color: #06122a;
   font-family: var(--font-mono);
-  font-size: 0.86rem;
+  font-size: 0.92rem;
   font-weight: 700;
   letter-spacing: 0.08em;
+  line-height: 1.2;
   text-decoration: none;
   text-transform: uppercase;
   box-shadow:
@@ -1786,11 +1793,6 @@ a:hover {
 }
 
 @media (min-width: 720px) {
-  .home-watch-inner {
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-  }
-
   .whats-new-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
