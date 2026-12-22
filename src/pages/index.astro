@@ -48,7 +48,10 @@ const overview = [
     <div class="wrap home-watch-inner">
       <a class="intel-news-pill" href="/intel/">Intel News</a>
       <div class="whats-new">
-        <p class="whats-new-label" id="whats-new-heading">What's New:</p>
+        <div class="whats-new-top">
+          <p class="whats-new-label" id="whats-new-heading">What's New:</p>
+          <a class="text-link whats-new-more" href="/apps/">See all apps →</a>
+        </div>
         <ul class="whats-new-list">
           <li class="whats-new-item">
             <p class="status-pill status-pill-live"><span>Live on iOS</span></p>
@@ -74,28 +77,6 @@ const overview = [
             </a>
           </li>
         </ul>
-        <a class="text-link whats-new-more" href="/apps/">See all apps →</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="intel-callout" aria-labelledby="intel-callout-heading">
-    <div class="wrap">
-      <div class="intel-callout-card">
-        <div class="intel-callout-copy">
-          <p class="eyebrow">Live public feeds</p>
-          <h2 id="intel-callout-heading">CVE &amp; Threat Intel</h2>
-          <p>
-            Track actively exploited CVEs, official advisories, and vetted security headlines from
-            one same-origin feed.
-          </p>
-          <a class="button" href="/intel/">Explore Live CVE &amp; News Intel →</a>
-        </div>
-        <div class="intel-preview" id="intel-preview">
-          <p class="intel-fallback">
-            Live CVE and headline preview loads here. Open CVE &amp; Threat Intel for the full list.
-          </p>
-        </div>
       </div>
     </div>
   </section>
@@ -129,6 +110,27 @@ const overview = [
       <ul class="signal-strip" aria-label="Channel signals">
         {signals.map((item) => <li>{item}</li>)}
       </ul>
+    </div>
+  </section>
+
+  <section class="intel-callout" aria-labelledby="intel-callout-heading">
+    <div class="wrap">
+      <div class="intel-callout-card">
+        <div class="intel-callout-copy">
+          <p class="eyebrow">Live public feeds</p>
+          <h2 id="intel-callout-heading">CVE &amp; Threat Intel</h2>
+          <p>
+            Track actively exploited CVEs, official advisories, and vetted security headlines from
+            one same-origin feed.
+          </p>
+          <a class="button" href="/intel/">Explore Live CVE &amp; News Intel →</a>
+        </div>
+        <div class="intel-preview" id="intel-preview">
+          <p class="intel-fallback">
+            Live CVE and headline preview loads here. Open CVE &amp; Threat Intel for the full list.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 
