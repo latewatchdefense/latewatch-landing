@@ -19,7 +19,7 @@ Node.js 22 or newer is required.
 
 ## Page
 
-The home route is `index`. Copy is the recommended landing draft: hero, about, content pillars, YouTube subscribe link, secondary links, and footer. The home and cram-sheet heroes use the host banners in `src/assets/brand/`. Fonts are self-hosted with `@fontsource` (Anton, Inter, JetBrains Mono). No analytics, cookies, or third-party scripts.
+The home route is `index`. Copy is the recommended landing draft: hero, about, content pillars, YouTube subscribe link, secondary links, and footer. The home and cram-sheet heroes use the host banners in `src/assets/brand/`. Fonts are self-hosted with `@fontsource` (Anton, Inter, JetBrains Mono). No cookies or third-party ad trackers. The site uses cookie-free Cloudflare Web Analytics, and /check/ loads Cloudflare Turnstile.
 
 ## Cram sheets
 

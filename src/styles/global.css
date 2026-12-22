@@ -2036,7 +2036,7 @@ a:hover {
   color: #ffd7cc;
 }
 
-.check-verdict[data-verdict='clean'] {
+.check-verdict[data-verdict='not flagged as malicious'] {
   color: #d7ecff;
 }
 

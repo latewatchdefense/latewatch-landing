@@ -111,7 +111,13 @@ export function normalizeCheckInput(raw) {
     hostname === 'local' ||
     hostname.endsWith('.local') ||
     hostname === 'internal' ||
-    hostname.endsWith('.internal')
+    hostname.endsWith('.internal') ||
+    hostname === 'lan' ||
+    hostname.endsWith('.lan') ||
+    hostname === 'home' ||
+    hostname.endsWith('.home') ||
+    hostname === 'corp' ||
+    hostname.endsWith('.corp')
   ) {
     return { ok: false, error: INVALID_INPUT_ERROR };
   }
@@ -249,8 +255,8 @@ function summarizeScanner(payload) {
   }
   const malicious = latest?.verdicts?.malicious === true;
   return {
-    verdict: malicious ? 'malicious' : 'clean',
-    label: malicious ? 'malicious' : 'clean',
+    verdict: malicious ? 'malicious' : 'not flagged as malicious',
+    label: malicious ? 'malicious' : 'not flagged as malicious',
     malicious,
     scannedAt: latest?.task?.time || null,
     reportUrl: scanReportUrl(latest),

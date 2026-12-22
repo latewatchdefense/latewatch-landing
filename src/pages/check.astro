@@ -136,6 +136,11 @@ const widgetReady = siteKey.length > 0;
           scan or empty category list is not a finding. Late Watch Defense™ is not affiliated with
           Cloudflare.
         </p>
+        <p>
+          Only the normalized domain is sent to Cloudflare to look up existing public records. The
+          full URL path and query string are not sent. Lookup results are cached for up to 6 hours.
+          This page loads Cloudflare Turnstile for bot verification.
+        </p>
       </aside>
     </div>
   </section>
