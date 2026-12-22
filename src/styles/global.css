@@ -272,7 +272,7 @@ a:hover {
 .update-ticker-track {
   display: flex;
   width: max-content;
-  animation: update-ticker-scroll 48s linear infinite;
+  animation: update-ticker-scroll 70s linear infinite;
 }
 
 .update-ticker-oval:hover .update-ticker-track,
