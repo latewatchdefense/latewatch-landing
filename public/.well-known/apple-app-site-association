@@ -1,0 +1,34 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["ZKV7HZ9JCV.com.latewatchdefense.prep"],
+        "components": [
+          { "/": "/app/secplus/*" },
+          { "/": "/app/secplus" }
+        ]
+      },
+      {
+        "appIDs": ["ZKV7HZ9JCV.com.latewatchdefense.aplusnetwork"],
+        "components": [
+          { "/": "/app/aplus/*" },
+          { "/": "/app/aplus" }
+        ]
+      },
+      {
+        "appIDs": ["ZKV7HZ9JCV.com.latewatchdefense.scamlogcheck"],
+        "components": [
+          { "/": "/app/scamcheck/*" },
+          { "/": "/app/scamcheck" }
+        ]
+      },
+      {
+        "appIDs": ["ZKV7HZ9JCV.com.latewatchdefense.intel"],
+        "components": [
+          { "/": "/app/intel/*" },
+          { "/": "/app/intel" }
+        ]
+      }
+    ]
+  }
+}

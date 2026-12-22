@@ -12,6 +12,11 @@ const intelSource = readFileSync(join(root, 'src/lib/intel-feed.js'), 'utf8').re
   /^export /gm,
   '',
 );
+const aasaSource = readFileSync(
+  join(root, 'public/.well-known/apple-app-site-association'),
+  'utf8',
+);
+JSON.parse(aasaSource);
 
 if (!Array.isArray(sheets) || sheets.length === 0) {
   throw new Error('src/data/cram-sheets.json must be a non-empty array');
@@ -43,7 +48,16 @@ for (const sheet of sheets) {
 const dist = join(root, 'dist');
 mkdirSync(dist, { recursive: true });
 
-const routes = { version: 1, include: ['/dl/*', '/api/intel.json'], exclude: [] };
+const routes = {
+  version: 1,
+  include: [
+    '/dl/*',
+    '/api/intel.json',
+    '/.well-known/apple-app-site-association',
+    '/app/*',
+  ],
+  exclude: [],
+};
 writeFileSync(join(dist, '_routes.json'), `${JSON.stringify(routes)}\n`);
 
 const worker = `// Generated from src/data/cram-sheets.json and src/lib/intel-feed.js by scripts/build-worker.mjs. Do not edit by hand.
@@ -51,9 +65,37 @@ ${intelSource}
 
 const ALLOWLIST = ${JSON.stringify(allowlist, null, 2)};
 
+const AASA_BODY = ${JSON.stringify(aasaSource)};
+
+const APP_STORE_FALLBACKS = [
+  ["/app/secplus", "https://apps.apple.com/us/app/id6849712847"],
+  ["/app/aplus", "https://apps.apple.com/us/app/id6849745193"],
+  ["/app/scamcheck", "https://apps.apple.com/us/app/id6849992900"],
+  ["/app/intel", "https://apps.apple.com/us/app/id6850427176"],
+];
+
 const PRIVATE_HEADERS = {
   "Cache-Control": "no-store",
 };
+
+function appleAppSiteAssociation() {
+  return new Response(AASA_BODY, {
+    status: 200,
+    headers: {
+      "Content-Type": "application/json",
+      "Cache-Control": "public, max-age=3600",
+    },
+  });
+}
+
+function appStoreFallback(path) {
+  for (const [prefix, target] of APP_STORE_FALLBACKS) {
+    if (path === prefix || path.startsWith(prefix + "/")) {
+      return redirect(target);
+    }
+  }
+  return null;
+}
 
 function notFound() {
   return new Response("Not Found", {
@@ -80,8 +122,27 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname.length > 1 ? url.pathname.replace(/\\/+$/, "") : url.pathname;
 
+    if (path === "/.well-known/apple-app-site-association") {
+      if (request.method === "GET" || request.method === "HEAD") {
+        return appleAppSiteAssociation();
+      }
+      return new Response("Method Not Allowed", {
+        status: 405,
+        headers: {
+          Allow: "GET, HEAD",
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "public, max-age=3600",
+        },
+      });
+    }
+
     if (path === "/api/intel.json") {
       return handleIntelRequest(request);
+    }
+
+    const appFallback = appStoreFallback(path);
+    if (appFallback) {
+      return appFallback;
     }
 
     const match = /^\\/dl\\/([^/]+)$/i.exec(path);
@@ -146,5 +207,5 @@ export default {
 
 writeFileSync(join(dist, '_worker.js'), worker);
 console.log(
-  `Wrote dist/_worker.js with ${Object.keys(allowlist).length} cram sheet slug(s) and /api/intel.json.`,
+  `Wrote dist/_worker.js with ${Object.keys(allowlist).length} cram sheet slug(s), /api/intel.json, apple-app-site-association, and /app/* fallbacks.`,
 );
