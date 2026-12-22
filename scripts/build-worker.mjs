@@ -160,7 +160,10 @@ async function handleIntelJson(request, env) {
     try {
       const cached = await env.INTEL_KV.get("intel:latest");
       if (cached) {
-        return intelKvResponse(request, cached);
+        const parsed = JSON.parse(cached);
+        if (parsed?.infocon && Array.isArray(parsed.ransomwareKevs) && parsed.botnetPulse) {
+          return intelKvResponse(request, cached);
+        }
       }
     } catch {
       // Unbound, empty, or failing KV falls through to the live fetch.

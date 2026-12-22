@@ -526,10 +526,19 @@ function applyPayload(payload, source) {
   state.kevs = kevs;
   state.advisories = Array.isArray(payload?.advisories) ? payload.advisories : [];
   state.news = Array.isArray(payload?.news) ? payload.news : [];
-  state.topEpss = Array.isArray(payload?.topEpss) ? payload.topEpss : [];
-  state.ransomwareKevs = Array.isArray(payload?.ransomwareKevs) ? payload.ransomwareKevs : [];
-  state.infocon = payload?.infocon || null;
-  state.botnetPulse = payload?.botnetPulse || null;
+  const keepSnapshotField = (key) => source === 'live' && payload?.[key] === undefined;
+  if (!keepSnapshotField('topEpss')) {
+    state.topEpss = Array.isArray(payload?.topEpss) ? payload.topEpss : [];
+  }
+  if (!keepSnapshotField('ransomwareKevs')) {
+    state.ransomwareKevs = Array.isArray(payload?.ransomwareKevs) ? payload.ransomwareKevs : [];
+  }
+  if (!keepSnapshotField('infocon')) {
+    state.infocon = payload?.infocon || null;
+  }
+  if (!keepSnapshotField('botnetPulse')) {
+    state.botnetPulse = payload?.botnetPulse || null;
+  }
   if (state.index >= state.kevs.length) state.index = 0;
   state.source = source;
   renderAll();
