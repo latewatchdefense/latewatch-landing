@@ -117,7 +117,11 @@ a:hover {
 #apps,
 #about,
 #pillars,
-#links {
+#links,
+#secplus,
+#aplus,
+#scamcheck,
+#intel {
   scroll-margin-top: 7rem;
 }
 
@@ -920,6 +924,138 @@ a:hover {
   text-wrap: pretty;
 }
 
+.apps-updates-link {
+  margin: -0.5rem 0 1.75rem;
+}
+
+.updates-header {
+  margin-bottom: 1.5rem;
+}
+
+.updates-back {
+  margin: 0 0 1rem;
+}
+
+.updates-jump ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.65rem;
+  list-style: none;
+}
+
+.updates-jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.4rem 0.85rem;
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid rgba(47, 128, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(47, 128, 255, 0.12);
+}
+
+.updates-jump a:hover,
+.updates-jump a:focus-visible {
+  color: var(--amber-hover);
+  background: rgba(47, 128, 255, 0.22);
+  border-color: rgba(47, 128, 255, 0.55);
+}
+
+.release-stack {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.release-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1.2rem 1.2rem 1.3rem;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 28%),
+    var(--surface-2);
+  box-shadow: 0 18px 40px -28px rgba(0, 0, 0, 0.85);
+}
+
+.release-card h2,
+.release-entry h3 {
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.release-card h2 {
+  margin-bottom: 0;
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+}
+
+.release-entry h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.release-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+}
+
+.release-badges .status-pill {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.release-store-note {
+  max-width: 42rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.release-cta {
+  margin-top: 0.15rem;
+}
+
+.release-entry {
+  width: 100%;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.release-meta {
+  margin-bottom: 0.55rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.release-notes {
+  display: grid;
+  gap: 0.4rem;
+  padding-left: 1.1rem;
+  color: var(--text);
+}
+
+.release-notes li {
+  line-height: 1.55;
+}
+
+.release-notes a {
+  color: var(--blue);
+}
+
 .resources-band {
   background: var(--navy);
 }
@@ -1314,7 +1450,11 @@ a:hover {
   #apps,
   #about,
   #pillars,
-  #links {
+  #links,
+  #secplus,
+  #aplus,
+  #scamcheck,
+  #intel {
     scroll-margin-top: 0.75rem;
   }
 

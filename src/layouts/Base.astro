@@ -18,7 +18,7 @@ const { title, description, canonicalPath = '/' } = Astro.props;
 const site = Astro.site ?? new URL('https://latewatchdefense.com');
 const canonical = new URL(canonicalPath, site).href;
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
-const appsCurrent = currentPath === '/apps';
+const appsCurrent = currentPath === '/apps' || currentPath.startsWith('/apps/');
 const coverCurrent = currentPath === '/what-we-cover';
 const aboutCurrent = currentPath === '/about';
 const cramCurrent = currentPath === '/cram-sheets';

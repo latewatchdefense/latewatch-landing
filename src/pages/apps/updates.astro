@@ -1,0 +1,208 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const title = 'App Updates & Release Notes — Late Watch Defense™';
+const description =
+  'App Updates & Release Notes for Late Watch Defense™ apps, with current version numbers, platform status, and release dates for Late Watch Prep: Sec+ & CySA+, Late Watch Prep: A+ & Network+, Scam and Log Check, and Late Watch Intel™.';
+
+const secplusStore = 'https://apps.apple.com/us/app/id6849712847';
+const aplusStore = 'https://apps.apple.com/us/app/id6849745193';
+const cisaKev = 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog';
+const nvd = 'https://nvd.nist.gov/';
+const epss = 'https://www.first.org/epss';
+---
+
+<Base title={title} description={description} canonicalPath="/apps/updates/">
+  <section class="section apps-band updates-page" aria-labelledby="updates-heading">
+    <div class="wrap">
+      <header class="updates-header">
+        <p class="eyebrow">
+          Updated <time datetime="2026-12-21">December 21, 2026</time>
+        </p>
+        <h1 id="updates-heading">App Updates &amp; Release Notes</h1>
+        <p class="section-lede">
+          Current version numbers, platform status, and release notes for the four Late Watch
+          Defense™ apps.
+        </p>
+        <p class="updates-back">
+          <a class="text-link" href="/apps/">← Apps</a>
+        </p>
+        <nav class="updates-jump" aria-label="Jump to app release notes">
+          <ul>
+            <li><a href="#secplus">Late Watch Prep: Sec+ &amp; CySA+</a></li>
+            <li><a href="#aplus">Late Watch Prep: A+ &amp; Network+</a></li>
+            <li><a href="#scamcheck">Scam and Log Check</a></li>
+            <li><a href="#intel">Late Watch Intel™</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <div class="release-stack">
+        <article class="release-card" id="secplus" aria-labelledby="secplus-heading">
+          <p class="app-kicker">01 · Late Watch Prep: Sec+ &amp; CySA+</p>
+          <h2 id="secplus-heading">Late Watch Prep: Sec+ &amp; CySA+</h2>
+          <ul class="release-badges">
+            <li class="status-pill status-pill-live"><span>iOS v1.0.1 Live</span></li>
+            <li class="status-pill"><span>iOS v1.0.2 In Apple Review</span></li>
+            <li class="status-pill"><span>Android v1.0.2 Closed Testing</span></li>
+          </ul>
+          <p class="release-store-note">
+            The Apple Store listing is currently titled Late Watch Prep until v1.0.2 publishes.
+          </p>
+          <a
+            class="button release-cta"
+            href={secplusStore}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Apple Store<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+
+          <section class="release-entry" aria-labelledby="secplus-v102">
+            <h3 id="secplus-v102">v1.0.2</h3>
+            <p class="release-meta">
+              <time datetime="2026-12-21">Dec 21, 2026</time>
+              · iOS In Apple Review / Android Closed Testing
+            </p>
+            <ul class="release-notes">
+              <li>
+                Renamed to Late Watch Prep: Sec+ &amp; CySA+ with full CompTIA Security+ and CompTIA
+                CySA+ exam naming across the app and store.
+              </li>
+              <li>Added runtime validation on saved progress and receipt state before loading.</li>
+              <li>
+                Updated bundled Privacy Policy and Terms of Use pages to match current Late Watch
+                Defense™ policies.
+              </li>
+            </ul>
+          </section>
+
+          <section class="release-entry" aria-labelledby="secplus-v101">
+            <h3 id="secplus-v101">v1.0.1</h3>
+            <p class="release-meta">
+              <time datetime="2026-12-19">Dec 19, 2026</time>
+              · Live on iOS
+            </p>
+            <ul class="release-notes">
+              <li>
+                Initial public iOS launch with CompTIA Security+ (SY0-801 &amp; SY0-701) and CompTIA
+                CySA+ (CS0-003) domain drills, timed 90-minute mock exams, and answer explanations.
+              </li>
+              <li>
+                Android internal build fixed bottom navigation bar overlap and disabled cloud backup
+                so uninstalling clears local progress.
+              </li>
+            </ul>
+          </section>
+        </article>
+
+        <article class="release-card" id="aplus" aria-labelledby="aplus-heading">
+          <p class="app-kicker">02 · Late Watch Prep: A+ &amp; Network+</p>
+          <h2 id="aplus-heading">Late Watch Prep: A+ &amp; Network+</h2>
+          <ul class="release-badges">
+            <li class="status-pill status-pill-live"><span>iOS v1.0.0 Live</span></li>
+            <li class="status-pill"><span>iOS v1.0.1 In Apple Review</span></li>
+            <li class="status-pill"><span>Android v1.0.1 Upcoming</span></li>
+          </ul>
+          <a
+            class="button release-cta"
+            href={aplusStore}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Apple Store<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+
+          <section class="release-entry" aria-labelledby="aplus-v101">
+            <h3 id="aplus-v101">v1.0.1</h3>
+            <p class="release-meta">
+              <time datetime="2026-12-21">Dec 21, 2026</time>
+              · iOS In Apple Review / Android Upcoming
+            </p>
+            <ul class="release-notes">
+              <li>Hardened local study progress storage and tightened app security headers.</li>
+              <li>Improved practice quiz helper-text contrast for readability.</li>
+              <li>
+                Updated Late Watch Defense™ branding, bundled Privacy Policy, and Terms of Use.
+              </li>
+            </ul>
+          </section>
+
+          <section class="release-entry" aria-labelledby="aplus-v100">
+            <h3 id="aplus-v100">v1.0.0</h3>
+            <p class="release-meta">
+              <time datetime="2026-12-20">Dec 20, 2026</time>
+              · Live on iOS
+            </p>
+            <ul class="release-notes">
+              <li>
+                Initial public iOS launch covering CompTIA Network+ (N10-009) and CompTIA A+ Core 1
+                &amp; Core 2 (220-1201 / 220-1202) with domain drills, timed practice exams, and
+                flashcards.
+              </li>
+            </ul>
+          </section>
+        </article>
+
+        <article class="release-card" id="scamcheck" aria-labelledby="scamcheck-heading">
+          <p class="app-kicker">03 · Scam and Log Check</p>
+          <h2 id="scamcheck-heading">Scam and Log Check</h2>
+          <ul class="release-badges">
+            <li class="status-pill"><span>iOS v1.0.20 In Apple Review</span></li>
+            <li class="status-pill"><span>Android v1.0.21 Closed Testing</span></li>
+          </ul>
+
+          <section class="release-entry" aria-labelledby="scamcheck-v1020">
+            <h3 id="scamcheck-v1020">v1.0.20 iOS / v1.0.21 Android</h3>
+            <p class="release-meta">
+              <time datetime="2026-12-20">Dec 20</time>–<time datetime="2026-12-21">21, 2026</time>
+              · iOS In Apple Review / Android Closed Testing
+            </p>
+            <ul class="release-notes">
+              <li>
+                Initial store release for analyzing suspicious texts, emails, links, and security
+                logs locally on-device.
+              </li>
+              <li>
+                Includes phishing/scam pattern triage, log inspection helpers, and offline-first
+                privacy by Late Watch Defense™.
+              </li>
+            </ul>
+          </section>
+        </article>
+
+        <article class="release-card" id="intel" aria-labelledby="intel-app-heading">
+          <p class="app-kicker">04 · Late Watch Intel™</p>
+          <h2 id="intel-app-heading">Late Watch Intel™</h2>
+          <ul class="release-badges">
+            <li class="status-pill"><span>iOS v1.0.0 In Apple Review</span></li>
+            <li class="status-pill"><span>Android v1.0.0 Upcoming</span></li>
+          </ul>
+
+          <section class="release-entry" aria-labelledby="intel-v100">
+            <h3 id="intel-v100">v1.0.0</h3>
+            <p class="release-meta">
+              <time datetime="2026-12-21">Dec 21, 2026</time>
+              · iOS In Apple Review / Android Upcoming
+            </p>
+            <ul class="release-notes">
+              <li>
+                Initial release of Late Watch Intel™ for calm cybersecurity threat intelligence and
+                CVE/KEV/EoL vulnerability triage.
+              </li>
+              <li>
+                Tracks <a href={cisaKev} rel="noopener noreferrer" target="_blank">CISA KEV<span class="visually-hidden"> (opens in a new tab)</span></a>, <a href={nvd} rel="noopener noreferrer" target="_blank">NVD<span class="visually-hidden"> (opens in a new tab)</span></a>, and <a href={epss} rel="noopener noreferrer" target="_blank">EPSS<span class="visually-hidden"> (opens in a new tab)</span></a> severity signals alongside end-of-life exposure for defenders and homelabs.
+              </li>
+            </ul>
+          </section>
+        </article>
+      </div>
+
+      <p class="disclaimer">
+        Late Watch Prep: Sec+ &amp; CySA+ and Late Watch Prep: A+ &amp; Network+ are independent
+        study apps and are not affiliated with, endorsed by, or sponsored by CompTIA. CompTIA
+        Security+, CompTIA CySA+, CompTIA A+, and CompTIA Network+ are trademarks of CompTIA.
+      </p>
+    </div>
+  </section>
+</Base>
