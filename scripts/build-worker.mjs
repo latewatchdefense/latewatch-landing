@@ -85,6 +85,24 @@ const PRIVATE_HEADERS = {
   "Cache-Control": "no-store",
 };
 
+const SECURITY_HEADERS = {
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+};
+
+function withSecurityHeaders(response) {
+  const headers = new Headers(response.headers);
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+    headers.set(name, value);
+  }
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 function appleAppSiteAssociation() {
   return new Response(AASA_BODY, {
     status: 200,
@@ -166,24 +184,26 @@ export default {
 
     if (path === "/.well-known/apple-app-site-association") {
       if (request.method === "GET" || request.method === "HEAD") {
-        return appleAppSiteAssociation();
+        return withSecurityHeaders(appleAppSiteAssociation());
       }
-      return new Response("Method Not Allowed", {
-        status: 405,
-        headers: {
-          Allow: "GET, HEAD",
-          "Content-Type": "text/plain; charset=utf-8",
-          "Cache-Control": "public, max-age=3600",
-        },
-      });
+      return withSecurityHeaders(
+        new Response("Method Not Allowed", {
+          status: 405,
+          headers: {
+            Allow: "GET, HEAD",
+            "Content-Type": "text/plain; charset=utf-8",
+            "Cache-Control": "public, max-age=3600",
+          },
+        }),
+      );
     }
 
     if (path === "/api/intel.json") {
-      return handleIntelJson(request, env);
+      return withSecurityHeaders(await handleIntelJson(request, env));
     }
 
     if (path === "/api/check") {
-      return handleCheckRequest(request, env);
+      return withSecurityHeaders(await handleCheckRequest(request, env));
     }
 
     const appFallback = appStoreFallback(path);
