@@ -102,6 +102,12 @@ const CLOUD_SERVICES = [
 const FLUFF_PATTERN =
   /\b(podcast|webinar|sponsored|sponsor(?:ed)? post|funding|raises \$|series [a-d]\b|hiring|we're hiring|job opening|opinion|op-ed|editorial|stormcast)\b/i;
 
+const INCIDENT_PATTERN =
+  /\b(breach(?:ed|es)?|leak(?:ed|s)?|stolen|ransomware|malware|phish(?:ing)?|exploit(?:ed|ation)?|vulnerabilit(?:y|ies)|cve-\d{4}-\d+|zero[- ]day|0[- ]day|patch(?:es|ed)?|flaw|cyber[- ]?attack|hack(?:ed|ers|ing)?|compromis(?:e|ed)|credential|advisory|advisories|kev\b|indict(?:ed|ment)?|arrest(?:ed)?|charges?|botnet|backdoor|outage|disrupt(?:s|ed)?|abus(?:e|ed|es)|campaign|intrusion|incident)\b/i;
+
+const NON_INCIDENT_PATTERN =
+  /\b(launch(?:es|ed)? new|ai models?|pricing|price hike|llm\b|benchmark|score by|leaves belgium|what about your iot)\b/i;
+
 const THREAT_RULES = [
   { category: 'RANSOMWARE', pattern: /\bransomware\b|\bransom\b|\blockbit\b|\bblackcat\b|\balphv\b/i },
   { category: 'ZERO-DAY', pattern: /\bzero[- ]day\b|\b0[- ]day\b|\bzeroday\b/i },
@@ -621,13 +627,26 @@ function isFluff(item) {
   return FLUFF_PATTERN.test(text);
 }
 
+function isIncidentItem(item) {
+  const source = String(item?.source ?? '');
+  if (source === 'CISA' || source === 'UK NCSC') return true;
+  const text = `${item?.title ?? ''} ${item?.excerpt ?? ''}`;
+  if (
+    NON_INCIDENT_PATTERN.test(text) &&
+    !/\b(breach|exploit|vulnerabilit|ransomware|malware|cyber[- ]?attack|hack(?:ed|ers|ing)?|advisory|zero[- ]day|stolen|leak)\b/i.test(text)
+  ) {
+    return false;
+  }
+  return INCIDENT_PATTERN.test(text);
+}
+
 function classifyThreat(item) {
   const text = `${item?.title ?? ''} ${item?.excerpt ?? ''}`;
   for (const rule of THREAT_RULES) {
     if (rule.pattern.test(text)) return rule.category;
   }
   if (item?.source === 'CISA') return 'CISA ADVISORY';
-  return 'THREAT INTEL';
+  return 'SECURITY NEWS';
 }
 
 function threatSummary(value) {
@@ -662,7 +681,7 @@ function buildThreatIntel(items) {
   for (const item of items) {
     const title = cleanThreatTitle(item?.title);
     const url = httpsUrl(item?.url);
-    if (!title || !url || !looksEnglish(title) || isFluff(item)) continue;
+    if (!title || !url || !looksEnglish(title) || isFluff(item) || !isIncidentItem({ ...item, title })) continue;
     const summary = threatSummary(item?.excerpt || item?.summary || title);
     if (!summary) continue;
     prepared.push({

@@ -23,7 +23,7 @@ const THREAT_CHIPS = [
   { id: 'VULNERABILITY', label: 'VULN' },
   { id: 'LAW ENFORCEMENT', label: 'LAW' },
   { id: 'CISA ADVISORY', label: 'CISA' },
-  { id: 'THREAT INTEL', label: 'INTEL' },
+  { id: 'SECURITY NEWS', label: 'NEWS' },
 ];
 
 const THREAT_COLORS = {
@@ -36,7 +36,7 @@ const THREAT_COLORS = {
   VULNERABILITY: '#818cf8',
   'LAW ENFORCEMENT': '#34d399',
   'CISA ADVISORY': '#58a6ff',
-  'THREAT INTEL': '#c4b5fd',
+  'SECURITY NEWS': '#c4b5fd',
 };
 
 const state = {
@@ -497,7 +497,10 @@ function isFreshThreat(value) {
 function filteredThreats() {
   const items = Array.isArray(state.threatIntel) ? state.threatIntel : [];
   if (state.threatFilter === 'ALL') return items;
-  return items.filter((item) => item?.category === state.threatFilter);
+  return items.filter((item) => {
+    const category = item?.category === 'THREAT INTEL' ? 'SECURITY NEWS' : item?.category;
+    return category === state.threatFilter;
+  });
 }
 
 function threatPageCount(items) {
@@ -510,7 +513,7 @@ function renderThreatChips() {
   root.replaceChildren();
   const counts = new Map();
   for (const item of state.threatIntel || []) {
-    const category = item?.category || 'THREAT INTEL';
+    const category = item?.category === 'THREAT INTEL' ? 'SECURITY NEWS' : item?.category || 'SECURITY NEWS';
     counts.set(category, (counts.get(category) || 0) + 1);
   }
   for (const chip of THREAT_CHIPS) {
@@ -534,7 +537,7 @@ function threatCard(item, active) {
   const color = THREAT_COLORS[item.category] || '#a78bfa';
   card.style.setProperty('--threat-accent', color);
   const meta = el('div', 'threat-card-meta');
-  const badge = el('span', 'threat-badge', item.category || 'THREAT INTEL');
+  const badge = el('span', 'threat-badge', item.category === 'THREAT INTEL' ? 'SECURITY NEWS' : item.category || 'SECURITY NEWS');
   badge.style.color = color;
   meta.append(badge);
   if (isFreshThreat(item.publishedAt)) meta.append(el('span', 'threat-new', 'NEW'));
@@ -563,7 +566,7 @@ function renderThreats() {
   if (pause) pause.textContent = state.threatPaused ? 'Resume' : 'Pause';
   feed.replaceChildren();
   if (items.length === 0) {
-    feed.append(el('p', 'threat-summary', 'Live cyber threat items are unavailable right now.'));
+    feed.append(el('p', 'threat-summary', 'Cyber threat news and advisories are unavailable right now.'));
     return;
   }
   const start = state.threatPage * THREAT_PAGE_SIZE;
