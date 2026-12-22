@@ -1,0 +1,478 @@
+---
+import Base from '../layouts/Base.astro';
+
+const title = 'CVE & Threat Intel — Late Watch Defense™';
+const description =
+  'Live CISA Known Exploited Vulnerabilities with FIRST EPSS scores, official CISA and UK NCSC advisories, and vetted cybersecurity news.';
+
+const vendorIndexes = [
+  { label: 'Microsoft MSRC', href: 'https://msrc.microsoft.com/update-guide' },
+  { label: 'Apple Security Releases', href: 'https://support.apple.com/en-us/100100' },
+  { label: 'Chrome Releases', href: 'https://chromereleases.googleblog.com/' },
+  { label: 'Mozilla Security Advisories', href: 'https://www.mozilla.org/en-US/security/advisories/' },
+  { label: 'Android Security Bulletins', href: 'https://source.android.com/docs/security/bulletin' },
+];
+
+const sources = [
+  { label: 'CISA KEV', href: 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog' },
+  { label: 'FIRST EPSS', href: 'https://www.first.org/epss/' },
+  { label: 'CISA Advisories', href: 'https://www.cisa.gov/news-events/cybersecurity-advisories' },
+  { label: 'UK NCSC', href: 'https://www.ncsc.gov.uk/' },
+  { label: 'SANS ISC', href: 'https://isc.sans.edu/' },
+  { label: 'Krebs on Security', href: 'https://krebsonsecurity.com/' },
+  { label: 'The Record', href: 'https://therecord.media/' },
+  { label: 'The Hacker News', href: 'https://thehackernews.com/' },
+];
+---
+
+<Base title={title} description={description} canonicalPath="/intel/">
+  <section class="section intel-page" aria-labelledby="intel-heading">
+    <div class="wrap">
+      <header class="intel-header">
+        <p class="eyebrow">Live public feeds</p>
+        <h1 id="intel-heading">CVE &amp; Threat Intel</h1>
+        <p class="section-lede">
+          Tracks actively exploited CVEs from the CISA Known Exploited Vulnerabilities catalog with
+          FIRST EPSS scores, plus official government advisories and vetted security news.
+        </p>
+        <div class="intel-toolbar">
+          <p class="intel-updated">
+            Last updated
+            <time id="intel-updated-at" datetime="">Waiting for the live feed</time>
+          </p>
+          <button class="button intel-refresh" type="button" id="intel-refresh">Refresh</button>
+          <a class="text-link intel-check-link" href="/check/">URL &amp; Domain Checker →</a>
+        </div>
+      </header>
+
+      <p class="intel-banner" id="intel-banner" hidden role="status">
+        One or more upstream feeds are temporarily unavailable — list may be incomplete.
+      </p>
+
+      <section class="intel-block" aria-labelledby="kev-heading">
+        <div class="intel-block-head">
+          <p class="eyebrow">Section 1</p>
+          <h2 id="kev-heading">Actively Exploited CVEs</h2>
+          <p class="intel-block-copy">
+            The 30 most recently added CISA KEV entries, enriched with FIRST EPSS. Default order
+            puts known ransomware use and the earliest due dates first.
+          </p>
+        </div>
+
+        <form class="intel-filters" id="intel-filters" action="/intel/" method="get">
+          <label class="intel-search">
+            <span>Search CVEs</span>
+            <input
+              id="intel-search"
+              name="q"
+              type="search"
+              placeholder="CVE ID, vendor, or product"
+              autocomplete="off"
+            />
+          </label>
+          <div class="intel-pills" role="group" aria-label="CVE filters">
+            <button class="intel-pill is-active" type="button" data-filter="all" aria-pressed="true">
+              All
+            </button>
+            <button class="intel-pill" type="button" data-filter="ransomware" aria-pressed="false">
+              Known Ransomware
+            </button>
+            <button class="intel-pill" type="button" data-filter="epss" aria-pressed="false">
+              High EPSS (≥20%)
+            </button>
+          </div>
+          <label class="intel-sort">
+            <span>Sort</span>
+            <select id="intel-sort" name="sort">
+              <option value="urgency">Urgency</option>
+              <option value="newest">Newest Added</option>
+              <option value="epss">Highest EPSS</option>
+            </select>
+          </label>
+        </form>
+
+        <div class="intel-cve-list" id="intel-cve-list">
+          <p class="intel-fallback">
+            Live CVE cards load from the same-origin intel feed. If this message stays, refresh the
+            page or open the CISA KEV catalog.
+          </p>
+        </div>
+      </section>
+
+      <section class="intel-block" aria-labelledby="advisories-heading">
+        <div class="intel-block-head">
+          <p class="eyebrow">Section 2</p>
+          <h2 id="advisories-heading">Government Advisories</h2>
+          <p class="intel-block-copy">CISA and UK NCSC advisories, newest first.</p>
+        </div>
+        <div class="intel-feed-list" id="intel-advisories">
+          <p class="intel-fallback">Advisory headlines load from the live feed.</p>
+        </div>
+      </section>
+
+      <section class="intel-block" aria-labelledby="news-heading">
+        <div class="intel-block-head">
+          <p class="eyebrow">Section 3</p>
+          <h2 id="news-heading">Cybersecurity News</h2>
+          <p class="intel-block-copy">
+            Headlines from SANS ISC, Krebs on Security, The Record, and The Hacker News.
+          </p>
+        </div>
+        <div class="intel-feed-list" id="intel-news">
+          <p class="intel-fallback">Security headlines load from the live feed.</p>
+        </div>
+      </section>
+
+      <section class="intel-block" aria-labelledby="vendors-heading">
+        <div class="intel-block-head">
+          <p class="eyebrow">Section 4</p>
+          <h2 id="vendors-heading">Official Vendor Patch Indexes</h2>
+        </div>
+        <ul class="intel-vendor-bar">
+          {
+            vendorIndexes.map((item) => (
+              <li>
+                <a href={item.href} rel="noopener noreferrer" target="_blank">
+                  {item.label}
+                  <span class="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <aside class="intel-disclaimer" aria-labelledby="intel-sources-heading">
+        <h2 id="intel-sources-heading">Sources and disclaimer</h2>
+        <ul class="intel-source-list">
+          {
+            sources.map((item) => (
+              <li>
+                <a href={item.href} rel="noopener noreferrer" target="_blank">
+                  {item.label}
+                  <span class="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p>
+          Vulnerability and news entries reflect public CISA KEV, FIRST EPSS, and linked publisher
+          feeds. Linked headlines and excerpts remain the property of their respective publishers.
+          Not being listed does not mean a product is unaffected. Late Watch Defense™ is not
+          affiliated with CISA, FIRST, NIST, UK NCSC, or the linked publishers.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+<script>
+  const DEGRADED =
+    'One or more upstream feeds are temporarily unavailable — list may be incomplete.';
+
+  const state = {
+    kevs: [],
+    filter: 'all',
+    query: '',
+    sort: 'urgency',
+  };
+
+  function isHttpsUrl(value) {
+    try {
+      return new URL(String(value ?? '')).protocol === 'https:';
+    } catch {
+      return false;
+    }
+  }
+
+  function formatEt(iso) {
+    const date = iso ? new Date(iso) : new Date();
+    if (Number.isNaN(date.getTime())) return 'Unavailable';
+    return new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/New_York',
+      dateStyle: 'medium',
+      timeStyle: 'short',
+    }).format(date) + ' ET';
+  }
+
+  function formatDay(value) {
+    if (!value) return '—';
+    const date = new Date(`${value}T00:00:00Z`);
+    if (Number.isNaN(date.getTime())) return value;
+    return new Intl.DateTimeFormat('en-US', {
+      timeZone: 'UTC',
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+    }).format(date);
+  }
+
+  function epssTier(epss) {
+    if (epss == null || Number.isNaN(epss)) return { label: 'Unscored', className: 'epss-unscored' };
+    const pct = epss * 100;
+    if (pct >= 50) return { label: 'Very High', className: 'epss-very-high' };
+    if (pct >= 20) return { label: 'High', className: 'epss-high' };
+    if (pct >= 5) return { label: 'Elevated', className: 'epss-elevated' };
+    return { label: 'Low', className: 'epss-low' };
+  }
+
+  function ransomwareKnown(entry) {
+    return String(entry?.knownRansomwareCampaignUse ?? '').toLowerCase() === 'known';
+  }
+
+  function dueValue(entry) {
+    const time = Date.parse(`${entry?.dueDate ?? ''}T00:00:00Z`);
+    return Number.isFinite(time) ? time : Number.POSITIVE_INFINITY;
+  }
+
+  function addedValue(entry) {
+    const time = Date.parse(`${entry?.dateAdded ?? ''}T00:00:00Z`);
+    return Number.isFinite(time) ? time : 0;
+  }
+
+  function compareUrgency(a, b) {
+    const ransom = Number(ransomwareKnown(b)) - Number(ransomwareKnown(a));
+    if (ransom) return ransom;
+    const due = dueValue(a) - dueValue(b);
+    if (due) return due;
+    const added = addedValue(b) - addedValue(a);
+    if (added) return added;
+    return (b.epss ?? -1) - (a.epss ?? -1);
+  }
+
+  function visibleKevs() {
+    const query = state.query.trim().toLowerCase();
+    return state.kevs
+      .filter((entry) => {
+        if (state.filter === 'ransomware' && !ransomwareKnown(entry)) return false;
+        if (state.filter === 'epss' && !(typeof entry.epss === 'number' && entry.epss >= 0.2)) {
+          return false;
+        }
+        if (!query) return true;
+        const haystack = [entry.cveID, entry.vendorProject, entry.product, entry.vulnerabilityName]
+          .join(' ')
+          .toLowerCase();
+        return haystack.includes(query);
+      })
+      .sort((a, b) => {
+        if (state.sort === 'newest') return addedValue(b) - addedValue(a);
+        if (state.sort === 'epss') return (b.epss ?? -1) - (a.epss ?? -1);
+        return compareUrgency(a, b);
+      });
+  }
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function externalLink(href, text, className) {
+    const link = el('a', className, text);
+    if (isHttpsUrl(href)) {
+      link.href = href;
+      link.rel = 'noopener noreferrer';
+      link.target = '_blank';
+    } else {
+      link.removeAttribute('href');
+    }
+    return link;
+  }
+
+  function renderKevs() {
+    const root = document.getElementById('intel-cve-list');
+    if (!root) return;
+    root.replaceChildren();
+    const rows = visibleKevs();
+    if (rows.length === 0) {
+      root.append(
+        el(
+          'p',
+          'intel-fallback',
+          state.kevs.length === 0
+            ? 'CVE entries are unavailable from the live feed right now. The list may be incomplete.'
+            : 'No CVE entries match the current search or filter.',
+        ),
+      );
+      return;
+    }
+
+    for (const entry of rows) {
+      const card = el('article', 'intel-cve-card');
+      const top = el('div', 'intel-cve-top');
+      const id = externalLink(entry.nvdUrl, entry.cveID, 'intel-cve-id');
+      top.append(id);
+
+      const badges = el('div', 'intel-badges');
+      badges.append(el('span', 'intel-badge intel-badge-kev', 'KEV'));
+      if (ransomwareKnown(entry)) {
+        badges.append(el('span', 'intel-badge intel-badge-ransom', 'Known Ransomware'));
+      }
+      const tier = epssTier(entry.epss);
+      const epssLabel =
+        entry.epss == null ? 'EPSS Unscored' : `EPSS ${(entry.epss * 100).toFixed(1)}%`;
+      const epss = el('span', `intel-badge intel-badge-epss ${tier.className}`, `${epssLabel} · ${tier.label}`);
+      epss.title = '30-day exploitation probability (FIRST EPSS)';
+      badges.append(epss);
+      top.append(badges);
+      card.append(top);
+
+      card.append(
+        el(
+          'p',
+          'intel-cve-product',
+          [entry.vendorProject, entry.product].filter(Boolean).join(' · ') || 'Vendor not listed',
+        ),
+      );
+      if (entry.vulnerabilityName) {
+        card.append(el('p', 'intel-cve-name', entry.vulnerabilityName));
+      }
+
+      const meta = el('p', 'intel-cve-meta');
+      meta.textContent = `KEV added ${formatDay(entry.dateAdded)} · Due ${formatDay(entry.dueDate)}`;
+      card.append(meta);
+
+      if (Array.isArray(entry.cwes) && entry.cwes.length > 0) {
+        const cwes = el('p', 'intel-cwes');
+        for (const cwe of entry.cwes) {
+          cwes.append(el('span', 'intel-cwe', cwe));
+        }
+        card.append(cwes);
+      }
+
+      if (entry.requiredAction) {
+        const action = el('p', 'intel-action', entry.requiredAction);
+        action.title = entry.requiredAction;
+        card.append(action);
+      }
+
+      if (isHttpsUrl(entry.advisoryUrl)) {
+        const advisory = externalLink(entry.advisoryUrl, 'Open advisory', 'text-link');
+        card.append(advisory);
+      }
+
+      root.append(card);
+    }
+  }
+
+  function renderFeed(rootId, items, emptyCopy) {
+    const root = document.getElementById(rootId);
+    if (!root) return;
+    root.replaceChildren();
+    if (!Array.isArray(items) || items.length === 0) {
+      root.append(el('p', 'intel-fallback', emptyCopy));
+      return;
+    }
+    for (const item of items) {
+      if (!isHttpsUrl(item?.url)) continue;
+      const card = el('article', 'intel-feed-card');
+      const meta = el('p', 'intel-feed-meta');
+      const source = externalLink(item.url, item.source || 'Source', 'intel-source-badge');
+      meta.append(source);
+      if (item.publishedAt) {
+        const time = el('time', '', formatEt(item.publishedAt));
+        time.dateTime = item.publishedAt;
+        meta.append(time);
+      }
+      card.append(meta);
+      const heading = el('h3');
+      heading.append(externalLink(item.url, item.title || 'Untitled', 'intel-feed-title'));
+      card.append(heading);
+      if (item.excerpt) card.append(el('p', 'intel-feed-excerpt', item.excerpt));
+      root.append(card);
+    }
+  }
+
+  function feedsDegraded(status) {
+    if (!status || typeof status !== 'object') return true;
+    return ['kev', 'epss', 'advisories', 'news'].some((key) => status[key] !== 'ok');
+  }
+
+  async function loadIntel(manual) {
+    const banner = document.getElementById('intel-banner');
+    const stamp = document.getElementById('intel-updated-at');
+    const refresh = document.getElementById('intel-refresh');
+    if (refresh) refresh.disabled = true;
+    try {
+      const response = await fetch('/api/intel.json', {
+        headers: { Accept: 'application/json' },
+        cache: manual ? 'reload' : 'default',
+      });
+      if (!response.ok) throw new Error('Feed request failed');
+      const payload = await response.json();
+      state.kevs = Array.isArray(payload?.kevs) ? payload.kevs : [];
+      renderKevs();
+      renderFeed(
+        'intel-advisories',
+        payload?.advisories,
+        'Advisory headlines are unavailable from the live feed right now. The list may be incomplete.',
+      );
+      renderFeed(
+        'intel-news',
+        payload?.news,
+        'Security headlines are unavailable from the live feed right now. The list may be incomplete.',
+      );
+      if (stamp) {
+        stamp.dateTime = payload?.fetchedAt || '';
+        stamp.textContent = formatEt(payload?.fetchedAt);
+      }
+      if (banner) {
+        const degraded = feedsDegraded(payload?.feedsStatus);
+        banner.hidden = !degraded;
+        banner.textContent = DEGRADED;
+      }
+    } catch {
+      state.kevs = [];
+      renderKevs();
+      renderFeed(
+        'intel-advisories',
+        [],
+        'Advisory headlines are unavailable from the live feed right now. The list may be incomplete.',
+      );
+      renderFeed(
+        'intel-news',
+        [],
+        'Security headlines are unavailable from the live feed right now. The list may be incomplete.',
+      );
+      if (stamp) stamp.textContent = 'Unavailable';
+      if (banner) {
+        banner.hidden = false;
+        banner.textContent = DEGRADED;
+      }
+    } finally {
+      if (refresh) refresh.disabled = false;
+    }
+  }
+
+  const search = document.getElementById('intel-search');
+  const sort = document.getElementById('intel-sort');
+  const refresh = document.getElementById('intel-refresh');
+  const pills = document.querySelectorAll('.intel-pill');
+
+  search?.addEventListener('input', () => {
+    state.query = search.value;
+    renderKevs();
+  });
+  sort?.addEventListener('change', () => {
+    state.sort = sort.value;
+    renderKevs();
+  });
+  pills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      state.filter = pill.getAttribute('data-filter') || 'all';
+      pills.forEach((other) => {
+        const active = other === pill;
+        other.classList.toggle('is-active', active);
+        other.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      renderKevs();
+    });
+  });
+  refresh?.addEventListener('click', () => {
+    loadIntel(true);
+  });
+
+  loadIntel(false);
+</script>
+</Base>

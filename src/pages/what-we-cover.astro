@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+
+const title = 'What we cover — Late Watch Defense™';
+const description =
+  'Threat watch, defensive helper bots, home hardening, analyst craft, and safe lab demos from Late Watch Defense™.';
+const subscribe = 'https://www.youtube.com/@latewatchdefense';
+
+const pillars = [
+  {
+    title: 'Threat watch',
+    text: "The week's exploited vulnerabilities, breaches and campaigns, and what to patch first.",
+  },
+  {
+    title: 'Build a security bot',
+    text: 'Designing defensive helper bots: one job, read-only by default, a human approval step before any change.',
+  },
+  {
+    title: 'Defend your stuff',
+    text: 'Hardening and good habits for home users and small setups.',
+  },
+  {
+    title: 'Analyst craft',
+    text: 'How analysts read CVEs, triage alerts and decide what deserves attention.',
+  },
+  {
+    title: 'Lab demos',
+    text: 'Safe demos on isolated lab machines, focused on what an exposure looks like and how to lock it down.',
+  },
+];
+---
+
+<Base title={title} description={description} canonicalPath="/what-we-cover/">
+  <section class="section" aria-labelledby="pillars-heading">
+    <div class="wrap">
+      <p class="eyebrow">Channel map</p>
+      <h1 id="pillars-heading">What we cover</h1>
+      <p class="section-lede">
+        Late Watch Defense™ briefings stay on practical defense: what happened, why it matters, and
+        what to do about it.
+      </p>
+      <ol class="pillars">
+        {
+          pillars.map((pillar, index) => (
+            <li>
+              <span class="num" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <h2>{pillar.title}</h2>
+              <p>{pillar.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="page-actions">
+        <a class="button" href="/apps/">Explore Apps</a>
+        <a class="button button-ghost" href={subscribe} rel="noopener noreferrer" target="_blank">
+          Watch on YouTube<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

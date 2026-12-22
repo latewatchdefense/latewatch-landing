@@ -1,0 +1,13 @@
+name = "latewatch-intel-cron"
+main = "index.js"
+compatibility_date = "2026-01-01"
+
+[triggers]
+crons = ["*/30 * * * *"]
+
+[[kv_namespaces]]
+binding = "INTEL_KV"
+# Placeholder until the KV namespace is created on Lars's Cloudflare account.
+# Replace with the real namespace id, then bind the same namespace to the
+# Pages project as INTEL_KV so /api/intel.json can read intel:latest.
+id = "REPLACE_WITH_KV_NAMESPACE_ID"

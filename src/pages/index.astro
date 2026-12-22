@@ -1,0 +1,334 @@
+---
+import Base from '../layouts/Base.astro';
+import heroHome from '../assets/brand/hero-home-2400x900.webp';
+import sheets from '../data/cram-sheets.json';
+
+const title = 'Late Watch Defense™';
+const description =
+  "Plain-language breakdowns of the week's security news, plus practical defense you can actually use.";
+
+const subscribe = 'https://www.youtube.com/@latewatchdefense';
+const checklist = 'https://latewatcher1.gumroad.com/l/security-bot-checklist';
+const prepStore = 'https://apps.apple.com/us/app/late-watch-prep/id6849712847';
+const aplusStore = 'https://apps.apple.com/us/app/late-watch-prep-a-network/id6849745193';
+
+const signals = [
+  'Weekly security breakdowns',
+  'Defense first · no clickbait',
+  '2 iOS apps live · 2 coming soon',
+];
+
+const overview = [
+  {
+    href: '/apps/',
+    kicker: 'Apps',
+    title: 'Apps for the watch',
+    text: 'Two iOS exam-prep apps are live now, with Scam and Log Check and Late Watch Intel coming soon.',
+    cta: 'Open Apps',
+  },
+  {
+    href: '/what-we-cover/',
+    kicker: 'Channel map',
+    title: 'What we cover',
+    text: 'Threat watch, defensive bots, home hardening, analyst craft, and safe lab demos.',
+    cta: 'See coverage',
+  },
+  {
+    href: '/about/',
+    kicker: 'About',
+    title: 'Late Watch Defense™',
+    text: 'Calm, plain-language security notes from the night shift. Defense first. No clickbait.',
+    cta: 'Read About',
+  },
+];
+---
+
+<Base title={title} description={description}>
+  <section class="home-watch-strip" aria-labelledby="whats-new-heading">
+    <div class="wrap home-watch-inner">
+      <div class="whats-new">
+        <div class="whats-new-top">
+          <p class="whats-new-label" id="whats-new-heading">What's New:</p>
+          <a class="text-link whats-new-more" href="/apps/">See all apps →</a>
+        </div>
+        <ul class="whats-new-list">
+          <li class="whats-new-item">
+            <p class="status-pill status-pill-live"><span>Live on iOS</span></p>
+            <div class="whats-new-copy">
+              <h2>Late Watch Prep</h2>
+              <p>
+                CompTIA Security+ exam prep. The CompTIA Security+ &amp; CompTIA CySA+ update is
+                currently in Apple review.
+              </p>
+            </div>
+            <a class="button whats-new-store" href={prepStore} rel="noopener noreferrer" target="_blank">
+              Apple Store<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+          <li class="whats-new-item">
+            <p class="status-pill status-pill-live"><span>Live on iOS</span></p>
+            <div class="whats-new-copy">
+              <h2>Late Watch Prep: A+ &amp; Network+</h2>
+              <p>Independent CompTIA A+ and CompTIA Network+ exam preparation.</p>
+            </div>
+            <a class="button whats-new-store" href={aplusStore} rel="noopener noreferrer" target="_blank">
+              Apple Store<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero" aria-labelledby="hero-heading">
+    <img
+      class="hero-backdrop"
+      src={heroHome.src}
+      alt=""
+      width={heroHome.width}
+      height={heroHome.height}
+      decoding="async"
+      fetchpriority="high"
+      loading="eager"
+    />
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Late Watch Defense™ · Night shift briefings</p>
+        <h1 id="hero-heading">
+          Defense notes from the <span>night shift</span>
+        </h1>
+        <p class="lede">{description}</p>
+        <div class="hero-actions">
+          <a class="button hero-explore" href="/apps/">Explore Apps</a>
+          <div class="hero-intel-actions">
+            <a class="button button-ghost hero-youtube" href={subscribe} rel="noopener noreferrer" target="_blank">
+              Watch on YouTube<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+            <a class="intel-news-pill" href="/intel/">Intel News</a>
+            <a class="intel-news-pill" href="/live/">Live SOC</a>
+          </div>
+        </div>
+      </div>
+      <ul class="signal-strip" aria-label="Channel signals">
+        {signals.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="intel-callout" aria-labelledby="intel-callout-heading">
+    <div class="wrap">
+      <div class="intel-callout-card">
+        <div class="intel-callout-copy">
+          <p class="eyebrow">Live public feeds</p>
+          <h2 id="intel-callout-heading">CVE &amp; Threat Intel</h2>
+          <p>
+            Track actively exploited CVEs, official advisories, and vetted security headlines from
+            one same-origin feed.
+          </p>
+          <a class="button" href="/intel/">Explore Live CVE &amp; News Intel →</a>
+          <a class="button button-ghost" href="/live/">Open Live SOC Command →</a>
+        </div>
+        <div class="intel-preview" id="intel-preview">
+          <p class="intel-fallback">
+            Live CVE and headline preview loads here. Open CVE &amp; Threat Intel for the full list.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section overview-band" aria-labelledby="overview-heading">
+    <div class="wrap">
+      <p class="eyebrow">Start here</p>
+      <h2 id="overview-heading">Apps, coverage, and the channel</h2>
+      <div class="overview-strip">
+        {
+          overview.map((item) => (
+            <article class="overview-card">
+              <p class="app-kicker">{item.kicker}</p>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              <a class="text-link" href={item.href}>
+                {item.cta} →
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section resources-band" aria-labelledby="resources-heading">
+    <div class="wrap">
+      <p class="eyebrow">Free study and defense resources</p>
+      <h2 id="resources-heading">Cram sheets and a one-page checklist</h2>
+      <div class="resource-split">
+        <a class="resource-preview" href="/cram-sheets/">
+          <div class="sheet-card">
+            <div class="sheet-card-mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48" focusable="false">
+                <rect x="8" y="5" width="32" height="38" rx="3" fill="#0B1B3B" stroke="#FF9F1C" stroke-width="2"></rect>
+                <path d="M15 16h18M15 23h18M15 30h12" fill="none" stroke="#2F80FF" stroke-width="2" stroke-linecap="round"></path>
+                <circle cx="34" cy="34" r="7" fill="#06122A" stroke="#FF9F1C" stroke-width="2"></circle>
+                <path d="M34 31.2v3.1l2 1.2" fill="none" stroke="#F7F9FF" stroke-width="1.6" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <p class="sheet-eyebrow">Free download · PBQ series</p>
+            <h3 class="sheet-title">CompTIA Security+ Cram Sheets</h3>
+            <ul class="sheet-list">
+              {
+                sheets.map((sheet) => (
+                  <li>
+                    <span class="sheet-code">{sheet.code}</span>
+                    <span>{sheet.title}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <span class="resource-preview-caption">Open the free sheets</span>
+        </a>
+        <div class="resource-copy">
+          <p class="section-lede">
+            Printable CompTIA Security+ PBQ cram sheets from the Late Watch Defense™ briefings. No
+            signup, no checkout, no paywall.
+          </p>
+          <a class="button" href="/cram-sheets/">Free CompTIA Security+ Cram Sheets</a>
+          <a
+            class="resource-card"
+            href={checklist}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <p class="app-kicker">Gumroad · free download</p>
+            <h3>
+              Security Bot Checklist<span class="visually-hidden"> (opens in a new tab)</span>
+            </h3>
+            <p>
+              A free 1-page checklist for scoping a defensive security bot, with its guardrails.
+            </p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<script>
+  function isHttpsUrl(value) {
+    try {
+      return new URL(String(value ?? '')).protocol === 'https:';
+    } catch {
+      return false;
+    }
+  }
+
+  function ransomwareKnown(entry) {
+    return String(entry?.knownRansomwareCampaignUse ?? '').toLowerCase() === 'known';
+  }
+
+  function dueValue(entry) {
+    const time = Date.parse(`${entry?.dueDate ?? ''}T00:00:00Z`);
+    return Number.isFinite(time) ? time : Number.POSITIVE_INFINITY;
+  }
+
+  function addedValue(entry) {
+    const time = Date.parse(`${entry?.dateAdded ?? ''}T00:00:00Z`);
+    return Number.isFinite(time) ? time : 0;
+  }
+
+  function compareUrgency(a, b) {
+    const ransom = Number(ransomwareKnown(b)) - Number(ransomwareKnown(a));
+    if (ransom) return ransom;
+    const due = dueValue(a) - dueValue(b);
+    if (due) return due;
+    const added = addedValue(b) - addedValue(a);
+    if (added) return added;
+    return (b.epss ?? -1) - (a.epss ?? -1);
+  }
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  async function loadPreview() {
+    const root = document.getElementById('intel-preview');
+    if (!root) return;
+    try {
+      const response = await fetch('/api/intel.json', { headers: { Accept: 'application/json' } });
+      if (!response.ok) throw new Error('preview failed');
+      const payload = await response.json();
+      const kevs = Array.isArray(payload?.kevs) ? [...payload.kevs].sort(compareUrgency).slice(0, 3) : [];
+      const news = Array.isArray(payload?.news) ? payload.news.slice(0, 3) : [];
+      root.replaceChildren();
+
+      const cveBlock = el('div', 'intel-preview-block');
+      cveBlock.append(el('p', 'app-kicker', 'Highest urgency CVEs'));
+      if (kevs.length === 0) {
+        cveBlock.append(el('p', 'intel-fallback', 'CVE preview is unavailable. The list may be incomplete.'));
+      } else {
+        const list = el('ul', 'intel-preview-list');
+        for (const entry of kevs) {
+          const item = el('li');
+          const id = el('a', 'intel-cve-id', entry.cveID || 'CVE');
+          if (isHttpsUrl(entry.nvdUrl)) {
+            id.href = entry.nvdUrl;
+            id.rel = 'noopener noreferrer';
+            id.target = '_blank';
+          }
+          item.append(id);
+          item.append(el('span', 'intel-preview-product', entry.product || entry.vendorProject || ''));
+          const pills = el('span', 'intel-preview-pills');
+          pills.append(el('span', 'intel-badge intel-badge-kev', 'KEV'));
+          if (ransomwareKnown(entry)) {
+            pills.append(el('span', 'intel-badge intel-badge-ransom', 'Ransomware'));
+          }
+          const epss =
+            typeof entry.epss === 'number' ? `EPSS ${(entry.epss * 100).toFixed(1)}%` : 'EPSS Unscored';
+          pills.append(el('span', 'intel-badge intel-badge-epss', epss));
+          item.append(pills);
+          list.append(item);
+        }
+        cveBlock.append(list);
+      }
+
+      const newsBlock = el('div', 'intel-preview-block');
+      newsBlock.append(el('p', 'app-kicker', 'Top security headlines'));
+      if (news.length === 0) {
+        newsBlock.append(
+          el('p', 'intel-fallback', 'Headline preview is unavailable. The list may be incomplete.'),
+        );
+      } else {
+        const list = el('ul', 'intel-preview-list');
+        for (const item of news) {
+          if (!isHttpsUrl(item?.url)) continue;
+          const row = el('li');
+          row.append(el('span', 'intel-source-badge', item.source || 'News'));
+          const link = el('a', 'intel-feed-title', item.title || 'Untitled');
+          link.href = item.url;
+          link.rel = 'noopener noreferrer';
+          link.target = '_blank';
+          row.append(link);
+          list.append(row);
+        }
+        newsBlock.append(list);
+      }
+
+      root.append(cveBlock, newsBlock);
+    } catch {
+      root.replaceChildren(
+        el(
+          'p',
+          'intel-fallback',
+          'Live CVE and headline preview is unavailable. Open CVE & Threat Intel for the full list.',
+        ),
+      );
+    }
+  }
+
+  loadPreview();
+</script>
+</Base>

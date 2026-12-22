@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+
+const title = 'Page not found — Late Watch Defense';
+const description = 'That address is not on the Late Watch Defense site.';
+---
+
+<Base title={title} description={description} canonicalPath="/404">
+  <section class="miss" aria-labelledby="missing-heading">
+    <div class="wrap">
+      <p class="miss-code">404</p>
+      <h1 id="missing-heading">Page not found</h1>
+      <p class="miss-copy">That address is not on this site.</p>
+      <div class="miss-actions">
+        <a class="button" href="/">Back to home</a>
+        <a class="miss-link" href="/cram-sheets/">Cram Sheets</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .miss {
+    padding-block: 2.5rem 4rem;
+  }
+
+  .miss-code {
+    color: var(--blue);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .miss h1 {
+    max-width: 12em;
+    margin-top: 0.45rem;
+    color: var(--amber);
+    font-size: clamp(2.5rem, 8vw, 4.25rem);
+    text-wrap: balance;
+  }
+
+  .miss-copy {
+    max-width: 36rem;
+    margin-top: 1rem;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  .miss-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 1.25rem;
+  }
+
+  .miss-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    margin-top: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+</style>

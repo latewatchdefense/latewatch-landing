@@ -1,0 +1,315 @@
+---
+import '@fontsource/red-hat-display/latin-700.css';
+import '@fontsource/red-hat-display/latin-800.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '../styles/live.css';
+import worldLand from '../data/world-land.svg?raw';
+
+const title = 'Live CVE & Threat Command — Late Watch Defense™';
+const description =
+  'Live CISA Known Exploited Vulnerabilities, CISA advisories, and cybersecurity headlines on a SOC threat command dashboard.';
+const canonical = 'https://latewatchdefense.com/live/';
+
+function project(lon, lat) {
+  return {
+    x: ((lon + 180) / 360) * 1000,
+    y: ((90 - lat) / 180) * 500,
+  };
+}
+
+const hotspots = [
+  { name: 'Washington', lon: -77.04, lat: 38.91, color: '#FF4562' },
+  { name: 'New York', lon: -74.01, lat: 40.71, color: '#F59E0B' },
+  { name: 'San Francisco', lon: -122.42, lat: 37.77, color: '#58A6FF' },
+  { name: 'London', lon: -0.13, lat: 51.51, color: '#44FF88' },
+  { name: 'Frankfurt', lon: 8.68, lat: 50.11, color: '#FF4562' },
+  { name: 'Amsterdam', lon: 4.9, lat: 52.37, color: '#F59E0B' },
+  { name: 'Paris', lon: 2.35, lat: 48.86, color: '#58A6FF' },
+  { name: 'Moscow', lon: 37.62, lat: 55.76, color: '#44FF88' },
+  { name: 'Tel Aviv', lon: 34.78, lat: 32.09, color: '#FF4562' },
+  { name: 'Dubai', lon: 55.27, lat: 25.2, color: '#F59E0B' },
+  { name: 'Mumbai', lon: 72.88, lat: 19.08, color: '#58A6FF' },
+  { name: 'Singapore', lon: 103.82, lat: 1.35, color: '#44FF88' },
+  { name: 'Tokyo', lon: 139.69, lat: 35.68, color: '#FF4562' },
+  { name: 'Seoul', lon: 126.98, lat: 37.57, color: '#F59E0B' },
+  { name: 'Sydney', lon: 151.21, lat: -33.87, color: '#58A6FF' },
+  { name: 'Sao Paulo', lon: -46.63, lat: -23.55, color: '#44FF88' },
+].map((hub) => ({ ...hub, ...project(hub.lon, hub.lat) }));
+
+const arcs = [
+  [0, 3],
+  [3, 5],
+  [2, 12],
+  [8, 10],
+  [11, 14],
+  [1, 15],
+].map(([from, to]) => {
+  const a = hotspots[from];
+  const b = hotspots[to];
+  const mx = (a.x + b.x) / 2;
+  const my = Math.min(a.y, b.y) - 36;
+  return { d: `M${a.x.toFixed(1)} ${a.y.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`, color: a.color };
+});
+
+const latLines = [60, 30, 0, -30];
+const lonLines = [-120, 0, 120];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0A0D12" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content="https://latewatchdefense.com/og-card-1200x630.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body class="live-soc">
+    <a class="skip" href="#content">Skip to content</a>
+    <div class="soc-shell">
+      <header class="soc-header">
+        <a class="home-link" href="/">
+          <svg class="shield" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="shield-edge" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FF8C00"></stop>
+                <stop offset="100%" stop-color="#FF3B30"></stop>
+              </linearGradient>
+            </defs>
+            <path
+              d="M32 4 L56 14 V32 C56 46 45 56 32 60 C19 56 8 46 8 32 V14 Z"
+              fill="#12080a"
+              stroke="url(#shield-edge)"
+              stroke-width="2.4"></path>
+            <path d="M32 16 V30" stroke="#FF8C00" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M32 30 L22 24" stroke="#FFA726" stroke-width="1.6" stroke-linecap="round"></path>
+            <path d="M32 30 L43 23" stroke="#FFA726" stroke-width="1.6" stroke-linecap="round"></path>
+            <circle cx="32" cy="32" r="3.2" fill="#FF4562"></circle>
+          </svg>
+          latewatchdefense.com
+        </a>
+        <div class="brand-lockup">
+          <p class="brand-title">LATE WATCH DEFENSE™</p>
+          <span class="soc-badge">SOC</span>
+          <p class="command-kicker">// LIVE CVE COMMAND</p>
+          <span class="live-pill" id="live-pill">
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span id="live-pill-label">SNAPSHOT</span>
+          </span>
+        </div>
+        <div class="header-meta">
+          <span class="clock-pill" data-zone="et"><span>ET</span> <time id="clock-et">--:--:--</time></span>
+          <span class="clock-pill" data-zone="ct"><span>CT</span> <time id="clock-ct">--:--:--</time></span>
+          <span class="clock-pill" data-zone="utc"><span>UTC</span> <time id="clock-utc">--:--:--</time></span>
+          <span class="kev-count" id="kev-count">KEV TRACKED: —</span>
+          <span class="infocon-pill" id="infocon-pill" data-level="unknown">INFOCON: —</span>
+        </div>
+      </header>
+
+      <main class="soc-stage" id="content">
+        <div class="map-layer" aria-hidden="true">
+          <div class="map-land" set:html={worldLand} />
+          <svg class="map-overlay" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice">
+            <g class="graticule">
+              {
+                latLines.map((lat) => {
+                  const y = ((90 - lat) / 180) * 500;
+                  const label = lat === 0 ? '0°' : lat > 0 ? `${lat}°N` : `${Math.abs(lat)}°S`;
+                  return (
+                    <>
+                      <line x1="0" y1={y} x2="1000" y2={y}></line>
+                      <text x="8" y={y - 4}>{label}</text>
+                    </>
+                  );
+                })
+              }
+              {
+                lonLines.map((lon) => {
+                  const x = ((lon + 180) / 360) * 1000;
+                  const label = lon === 0 ? '0°' : lon > 0 ? `${lon}°E` : `${Math.abs(lon)}°W`;
+                  return (
+                    <>
+                      <line x1={x} y1="0" x2={x} y2="500"></line>
+                      <text x={x + 4} y="16">{label}</text>
+                    </>
+                  );
+                })
+              }
+            </g>
+            {
+              arcs.map((arc) => (
+                <path class="threat-arc" d={arc.d} stroke={arc.color}></path>
+              ))
+            }
+            <g class="radar">
+              <path d="M500 250 L500 40 A210 210 0 0 1 640 92 Z" fill="rgba(88,166,255,0.08)"></path>
+            </g>
+            {
+              hotspots.map((hub) => (
+                <g class="hotspot" transform={`translate(${hub.x} ${hub.y})`}>
+                  <circle class="ring" r="9" stroke={hub.color}></circle>
+                  <circle class="core" fill={hub.color}></circle>
+                </g>
+              ))
+            }
+          </svg>
+          <p class="ambient-label">AMBIENT THREAT TELEMETRY</p>
+        </div>
+
+        <div class="stage-grid">
+          <section class="cloud-radar glass" id="cloud-radar" data-state="unknown" aria-labelledby="cloud-heading">
+            <div class="cloud-head">
+              <h2 class="card-kicker" id="cloud-heading">CLOUD &amp; INFRA RADAR</h2>
+              <span class="cloud-pill" id="cloud-pill">CHECKING</span>
+            </div>
+            <div class="cloud-tiles" id="cloud-tiles"></div>
+          </section>
+
+          <section class="command-deck">
+            <div class="command-left">
+            <section class="spotlight" id="spotlight" data-severity="critical" aria-labelledby="spot-heading">
+              <div class="spot-top">
+                <div>
+                  <p class="card-kicker" id="spot-heading">CISA KEV // ACTIVE EXPLOIT</p>
+                  <p class="slide-count" id="slide-count">01 / 30</p>
+                  <a class="cve-id" id="cve-id" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank">CVE</a>
+                  <p class="vendor-line" id="vendor-line">Loading KEV catalog…</p>
+                  <p class="spot-meta" id="spot-meta"></p>
+                </div>
+                <div class="dial-wrap" id="cvss-dial"></div>
+              </div>
+              <p class="spot-copy" id="spot-copy">The featured Known Exploited Vulnerability loads from the same-origin intel feed.</p>
+              <dl class="spot-facts" id="spot-facts"></dl>
+              <p class="action-strip" id="action-strip"><strong>DEFENSE ACTION:</strong> Apply vendor mitigations and monitor CISA KEV due dates.</p>
+              <div class="progress" aria-hidden="true"><span id="spot-progress"></span></div>
+              <div class="spot-controls">
+                <button type="button" id="spot-prev">Prev</button>
+                <button type="button" id="spot-pause">Pause</button>
+                <button type="button" id="spot-next">Next</button>
+              </div>
+            </section>
+
+              <section class="glass side-card" aria-labelledby="latest-heading">
+                <h2 class="card-kicker" id="latest-heading">LATEST EXPLOITS</h2>
+                <ul class="exploit-list" id="exploit-list"></ul>
+              </section>
+
+              <section class="glass side-card" aria-labelledby="vendor-heading">
+                <h2 class="card-kicker" id="vendor-heading">MOST-LISTED KEV VENDORS</h2>
+                <ul class="vendor-list" id="vendor-list"></ul>
+              </section>
+            </div>
+
+            <section class="threat-panel" id="threat-panel" aria-labelledby="threat-heading">
+              <header class="threat-head">
+                <span class="threat-live-dot" aria-hidden="true"></span>
+                <h2 class="threat-pill" id="threat-heading" aria-label="CURRENT CYBER THREAT NEWS &amp; ADVISORIES">CURRENT CYBER THREAT NEWS &amp; ADVISORIES</h2>
+                <span class="threat-count" id="threat-count">1 / 1 · 0</span>
+                <div class="threat-controls">
+                  <button type="button" id="threat-prev">Prev</button>
+                  <button type="button" id="threat-pause">Pause</button>
+                  <button type="button" id="threat-next">Next</button>
+                </div>
+              </header>
+              <div class="threat-chips" id="threat-chips" role="toolbar" aria-label="Threat category filters"></div>
+              <div class="threat-progress" aria-hidden="true"><span id="threat-progress"></span></div>
+              <div class="threat-feed" id="threat-feed"></div>
+            </section>
+
+            <div class="command-right">
+              <section class="glass side-card" aria-labelledby="sev-heading">
+                <h2 class="card-kicker" id="sev-heading">SEVERITY DISTRIBUTION</h2>
+                <div class="sev-grid">
+                  <div class="sev-cell crit"><strong id="sev-crit">0</strong><span>CRITICAL</span></div>
+                  <div class="sev-cell high"><strong id="sev-high">0</strong><span>HIGH</span></div>
+                  <div class="sev-cell med"><strong id="sev-med">0</strong><span>MEDIUM</span></div>
+                </div>
+                <div class="sev-bar" id="sev-bar" aria-hidden="true">
+                  <i class="crit" id="sev-bar-crit"></i>
+                  <i class="high" id="sev-bar-high"></i>
+                  <i class="med" id="sev-bar-med"></i>
+                </div>
+              </section>
+
+              <section class="glass side-card feed-card" aria-labelledby="epss-heading">
+                <h2 class="card-kicker" id="epss-heading">HIGHEST EPSS · LATEST 30 KEVs</h2>
+                <p class="card-sub">30-day exploitation probability for the latest 30 KEV entries</p>
+                <ul class="rank-list" id="epss-list"></ul>
+              </section>
+
+              <section class="glass side-card feed-card" aria-labelledby="ransom-heading">
+                <h2 class="card-kicker" id="ransom-heading">RANSOMWARE-LINKED KEVS</h2>
+                <ul class="rank-list" id="ransom-list"></ul>
+              </section>
+
+              <section class="glass side-card" id="botnet-strip" aria-labelledby="botnet-heading">
+                <h2 class="card-kicker" id="botnet-heading">ABUSE.CH BOTNET C2 PULSE</h2>
+                <p class="botnet-copy" id="botnet-copy">Feodo Tracker recommended blocklist counts load with the intel feed.</p>
+              </section>
+            </div>
+          </section>
+
+          <section class="intel-deck">
+            <section class="glass side-card feed-card" aria-labelledby="adv-heading">
+              <h2 class="card-kicker" id="adv-heading">GOVERNMENT ADVISORIES</h2>
+              <p class="card-sub">CISA &amp; UK NCSC</p>
+              <ul class="news-list" id="advisory-list"></ul>
+            </section>
+
+            <section class="glass side-card feed-card" aria-labelledby="news-heading">
+              <h2 class="card-kicker" id="news-heading">LIVE CYBER NEWS</h2>
+              <ul class="news-list" id="news-list"></ul>
+            </section>
+          </section>
+        </div>
+      </main>
+
+      <div class="soc-ticker" aria-label="Latest KEV and news ticker">
+        <span class="breaking-tag">LATEST KEV &amp; NEWS</span>
+        <div class="ticker-window">
+          <div class="ticker-track" id="ticker-track"></div>
+        </div>
+        <a class="ticker-end" href="/">latewatchdefense.com</a>
+      </div>
+
+      <footer class="soc-attrib">
+        Sources:
+        <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank">CISA KEV Catalog</a>,
+        <a href="https://www.cisa.gov/news-events/cybersecurity-advisories" rel="noopener noreferrer" target="_blank">CISA Cybersecurity Advisories</a>,
+        <a href="https://www.ncsc.gov.uk/" rel="noopener noreferrer" target="_blank">UK NCSC</a>,
+        <a href="https://nvd.nist.gov/" rel="noopener noreferrer" target="_blank">NVD</a>,
+        <a href="https://www.first.org/epss/" rel="noopener noreferrer" target="_blank">FIRST EPSS</a>,
+        <a href="https://isc.sans.edu/" rel="noopener noreferrer" target="_blank">SANS ISC</a>,
+        <a href="https://feodotracker.abuse.ch/" rel="noopener noreferrer" target="_blank">Abuse.ch Feodo Tracker</a>,
+        <a href="https://www.darkreading.com/" rel="noopener noreferrer" target="_blank">Dark Reading</a>,
+        <a href="https://www.securityweek.com/" rel="noopener noreferrer" target="_blank">SecurityWeek</a>,
+        and public security news feeds.
+        Cloud &amp; Infra Radar uses official public status feeds from
+        <a href="https://health.aws.amazon.com/health/status" rel="noopener noreferrer" target="_blank">AWS</a>,
+        <a href="https://status.cloud.google.com/" rel="noopener noreferrer" target="_blank">Google Cloud</a>,
+        <a href="https://www.cloudflarestatus.com/" rel="noopener noreferrer" target="_blank">Cloudflare</a>,
+        <a href="https://www.githubstatus.com/" rel="noopener noreferrer" target="_blank">GitHub</a>,
+        <a href="https://status.openai.com/" rel="noopener noreferrer" target="_blank">OpenAI</a>,
+        <a href="https://status.digitalocean.com/" rel="noopener noreferrer" target="_blank">DigitalOcean</a>,
+        <a href="https://www.vercel-status.com/" rel="noopener noreferrer" target="_blank">Vercel</a>,
+        and
+        <a href="https://discordstatus.com/" rel="noopener noreferrer" target="_blank">Discord</a>.
+        Ambient map marks are visual telemetry, not live geo-tracking. Botnet counts are Feodo Tracker blocklist totals, not live attack telemetry. Late Watch Defense™ is not affiliated with CISA, UK NCSC, NIST, FIRST, SANS, Abuse.ch, Dark Reading, SecurityWeek, AWS, Google Cloud, Cloudflare, GitHub, OpenAI, DigitalOcean, Vercel, or Discord.
+      </footer>
+    </div>
+    <script>
+      import '../scripts/live-dashboard.js';
+    </script>
+  </body>
+</html>
