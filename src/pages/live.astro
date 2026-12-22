@@ -113,6 +113,7 @@ const lonLines = [-120, 0, 120];
           <span class="clock-pill" data-zone="ct"><span>CT</span> <time id="clock-ct">--:--:--</time></span>
           <span class="clock-pill" data-zone="utc"><span>UTC</span> <time id="clock-utc">--:--:--</time></span>
           <span class="kev-count" id="kev-count">KEV TRACKED: —</span>
+          <span class="infocon-pill" id="infocon-pill" data-level="unknown">INFOCON: —</span>
         </div>
       </header>
 
@@ -167,21 +168,7 @@ const lonLines = [-120, 0, 120];
         </div>
 
         <div class="stage-grid">
-          <div class="left-stack">
-            <div class="glass legend-bar" aria-label="Active layers">
-              <span class="legend-kev">CISA KEV</span>
-              <span class="legend-crit">CRITICAL CVEs</span>
-              <span class="legend-adv">ADVISORIES</span>
-              <span class="legend-amb">AMBIENT TELEMETRY</span>
-            </div>
-
-            <section class="glass news-card" aria-labelledby="news-heading">
-              <h2 class="card-kicker" id="news-heading">LIVE CYBER NEWS</h2>
-              <ul class="news-list" id="news-list">
-                <li class="news-row"><span class="headline">Loading advisories and headlines…</span></li>
-              </ul>
-            </section>
-
+          <section class="hero-deck">
             <section class="spotlight" id="spotlight" data-severity="critical" aria-labelledby="spot-heading">
               <div class="spot-top">
                 <div>
@@ -189,10 +176,12 @@ const lonLines = [-120, 0, 120];
                   <p class="slide-count" id="slide-count">01 / 30</p>
                   <a class="cve-id" id="cve-id" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer" target="_blank">CVE</a>
                   <p class="vendor-line" id="vendor-line">Loading KEV catalog…</p>
+                  <p class="spot-meta" id="spot-meta"></p>
                 </div>
                 <div class="dial-wrap" id="cvss-dial"></div>
               </div>
               <p class="spot-copy" id="spot-copy">The featured Known Exploited Vulnerability loads from the same-origin intel feed.</p>
+              <dl class="spot-facts" id="spot-facts"></dl>
               <p class="action-strip" id="action-strip"><strong>DEFENSE ACTION:</strong> Apply vendor mitigations and monitor CISA KEV due dates.</p>
               <div class="progress" aria-hidden="true"><span id="spot-progress"></span></div>
               <div class="spot-controls">
@@ -201,33 +190,69 @@ const lonLines = [-120, 0, 120];
                 <button type="button" id="spot-next">Next</button>
               </div>
             </section>
-          </div>
 
-          <div class="right-stack">
-            <section class="glass side-card" aria-labelledby="sev-heading">
-              <h2 class="card-kicker" id="sev-heading">SEVERITY DISTRIBUTION</h2>
-              <div class="sev-grid">
-                <div class="sev-cell crit"><strong id="sev-crit">0</strong><span>CRITICAL</span></div>
-                <div class="sev-cell high"><strong id="sev-high">0</strong><span>HIGH</span></div>
-                <div class="sev-cell med"><strong id="sev-med">0</strong><span>MEDIUM</span></div>
+            <div class="map-viewport" aria-hidden="true">
+              <div class="glass legend-bar" aria-label="Active layers">
+                <span class="legend-kev">CISA KEV</span>
+                <span class="legend-crit">CRITICAL CVEs</span>
+                <span class="legend-adv">ADVISORIES</span>
+                <span class="legend-amb">AMBIENT TELEMETRY</span>
               </div>
-              <div class="sev-bar" id="sev-bar" aria-hidden="true">
-                <i class="crit" id="sev-bar-crit"></i>
-                <i class="high" id="sev-bar-high"></i>
-                <i class="med" id="sev-bar-med"></i>
+            </div>
+
+            <div class="hero-side">
+              <section class="glass side-card" aria-labelledby="sev-heading">
+                <h2 class="card-kicker" id="sev-heading">SEVERITY DISTRIBUTION</h2>
+                <div class="sev-grid">
+                  <div class="sev-cell crit"><strong id="sev-crit">0</strong><span>CRITICAL</span></div>
+                  <div class="sev-cell high"><strong id="sev-high">0</strong><span>HIGH</span></div>
+                  <div class="sev-cell med"><strong id="sev-med">0</strong><span>MEDIUM</span></div>
+                </div>
+                <div class="sev-bar" id="sev-bar" aria-hidden="true">
+                  <i class="crit" id="sev-bar-crit"></i>
+                  <i class="high" id="sev-bar-high"></i>
+                  <i class="med" id="sev-bar-med"></i>
+                </div>
+              </section>
+
+              <section class="glass side-card" aria-labelledby="latest-heading">
+                <h2 class="card-kicker" id="latest-heading">LATEST EXPLOITS</h2>
+                <ul class="exploit-list" id="exploit-list"></ul>
+              </section>
+
+              <section class="glass side-card" aria-labelledby="vendor-heading">
+                <h2 class="card-kicker" id="vendor-heading">MOST-LISTED KEV VENDORS</h2>
+                <ul class="vendor-list" id="vendor-list"></ul>
+              </section>
+            </div>
+          </section>
+
+          <section class="intel-deck">
+            <section class="glass side-card feed-card" aria-labelledby="epss-heading">
+              <h2 class="card-kicker" id="epss-heading">HIGHEST EPSS RISK</h2>
+              <ul class="rank-list" id="epss-list"></ul>
+            </section>
+
+            <section class="glass side-card feed-card" aria-labelledby="ransom-heading">
+              <h2 class="card-kicker" id="ransom-heading">RANSOMWARE-LINKED KEVS</h2>
+              <ul class="rank-list" id="ransom-list"></ul>
+            </section>
+
+            <section class="glass side-card feed-card" aria-labelledby="adv-heading">
+              <h2 class="card-kicker" id="adv-heading">GOVERNMENT ADVISORIES</h2>
+              <p class="card-sub">CISA &amp; UK NCSC</p>
+              <ul class="news-list" id="advisory-list"></ul>
+            </section>
+
+            <section class="glass side-card feed-card" aria-labelledby="news-heading">
+              <h2 class="card-kicker" id="news-heading">LIVE CYBER NEWS</h2>
+              <ul class="news-list" id="news-list"></ul>
+              <div class="botnet-strip" id="botnet-strip">
+                <p class="card-kicker">ABUSE.CH BOTNET C2 PULSE</p>
+                <p class="botnet-copy" id="botnet-copy">Feodo Tracker recommended blocklist counts load with the intel feed.</p>
               </div>
             </section>
-
-            <section class="glass side-card" aria-labelledby="latest-heading">
-              <h2 class="card-kicker" id="latest-heading">LATEST EXPLOITS</h2>
-              <ul class="exploit-list" id="exploit-list"></ul>
-            </section>
-
-            <section class="glass side-card" aria-labelledby="vendor-heading">
-              <h2 class="card-kicker" id="vendor-heading">MOST-LISTED KEV VENDORS</h2>
-              <ul class="vendor-list" id="vendor-list"></ul>
-            </section>
-          </div>
+          </section>
         </div>
       </main>
 
@@ -245,8 +270,11 @@ const lonLines = [-120, 0, 120];
         <a href="https://www.cisa.gov/news-events/cybersecurity-advisories" rel="noopener noreferrer" target="_blank">CISA Cybersecurity Advisories</a>,
         <a href="https://www.ncsc.gov.uk/" rel="noopener noreferrer" target="_blank">UK NCSC</a>,
         <a href="https://nvd.nist.gov/" rel="noopener noreferrer" target="_blank">NVD</a>,
+        <a href="https://www.first.org/epss/" rel="noopener noreferrer" target="_blank">FIRST EPSS</a>,
+        <a href="https://isc.sans.edu/" rel="noopener noreferrer" target="_blank">SANS ISC</a>,
+        <a href="https://feodotracker.abuse.ch/" rel="noopener noreferrer" target="_blank">Abuse.ch Feodo Tracker</a>,
         and public security news feeds.
-        Ambient map marks are visual telemetry, not live geo-tracking. Late Watch Defense™ is not affiliated with CISA, UK NCSC, or NIST.
+        Ambient map marks are visual telemetry, not live geo-tracking. Botnet counts are Feodo Tracker blocklist totals, not live attack telemetry. Late Watch Defense™ is not affiliated with CISA, UK NCSC, NIST, FIRST, SANS, or Abuse.ch.
       </footer>
     </div>
     <script>

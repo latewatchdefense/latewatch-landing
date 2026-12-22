@@ -16,6 +16,11 @@ const EPSS_URL = 'https://api.first.org/data/v1/epss';
 const NVD_CVE_URL = 'https://services.nvd.nist.gov/rest/json/cves/2.0';
 const CISA_ADVISORIES_URL = 'https://www.cisa.gov/cybersecurity-advisories/all.xml';
 const NCSC_ADVISORIES_URL = 'https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml';
+const INFOCON_URL = 'https://isc.sans.edu/api/infocon?json';
+const FEODO_URL = 'https://feodotracker.abuse.ch/downloads/ipblocklist_recommended.json';
+const RANSOMWARE_LIMIT = 8;
+const TOP_EPSS_LIMIT = 8;
+const INFOCON_LEVELS = new Set(['green', 'yellow', 'orange', 'red']);
 
 const NEWS_FEEDS = [
   {
@@ -354,11 +359,69 @@ async function loadKev() {
   const text = await fetchWithTimeout(KEV_URL);
   const payload = JSON.parse(text);
   const vulnerabilities = Array.isArray(payload?.vulnerabilities) ? payload.vulnerabilities : [];
-  const recent = [...vulnerabilities]
+  if (vulnerabilities.length === 0) throw new Error('KEV catalog was empty');
+  return vulnerabilities;
+}
+
+function recentKevs(vulnerabilities) {
+  return [...vulnerabilities]
     .sort((a, b) => String(b?.dateAdded ?? '').localeCompare(String(a?.dateAdded ?? '')))
     .slice(0, KEV_LIMIT);
-  if (recent.length === 0) throw new Error('KEV catalog was empty');
-  return recent;
+}
+
+function ransomwareKevs(vulnerabilities, epssMap, cvssMap) {
+  return vulnerabilities
+    .filter((entry) => String(entry?.knownRansomwareCampaignUse ?? '').toLowerCase() === 'known')
+    .sort((a, b) => String(b?.dateAdded ?? '').localeCompare(String(a?.dateAdded ?? '')))
+    .slice(0, RANSOMWARE_LIMIT)
+    .map((entry) => sanitizeKev(entry, epssMap, cvssMap))
+    .filter(Boolean);
+}
+
+async function loadInfocon() {
+  const text = await fetchWithTimeout(INFOCON_URL);
+  const payload = JSON.parse(text);
+  const status = stripHtml(payload?.status).toLowerCase();
+  if (!INFOCON_LEVELS.has(status)) throw new Error('InfoCon status unavailable');
+  return status;
+}
+
+async function loadFeodoPulse() {
+  const text = await fetchWithTimeout(FEODO_URL);
+  const rows = JSON.parse(text);
+  if (!Array.isArray(rows)) throw new Error('Feodo Tracker payload was not a list');
+  const families = new Map();
+  let activeC2 = 0;
+  for (const row of rows) {
+    const status = stripHtml(row?.status).toLowerCase();
+    if (status && status !== 'online') continue;
+    activeC2 += 1;
+    const family = stripHtml(row?.malware) || 'Unknown';
+    families.set(family, (families.get(family) || 0) + 1);
+  }
+  return {
+    source: 'Feodo Tracker recommended blocklist',
+    activeC2,
+    families: [...families.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 6)
+      .map(([name, count]) => ({ name, count })),
+  };
+}
+
+function topEpssFrom(kevs) {
+  return [...kevs]
+    .filter((entry) => typeof entry.epss === 'number')
+    .sort((a, b) => b.epss - a.epss || String(a.cveID).localeCompare(String(b.cveID)))
+    .slice(0, TOP_EPSS_LIMIT)
+    .map((entry) => ({
+      cveID: entry.cveID,
+      vendorProject: entry.vendorProject,
+      product: entry.product,
+      epss: entry.epss,
+      percentile: entry.percentile,
+      nvdUrl: entry.nvdUrl,
+    }));
 }
 
 async function loadEpss(cveIDs) {
@@ -415,14 +478,18 @@ function statusFrom(result, items) {
 }
 
 export async function buildIntelPayload() {
-  const [kevResult, cisaResult, ncscResult, ...newsResults] = await Promise.allSettled([
-    loadKev(),
-    loadAdvisoryFeed(CISA_ADVISORIES_URL, 'CISA'),
-    loadAdvisoryFeed(NCSC_ADVISORIES_URL, 'UK NCSC'),
-    ...NEWS_FEEDS.map((feed) => loadNewsFeed(feed)),
-  ]);
+  const [kevResult, cisaResult, ncscResult, infoconResult, feodoResult, ...newsResults] =
+    await Promise.allSettled([
+      loadKev(),
+      loadAdvisoryFeed(CISA_ADVISORIES_URL, 'CISA'),
+      loadAdvisoryFeed(NCSC_ADVISORIES_URL, 'UK NCSC'),
+      loadInfocon(),
+      loadFeodoPulse(),
+      ...NEWS_FEEDS.map((feed) => loadNewsFeed(feed)),
+    ]);
 
-  const rawKevs = kevResult.status === 'fulfilled' ? kevResult.value : [];
+  const catalog = kevResult.status === 'fulfilled' ? kevResult.value : [];
+  const rawKevs = recentKevs(catalog);
   const cveIDs = rawKevs.map((entry) => stripHtml(entry?.cveID)).filter(Boolean);
   let epssMap = new Map();
   let epssStatus = 'error';
@@ -441,6 +508,10 @@ export async function buildIntelPayload() {
   }
 
   const kevs = rawKevs.map((entry) => sanitizeKev(entry, epssMap, cvssMap)).filter(Boolean);
+  const ransomware = ransomwareKevs(catalog, epssMap, cvssMap);
+  const topEpss = topEpssFrom(kevs);
+  const infocon = infoconResult.status === 'fulfilled' ? infoconResult.value : null;
+  const botnetPulse = feodoResult.status === 'fulfilled' ? feodoResult.value : null;
 
   const advisoryItems = [];
   if (cisaResult.status === 'fulfilled') advisoryItems.push(...cisaResult.value);
@@ -465,10 +536,16 @@ export async function buildIntelPayload() {
       cvss: cvssStatus,
       advisories: advisoriesFailed || advisories.length === 0 ? 'error' : 'ok',
       news: newsFailed || news.length === 0 ? 'error' : 'ok',
+      infocon: infocon ? 'ok' : 'error',
+      feodo: botnetPulse ? 'ok' : 'error',
     },
     kevs,
     advisories,
     news,
+    infocon,
+    topEpss,
+    ransomwareKevs: ransomware,
+    botnetPulse,
   };
 }
 
@@ -497,10 +574,22 @@ export async function handleIntelRequest(request) {
   } catch {
     const fallback = {
       fetchedAt: new Date().toISOString(),
-      feedsStatus: { kev: 'error', epss: 'error', cvss: 'error', advisories: 'error', news: 'error' },
+      feedsStatus: {
+        kev: 'error',
+        epss: 'error',
+        cvss: 'error',
+        advisories: 'error',
+        news: 'error',
+        infocon: 'error',
+        feodo: 'error',
+      },
       kevs: [],
       advisories: [],
       news: [],
+      infocon: null,
+      topEpss: [],
+      ransomwareKevs: [],
+      botnetPulse: null,
     };
     return new Response(request.method === 'HEAD' ? null : JSON.stringify(fallback), {
       status: 200,
