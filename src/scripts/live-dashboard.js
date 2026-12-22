@@ -4,6 +4,8 @@ const NEWS_ROTATE_MS = 10000;
 const SLIDE_MS = 20000;
 const REFRESH_MS = 15 * 60 * 1000;
 const NEWS_ROWS = 4;
+const TICKER_PX_PER_SEC = 48;
+const TICKER_MIN_DURATION_S = 160;
 
 const state = {
   kevs: [],
@@ -323,6 +325,15 @@ function renderTicker() {
     if (isHttpsUrl(item.url)) root.append(externalLink(item.url, item.text));
     else root.append(el('span', '', item.text));
   }
+  setTickerPace();
+}
+
+function setTickerPace() {
+  const root = document.getElementById('ticker-track');
+  if (!root) return;
+  const loopWidth = root.scrollWidth / 2;
+  const duration = Math.max(TICKER_MIN_DURATION_S, loopWidth / TICKER_PX_PER_SEC);
+  root.style.animationDuration = `${duration.toFixed(2)}s`;
 }
 
 function renderMeta() {
@@ -443,6 +454,7 @@ function bindControls() {
 tickClocks();
 setInterval(tickClocks, 1000);
 bindControls();
+window.addEventListener('resize', setTickerPace);
 state.slideStarted = performance.now();
 state.newsStarted = performance.now();
 loadSnapshot().then(loadLive);

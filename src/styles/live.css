@@ -138,7 +138,7 @@ a {
   width: 28px;
   height: 28px;
   flex: 0 0 auto;
-  filter: drop-shadow(1.5px 1.5px 0 #05070c);
+  filter: drop-shadow(1.5px 1.5px 0 rgba(0, 0, 0, 0.9));
 }
 
 .brand-lockup {
@@ -156,11 +156,11 @@ a {
   font-size: clamp(1.05rem, 1.7vw, 1.55rem);
   letter-spacing: 0.04em;
   line-height: 1;
-  background: linear-gradient(90deg, #ff3b30, #ff4562, #ff8c00, #ffa726);
+  background: linear-gradient(90deg, #FF3B30 0%, #FF4562 32%, #FF8C00 68%, #FFA726 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  text-shadow: 2px 2px 0 #05070c;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.85));
 }
 
 .soc-badge {
@@ -169,8 +169,9 @@ a {
   justify-content: center;
   min-width: 2.4rem;
   padding: 0.12rem 0.42rem;
-  border: 2px solid #ff3b30;
-  color: #ff8c00;
+  border: 2px solid #FF3B30;
+  background: rgba(72, 12, 18, 0.72);
+  color: #FFA726;
   font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -738,10 +739,11 @@ a {
   display: flex;
   gap: 1.6rem;
   width: max-content;
-  animation: ticker 48s linear infinite;
+  animation: ticker 160s linear infinite;
 }
 
-.ticker-track.is-paused {
+.ticker-track.is-paused,
+.soc-ticker:hover .ticker-track {
   animation-play-state: paused;
 }
 
