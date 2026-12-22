@@ -332,7 +332,9 @@ function renderMeta() {
   const label = document.getElementById('live-pill-label');
   const pause = document.getElementById('spot-pause');
   if (pill) pill.classList.toggle('is-paused', state.paused);
-  if (label) label.textContent = state.paused ? 'PAUSED' : 'LIVE';
+  if (label) {
+    label.textContent = state.paused ? 'PAUSED' : state.source === 'live' ? 'LIVE' : 'SNAPSHOT';
+  }
   if (pause) pause.textContent = state.paused ? 'Resume' : 'Pause';
   const ticker = document.getElementById('ticker-track');
   if (ticker) ticker.classList.toggle('is-paused', state.paused);

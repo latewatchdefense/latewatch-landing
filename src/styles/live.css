@@ -427,6 +427,7 @@ a {
   font-size: 0.7rem;
   letter-spacing: 0.12em;
   color: var(--violet);
+  white-space: nowrap;
 }
 
 .news-list,
@@ -725,6 +726,7 @@ a {
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   padding: 0.22rem 0.45rem;
+  white-space: nowrap;
 }
 
 .ticker-window {
@@ -846,6 +848,16 @@ a {
 }
 
 @media (max-width: 430px) {
+  .card-kicker {
+    letter-spacing: 0.08em;
+    font-size: 0.66rem;
+  }
+
+  .breaking-tag {
+    font-size: 0.66rem;
+    letter-spacing: 0.04em;
+  }
+
   .brand-title {
     font-size: 1rem;
   }
