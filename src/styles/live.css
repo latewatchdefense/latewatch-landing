@@ -91,8 +91,9 @@ a {
   }
 
   .stage-grid,
-  .hero-deck,
-  .hero-side,
+  .command-deck,
+  .command-left,
+  .command-right,
   .intel-deck {
     gap: 0.45rem;
   }
@@ -387,7 +388,7 @@ a {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-rows: minmax(0, 1.2fr) minmax(16rem, 0.9fr);
+  grid-template-rows: auto minmax(0, 1.25fr) minmax(11rem, 0.55fr);
   gap: 0.7rem;
   height: 100%;
   min-height: calc(100vh - 9.2rem);
@@ -395,32 +396,41 @@ a {
   pointer-events: none;
 }
 
-.hero-deck,
-.intel-deck,
-.hero-side {
+.cloud-radar,
+.command-deck,
+.command-left,
+.command-right,
+.threat-panel,
+.intel-deck {
   min-width: 0;
   min-height: 0;
   pointer-events: auto;
 }
 
-.hero-deck {
+.command-deck {
   display: grid;
-  grid-template-columns: minmax(20rem, 1.15fr) minmax(14rem, 1fr) minmax(16rem, 0.9fr);
+  grid-template-columns: minmax(18rem, 1.05fr) minmax(20rem, 1.25fr) minmax(16rem, 0.95fr);
   gap: 0.7rem;
+  align-items: start;
 }
 
-.hero-side,
+.command-left,
+.command-right,
 .intel-deck {
   display: grid;
   gap: 0.7rem;
 }
 
-.hero-side {
-  grid-template-rows: auto auto minmax(0, 1fr);
+.command-left {
+  grid-template-rows: minmax(0, 1.35fr) auto minmax(0, 0.85fr);
+}
+
+.command-right {
+  grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr) auto;
 }
 
 .intel-deck {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .map-viewport {
@@ -449,7 +459,8 @@ a {
   overflow: auto;
 }
 
-.hero-side .side-card:last-child {
+.command-left .side-card:last-child,
+.command-right .feed-card {
   overflow: auto;
 }
 
@@ -954,17 +965,293 @@ a {
   to { transform: translateX(-50%); }
 }
 
+.cloud-radar {
+  padding: 0.55rem 0.7rem 0.65rem;
+}
+
+.cloud-radar[data-state="operational"] {
+  border-color: rgba(52, 211, 153, 0.7);
+  box-shadow: 0 0 18px rgba(52, 211, 153, 0.16);
+}
+
+.cloud-radar[data-state="degraded"] {
+  border-color: rgba(249, 156, 0, 0.8);
+  box-shadow: 0 0 18px rgba(249, 156, 0, 0.2);
+}
+
+.cloud-radar[data-state="outage"] {
+  border-color: rgba(255, 69, 98, 0.85);
+  box-shadow: 0 0 18px rgba(255, 69, 98, 0.22);
+}
+
+.cloud-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.45rem;
+}
+
+.cloud-head .card-kicker {
+  margin: 0;
+}
+
+.cloud-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.45rem;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.cloud-radar[data-state="operational"] .cloud-pill { color: var(--emerald); border-color: rgba(52, 211, 153, 0.55); }
+.cloud-radar[data-state="degraded"] .cloud-pill { color: var(--amber); border-color: rgba(249, 156, 0, 0.6); }
+.cloud-radar[data-state="outage"] .cloud-pill { color: var(--crimson); border-color: rgba(255, 69, 98, 0.65); }
+
+.cloud-tiles {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.cloud-tile {
+  display: grid;
+  gap: 0.12rem;
+  min-width: 0;
+  padding: 0.38rem 0.42rem;
+  border: 1px solid var(--hairline);
+  background: rgba(10, 13, 18, 0.35);
+  text-decoration: none;
+}
+
+.cloud-tile strong {
+  font-size: 0.72rem;
+  line-height: 1.2;
+}
+
+.cloud-tile-status,
+.cloud-tile-detail {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+}
+
+.cloud-tile-detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cloud-dot {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+  background: #64748b;
+  box-shadow: 0 0 8px rgba(100, 116, 139, 0.55);
+  flex: 0 0 auto;
+}
+
+.cloud-dot[data-status="operational"] { background: var(--emerald); box-shadow: 0 0 8px rgba(52, 211, 153, 0.7); }
+.cloud-dot[data-status="degraded"] { background: var(--amber); box-shadow: 0 0 8px rgba(249, 156, 0, 0.7); }
+.cloud-dot[data-status="outage"] { background: var(--crimson); box-shadow: 0 0 8px rgba(255, 69, 98, 0.7); }
+
+.threat-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0.7rem 0.75rem 0.75rem;
+  background: linear-gradient(180deg, rgba(46, 32, 84, 0.92), rgba(19, 19, 40, 0.94));
+  border: 1.5px solid rgba(167, 139, 250, 0.85);
+  box-shadow: 0 0 24px rgba(167, 139, 250, 0.22);
+}
+
+.threat-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, #c4b5fd, #a78bfa, #f0abfc);
+}
+
+.threat-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.55rem;
+}
+
+.threat-live-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #f0abfc;
+  box-shadow: 0 0 10px rgba(240, 171, 252, 0.9);
+  animation: threat-pulse 1.6s ease-in-out infinite;
+}
+
+.threat-pill {
+  margin: 0;
+  padding: 0.12rem 0.5rem;
+  border: 1px solid rgba(196, 181, 253, 0.7);
+  border-radius: 999px;
+  color: #f5f3ff;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.threat-count {
+  color: #ddd6fe;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+}
+
+.threat-controls {
+  display: flex;
+  gap: 0.3rem;
+  margin-left: auto;
+}
+
+.threat-controls button,
+.threat-chip {
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  background: rgba(15, 12, 32, 0.55);
+  color: #ede9fe;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  padding: 0.18rem 0.4rem;
+  cursor: pointer;
+}
+
+.threat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+  margin-top: 0.5rem;
+}
+
+.threat-chip.is-active {
+  border-color: #c4b5fd;
+  box-shadow: 0 0 10px rgba(167, 139, 250, 0.35);
+}
+
+.threat-progress {
+  height: 3px;
+  margin: 0.5rem 0 0.55rem;
+  background: rgba(167, 139, 250, 0.18);
+}
+
+.threat-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #a78bfa, #f0abfc);
+}
+
+.threat-feed {
+  display: grid;
+  gap: 0.4rem;
+  min-height: 0;
+  overflow: auto;
+}
+
+.threat-card {
+  display: grid;
+  gap: 0.22rem;
+  padding: 0.5rem 0.55rem 0.55rem 0.7rem;
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  background: rgba(12, 10, 28, 0.55);
+  border-left: 4px solid var(--threat-accent, #a78bfa);
+}
+
+.threat-card.is-active {
+  box-shadow: inset 0 0 18px rgba(167, 139, 250, 0.12), 0 0 14px rgba(167, 139, 250, 0.16);
+}
+
+.threat-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.threat-badge,
+.threat-new,
+.threat-age,
+.threat-source {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+}
+
+.threat-badge {
+  padding: 0.06rem 0.32rem;
+  border: 1px solid currentColor;
+}
+
+.threat-new {
+  color: #fbbf24;
+}
+
+.threat-age,
+.threat-source {
+  color: var(--muted);
+}
+
+.threat-source {
+  text-transform: uppercase;
+}
+
+.threat-card a,
+.threat-card .headline {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.threat-summary {
+  margin: 0;
+  color: #d5dcf0;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.threat-card.is-compact .threat-summary {
+  -webkit-line-clamp: 1;
+}
+
+@keyframes threat-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.82); }
+}
+
 @media (max-width: 1500px) and (min-width: 1101px) {
   .spotlight {
     align-self: start;
   }
 
-  .hero-deck {
-    grid-template-columns: minmax(18rem, 1.15fr) minmax(11rem, 0.85fr) minmax(15rem, 0.9fr);
+  .command-deck {
+    grid-template-columns: minmax(16rem, 1fr) minmax(18rem, 1.15fr) minmax(15rem, 0.95fr);
   }
 
-  .intel-deck {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .cloud-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -979,23 +1266,40 @@ a {
   }
 
   .stage-grid {
-    grid-template-rows: auto auto;
+    grid-template-rows: auto auto auto;
     height: auto;
     min-height: 0;
     padding-top: 0.75rem;
   }
 
-  .hero-deck,
-  .intel-deck {
+  .command-deck,
+  .intel-deck,
+  .cloud-tiles {
     grid-template-columns: 1fr;
   }
 
-  .map-viewport {
-    min-height: 0;
+  .command-left,
+  .command-right {
+    grid-template-rows: none;
   }
 
   .header-meta {
     margin-left: 0;
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 769px) {
+  .command-deck {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .threat-panel {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+
+  .cloud-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -1058,7 +1362,8 @@ a {
   .hotspot .ring,
   .threat-arc,
   .radar,
-  .ticker-track {
+  .ticker-track,
+  .threat-live-dot {
     animation: none;
   }
 }

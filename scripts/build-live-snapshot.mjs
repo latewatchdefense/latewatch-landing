@@ -18,5 +18,5 @@ if (!Array.isArray(payload.kevs) || payload.kevs.length === 0) {
 mkdirSync(dirname(outfile), { recursive: true });
 writeFileSync(outfile, `${JSON.stringify(payload)}\n`);
 console.log(
-  `Wrote ${outfile} with ${payload.kevs.length} KEVs, ${payload.advisories.length} advisories, ${payload.news.length} headlines, InfoCon ${payload.infocon || 'unavailable'}, Feodo C2 ${payload.botnetPulse?.activeC2 ?? 'unavailable'}.`,
+  `Wrote ${outfile} with ${payload.kevs.length} KEVs, ${payload.advisories.length} advisories, ${payload.news.length} headlines, ${payload.threatIntel?.length ?? 0} threat intel items, InfoCon ${payload.infocon || 'unavailable'}, Feodo C2 ${payload.botnetPulse?.activeC2 ?? 'unavailable'}, cloud ${payload.cloudStatus?.summary?.operational ?? 0}/${payload.cloudStatus?.summary?.total ?? 0} operational.`,
 );

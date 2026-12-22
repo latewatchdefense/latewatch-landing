@@ -161,7 +161,14 @@ async function handleIntelJson(request, env) {
       const cached = await env.INTEL_KV.get("intel:latest");
       if (cached) {
         const parsed = JSON.parse(cached);
-        if (parsed?.infocon && Array.isArray(parsed.ransomwareKevs) && parsed.botnetPulse) {
+        if (
+          parsed?.infocon &&
+          Array.isArray(parsed.ransomwareKevs) &&
+          parsed.botnetPulse &&
+          Array.isArray(parsed.threatIntel) &&
+          parsed.cloudStatus &&
+          Array.isArray(parsed.cloudStatus.services)
+        ) {
           return intelKvResponse(request, cached);
         }
       }

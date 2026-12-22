@@ -6,10 +6,13 @@
 const FETCH_TIMEOUT_MS = 6000;
 const NVD_TIMEOUT_MS = 8000;
 const USER_AGENT = 'LateWatchDefenseIntel/1.0 (+https://latewatchdefense.com/intel/)';
+const INFOCON_USER_AGENT = 'LateWatchDefense-SOC/1.0 (+https://latewatchdefense.com/live/)';
 const KEV_LIMIT = 30;
 const ADVISORY_LIMIT = 12;
 const NEWS_LIMIT = 16;
 const EXCERPT_LIMIT = 180;
+const THREAT_INTEL_LIMIT = 16;
+const THREAT_SUMMARY_LIMIT = 220;
 
 const KEV_URL = 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json';
 const EPSS_URL = 'https://api.first.org/data/v1/epss';
@@ -30,6 +33,87 @@ const NEWS_FEEDS = [
   { source: 'Krebs on Security', urls: ['https://krebsonsecurity.com/feed/'] },
   { source: 'The Record', urls: ['https://therecord.media/feed'] },
   { source: 'The Hacker News', urls: ['https://feeds.feedburner.com/TheHackersNews'] },
+];
+
+const THREAT_FEEDS = [
+  { source: 'Dark Reading', urls: ['https://www.darkreading.com/rss.xml'] },
+  { source: 'SecurityWeek', urls: ['https://www.securityweek.com/feed/'] },
+];
+
+const CLOUD_SERVICES = [
+  {
+    id: 'aws',
+    name: 'AWS',
+    statusUrl: 'https://health.aws.amazon.com/health/status',
+    endpoint: 'https://health.aws.amazon.com/public/currentevents',
+    kind: 'aws',
+  },
+  {
+    id: 'gcp',
+    name: 'Google Cloud',
+    statusUrl: 'https://status.cloud.google.com/',
+    endpoint: 'https://status.cloud.google.com/incidents.json',
+    kind: 'gcp',
+  },
+  {
+    id: 'cloudflare',
+    name: 'Cloudflare',
+    statusUrl: 'https://www.cloudflarestatus.com/',
+    endpoint: 'https://www.cloudflarestatus.com/api/v2/status.json',
+    kind: 'statuspage',
+  },
+  {
+    id: 'github',
+    name: 'GitHub',
+    statusUrl: 'https://www.githubstatus.com/',
+    endpoint: 'https://www.githubstatus.com/api/v2/status.json',
+    kind: 'statuspage',
+  },
+  {
+    id: 'openai',
+    name: 'OpenAI',
+    statusUrl: 'https://status.openai.com/',
+    endpoint: 'https://status.openai.com/api/v2/status.json',
+    kind: 'statuspage',
+  },
+  {
+    id: 'digitalocean',
+    name: 'DigitalOcean',
+    statusUrl: 'https://status.digitalocean.com/',
+    endpoint: 'https://status.digitalocean.com/api/v2/status.json',
+    kind: 'statuspage',
+  },
+  {
+    id: 'vercel',
+    name: 'Vercel',
+    statusUrl: 'https://www.vercel-status.com/',
+    endpoint: 'https://www.vercel-status.com/api/v2/status.json',
+    kind: 'statuspage',
+  },
+  {
+    id: 'discord',
+    name: 'Discord',
+    statusUrl: 'https://discordstatus.com/',
+    endpoint: 'https://discordstatus.com/api/v2/status.json',
+    kind: 'statuspage',
+  },
+];
+
+const FLUFF_PATTERN =
+  /\b(podcast|webinar|sponsored|sponsor(?:ed)? post|funding|raises \$|series [a-d]\b|hiring|we're hiring|job opening|opinion|op-ed|editorial|stormcast)\b/i;
+
+const THREAT_RULES = [
+  { category: 'RANSOMWARE', pattern: /\bransomware\b|\bransom\b|\blockbit\b|\bblackcat\b|\balphv\b/i },
+  { category: 'ZERO-DAY', pattern: /\bzero[- ]day\b|\b0[- ]day\b|\bzeroday\b/i },
+  { category: 'BREACH', pattern: /\bbreach(?:ed|es)?\b|\bdata leak\b|\bstolen data\b|\bdata stolen\b|\bexposed (?:data|records|database)\b|\b\d[\d,.]*\s+(?:million|billion)?\s*(?:records|customers|users|accounts|people)\b/i },
+  { category: 'APT', pattern: /\bapt[- ]?\d*\b|\bnation[- ]state\b|\bstate[- ]sponsored\b|\blazarus\b|\bfancy bear\b|\bcozy bear\b|\bsandworm\b/i },
+  { category: 'MALWARE', pattern: /\bmalware\b|\btrojan\b|\bbotnet\b|\bstealer\b|\bbackdoor\b|\bwiper\b|\bloader\b/i },
+  { category: 'PHISHING', pattern: /\bphish(?:ing)?\b|\bcredential harvest/i },
+  {
+    category: 'LAW ENFORCEMENT',
+    pattern: /\barrest(?:ed)?\b|\bindict(?:ed|ment)?\b|\bcharges?\b|\bdoj\b|\bfbi\b|\beuropol\b|\bseized\b|\btakedown\b|\bsentenced\b|\bprosecut/i,
+  },
+  { category: 'VULNERABILITY', pattern: /\bcve-\d{4}-\d+\b|\bvulnerabilit(?:y|ies)\b|\bsecurity update\b|\bpatch(?:es|ed)?\b|\bflaw\b|\bexploit(?:ed|ation)?\b/i },
 ];
 
 const NAMED_ENTITIES = {
@@ -248,7 +332,7 @@ function byPublishedDesc(a, b) {
   return bTime - aTime;
 }
 
-async function fetchWithTimeout(url, timeoutMs = FETCH_TIMEOUT_MS) {
+async function fetchWithTimeout(url, timeoutMs = FETCH_TIMEOUT_MS, headers = null) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -256,7 +340,7 @@ async function fetchWithTimeout(url, timeoutMs = FETCH_TIMEOUT_MS) {
       method: 'GET',
       redirect: 'follow',
       signal: controller.signal,
-      headers: {
+      headers: headers ?? {
         Accept: 'application/json, application/rss+xml, application/xml, text/xml, */*',
         'User-Agent': USER_AGENT,
       },
@@ -268,6 +352,50 @@ async function fetchWithTimeout(url, timeoutMs = FETCH_TIMEOUT_MS) {
   } finally {
     clearTimeout(timer);
   }
+}
+
+async function fetchBufferWithTimeout(url, timeoutMs = FETCH_TIMEOUT_MS) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(url, {
+      method: 'GET',
+      redirect: 'follow',
+      signal: controller.signal,
+      headers: {
+        Accept: 'application/json, */*',
+        'User-Agent': USER_AGENT,
+      },
+    });
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    return await response.arrayBuffer();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function decodeJsonBuffer(buffer) {
+  const bytes = new Uint8Array(buffer);
+  if (bytes.length >= 2 && bytes[0] === 0xfe && bytes[1] === 0xff) {
+    return decodeUtf16(bytes, false);
+  }
+  if (bytes.length >= 2 && bytes[0] === 0xff && bytes[1] === 0xfe) {
+    return decodeUtf16(bytes, true);
+  }
+  let text = new TextDecoder('utf-8').decode(bytes);
+  if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
+  return text;
+}
+
+function decodeUtf16(bytes, littleEndian) {
+  let text = '';
+  for (let i = 2; i + 1 < bytes.length; i += 2) {
+    const code = littleEndian ? bytes[i] | (bytes[i + 1] << 8) : (bytes[i] << 8) | bytes[i + 1];
+    text += String.fromCharCode(code);
+  }
+  return text;
 }
 
 async function fetchFirstXml(urls) {
@@ -379,7 +507,10 @@ function ransomwareKevs(vulnerabilities, epssMap, cvssMap) {
 }
 
 async function loadInfocon() {
-  const text = await fetchWithTimeout(INFOCON_URL);
+  const text = await fetchWithTimeout(INFOCON_URL, FETCH_TIMEOUT_MS, {
+    Accept: 'application/json',
+    'User-Agent': INFOCON_USER_AGENT,
+  });
   const payload = JSON.parse(text);
   const status = stripHtml(payload?.status).toLowerCase();
   if (!INFOCON_LEVELS.has(status)) throw new Error('InfoCon status unavailable');
@@ -477,16 +608,221 @@ function statusFrom(result, items) {
   return 'ok';
 }
 
+function looksEnglish(value) {
+  const text = String(value ?? '');
+  const letters = text.replace(/[^A-Za-z]/g, '');
+  if (letters.length < 8) return false;
+  const nonAscii = (text.match(/[^\u0000-\u007F]/g) || []).length;
+  return nonAscii / Math.max(text.length, 1) < 0.18;
+}
+
+function isFluff(item) {
+  const text = `${item?.title ?? ''} ${item?.excerpt ?? ''}`;
+  return FLUFF_PATTERN.test(text);
+}
+
+function classifyThreat(item) {
+  const text = `${item?.title ?? ''} ${item?.excerpt ?? ''}`;
+  for (const rule of THREAT_RULES) {
+    if (rule.pattern.test(text)) return rule.category;
+  }
+  if (item?.source === 'CISA') return 'CISA ADVISORY';
+  return 'THREAT INTEL';
+}
+
+function threatSummary(value) {
+  const clean = stripHtml(value)
+    .replace(/\bThe post\b[\s\S]*$/i, '')
+    .replace(/\bappeared first on\b[\s\S]*$/i, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!clean) return '';
+  const protectedText = clean
+    .replace(/\b(U\.S|U\.K|Mr|Mrs|Ms|Dr|vs|etc)\./gi, (match) => match.replace(/\./g, '∯'))
+    .replace(/(\d)\.(\d)/g, '$1∯$2');
+  const sentences = protectedText.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [protectedText];
+  const summary = sentences
+    .slice(0, 2)
+    .join(' ')
+    .replace(/∯/g, '.')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return excerpt(summary, THREAT_SUMMARY_LIMIT);
+}
+
+function cleanThreatTitle(value) {
+  return stripHtml(value)
+    .replace(/,\s*\((?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*,?\s+[A-Za-z]{3}\s+\d{1,2}(?:st|nd|rd|th)?\)\s*$/i, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function buildThreatIntel(items) {
+  const prepared = [];
+  for (const item of items) {
+    const title = cleanThreatTitle(item?.title);
+    const url = httpsUrl(item?.url);
+    if (!title || !url || !looksEnglish(title) || isFluff(item)) continue;
+    const summary = threatSummary(item?.excerpt || item?.summary || title);
+    if (!summary) continue;
+    prepared.push({
+      title,
+      summary,
+      source: stripHtml(item?.source) || 'Security feed',
+      url,
+      category: classifyThreat({ ...item, title, excerpt: summary }),
+      publishedAt: item?.publishedAt || null,
+    });
+  }
+  return dedupeItems(prepared).sort(byPublishedDesc).slice(0, THREAT_INTEL_LIMIT);
+}
+
+function unknownCloudService(service, detail = 'Status feed unavailable') {
+  return {
+    id: service.id,
+    name: service.name,
+    status: 'unknown',
+    detail,
+    statusUrl: service.statusUrl,
+  };
+}
+
+function mapStatuspageIndicator(indicator) {
+  const value = String(indicator ?? '').toLowerCase();
+  if (value === 'none') return 'operational';
+  if (value === 'minor' || value === 'maintenance') return 'degraded';
+  if (value === 'major' || value === 'critical') return 'outage';
+  return 'unknown';
+}
+
+async function loadAwsStatus(service) {
+  const buffer = await fetchBufferWithTimeout(service.endpoint);
+  const payload = JSON.parse(decodeJsonBuffer(buffer));
+  if (!Array.isArray(payload)) throw new Error('AWS health payload was not a list');
+  if (payload.length === 0) {
+    return {
+      id: service.id,
+      name: service.name,
+      status: 'operational',
+      detail: 'No current events',
+      statusUrl: service.statusUrl,
+    };
+  }
+  const samples = payload
+    .slice(0, 3)
+    .map((event) => [stripHtml(event?.region_name), stripHtml(event?.service_name)].filter(Boolean).join(' · '))
+    .filter(Boolean);
+  return {
+    id: service.id,
+    name: service.name,
+    status: 'degraded',
+    detail: `${payload.length} current event${payload.length === 1 ? '' : 's'}${samples.length ? ` · ${samples.join('; ')}` : ''}`,
+    statusUrl: service.statusUrl,
+  };
+}
+
+async function loadGcpStatus(service) {
+  const text = await fetchWithTimeout(service.endpoint);
+  const payload = JSON.parse(text);
+  if (!Array.isArray(payload)) throw new Error('Google Cloud incidents payload was not a list');
+  const active = payload.filter((incident) => !incident?.end);
+  if (active.length === 0) {
+    return {
+      id: service.id,
+      name: service.name,
+      status: 'operational',
+      detail: 'No active incidents',
+      statusUrl: service.statusUrl,
+    };
+  }
+  const outage = active.some(
+    (incident) =>
+      String(incident?.status_impact ?? '').toUpperCase() === 'SERVICE_OUTAGE' ||
+      String(incident?.severity ?? '').toLowerCase() === 'high',
+  );
+  const first = stripHtml(active[0]?.external_desc || active[0]?.service_name || 'Active incident');
+  return {
+    id: service.id,
+    name: service.name,
+    status: outage ? 'outage' : 'degraded',
+    detail: `${active.length} active incident${active.length === 1 ? '' : 's'}${first ? ` · ${excerpt(first, 90)}` : ''}`,
+    statusUrl: service.statusUrl,
+  };
+}
+
+async function loadStatuspage(service) {
+  const text = await fetchWithTimeout(service.endpoint);
+  const payload = JSON.parse(text);
+  const indicator = payload?.status?.indicator;
+  const status = mapStatuspageIndicator(indicator);
+  const description = stripHtml(payload?.status?.description) || 'Status unavailable';
+  return {
+    id: service.id,
+    name: service.name,
+    status,
+    detail: status === 'unknown' ? 'Status feed unavailable' : description,
+    statusUrl: service.statusUrl,
+  };
+}
+
+async function loadCloudService(service) {
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      if (service.kind === 'aws') return await loadAwsStatus(service);
+      if (service.kind === 'gcp') return await loadGcpStatus(service);
+      return await loadStatuspage(service);
+    } catch {
+      if (attempt === 1) return unknownCloudService(service);
+    }
+  }
+  return unknownCloudService(service);
+}
+
+async function loadCloudStatus() {
+  const services = await Promise.all(CLOUD_SERVICES.map((service) => loadCloudService(service)));
+  const summary = { operational: 0, degraded: 0, outage: 0, unknown: 0, total: CLOUD_SERVICES.length };
+  for (const service of services) {
+    if (summary[service.status] == null) summary.unknown += 1;
+    else summary[service.status] += 1;
+  }
+  return {
+    checkedAt: new Date().toISOString(),
+    summary,
+    services,
+  };
+}
+
+function emptyCloudStatus() {
+  const services = CLOUD_SERVICES.map((service) => unknownCloudService(service));
+  return {
+    checkedAt: new Date().toISOString(),
+    summary: { operational: 0, degraded: 0, outage: 0, unknown: services.length, total: services.length },
+    services,
+  };
+}
+
 export async function buildIntelPayload() {
-  const [kevResult, cisaResult, ncscResult, infoconResult, feodoResult, ...newsResults] =
-    await Promise.allSettled([
-      loadKev(),
-      loadAdvisoryFeed(CISA_ADVISORIES_URL, 'CISA'),
-      loadAdvisoryFeed(NCSC_ADVISORIES_URL, 'UK NCSC'),
-      loadInfocon(),
-      loadFeodoPulse(),
-      ...NEWS_FEEDS.map((feed) => loadNewsFeed(feed)),
-    ]);
+  const [
+    kevResult,
+    cisaResult,
+    ncscResult,
+    infoconResult,
+    feodoResult,
+    darkReadingResult,
+    securityWeekResult,
+    cloudResult,
+    ...newsResults
+  ] = await Promise.allSettled([
+    loadKev(),
+    loadAdvisoryFeed(CISA_ADVISORIES_URL, 'CISA'),
+    loadAdvisoryFeed(NCSC_ADVISORIES_URL, 'UK NCSC'),
+    loadInfocon(),
+    loadFeodoPulse(),
+    loadNewsFeed(THREAT_FEEDS[0]),
+    loadNewsFeed(THREAT_FEEDS[1]),
+    loadCloudStatus(),
+    ...NEWS_FEEDS.map((feed) => loadNewsFeed(feed)),
+  ]);
 
   const catalog = kevResult.status === 'fulfilled' ? kevResult.value : [];
   const rawKevs = recentKevs(catalog);
@@ -526,6 +862,12 @@ export async function buildIntelPayload() {
   }
   const news = dedupeItems(newsItems).sort(byPublishedDesc).slice(0, NEWS_LIMIT);
 
+  const threatItems = [...advisoryItems, ...newsItems];
+  if (darkReadingResult.status === 'fulfilled') threatItems.push(...darkReadingResult.value);
+  if (securityWeekResult.status === 'fulfilled') threatItems.push(...securityWeekResult.value);
+  const threatIntel = buildThreatIntel(threatItems);
+  const cloudStatus = cloudResult.status === 'fulfilled' ? cloudResult.value : emptyCloudStatus();
+
   const advisoriesFailed = cisaResult.status !== 'fulfilled' || ncscResult.status !== 'fulfilled';
 
   return {
@@ -538,6 +880,8 @@ export async function buildIntelPayload() {
       news: newsFailed || news.length === 0 ? 'error' : 'ok',
       infocon: infocon ? 'ok' : 'error',
       feodo: botnetPulse ? 'ok' : 'error',
+      threatIntel: threatIntel.length > 0 ? 'ok' : 'error',
+      cloudStatus: cloudStatus.summary.unknown === cloudStatus.summary.total ? 'error' : 'ok',
     },
     kevs,
     advisories,
@@ -546,6 +890,8 @@ export async function buildIntelPayload() {
     topEpss,
     ransomwareKevs: ransomware,
     botnetPulse,
+    threatIntel,
+    cloudStatus,
   };
 }
 
@@ -582,6 +928,8 @@ export async function handleIntelRequest(request) {
         news: 'error',
         infocon: 'error',
         feodo: 'error',
+        threatIntel: 'error',
+        cloudStatus: 'error',
       },
       kevs: [],
       advisories: [],
@@ -590,6 +938,8 @@ export async function handleIntelRequest(request) {
       topEpss: [],
       ransomwareKevs: [],
       botnetPulse: null,
+      threatIntel: [],
+      cloudStatus: emptyCloudStatus(),
     };
     return new Response(request.method === 'HEAD' ? null : JSON.stringify(fallback), {
       status: 200,

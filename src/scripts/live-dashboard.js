@@ -1,6 +1,8 @@
 const SNAPSHOT_URL = '/data/live-intel-snapshot.json';
 const LIVE_URL = '/api/intel.json';
 const SLIDE_MS = 20000;
+const THREAT_MS = 12000;
+const THREAT_PAGE_SIZE = 5;
 const REFRESH_MS = 15 * 60 * 1000;
 const TICKER_PX_PER_SEC = 48;
 const TICKER_MIN_DURATION_S = 160;
@@ -10,6 +12,33 @@ const EPSS_ROWS = 8;
 const RANSOM_ROWS = 8;
 const VENDOR_ROWS = 8;
 
+const THREAT_CHIPS = [
+  { id: 'ALL', label: 'ALL' },
+  { id: 'RANSOMWARE', label: 'RANSOM' },
+  { id: 'ZERO-DAY', label: '0-DAY' },
+  { id: 'BREACH', label: 'BREACH' },
+  { id: 'APT', label: 'APT' },
+  { id: 'MALWARE', label: 'MALWARE' },
+  { id: 'PHISHING', label: 'PHISH' },
+  { id: 'VULNERABILITY', label: 'VULN' },
+  { id: 'LAW ENFORCEMENT', label: 'LAW' },
+  { id: 'CISA ADVISORY', label: 'CISA' },
+  { id: 'THREAT INTEL', label: 'INTEL' },
+];
+
+const THREAT_COLORS = {
+  RANSOMWARE: '#ff4562',
+  'ZERO-DAY': '#f97316',
+  BREACH: '#f59e0b',
+  APT: '#a78bfa',
+  MALWARE: '#fb7185',
+  PHISHING: '#38bdf8',
+  VULNERABILITY: '#818cf8',
+  'LAW ENFORCEMENT': '#34d399',
+  'CISA ADVISORY': '#58a6ff',
+  'THREAT INTEL': '#c4b5fd',
+};
+
 const state = {
   kevs: [],
   advisories: [],
@@ -18,10 +47,16 @@ const state = {
   ransomwareKevs: [],
   infocon: null,
   botnetPulse: null,
+  threatIntel: [],
+  cloudStatus: null,
   index: 0,
   paused: false,
   source: 'snapshot',
   slideStarted: 0,
+  threatPage: 0,
+  threatPaused: false,
+  threatFilter: 'ALL',
+  threatStarted: 0,
 };
 
 function isHttpsUrl(value) {
@@ -442,6 +477,144 @@ function renderInfocon() {
   pill.textContent = `INFOCON: ${level.toUpperCase()}`;
 }
 
+function relativeAge(value) {
+  const time = Date.parse(value);
+  if (!Number.isFinite(time)) return '';
+  const delta = Math.max(0, Date.now() - time);
+  const minutes = Math.round(delta / 60000);
+  if (minutes < 1) return 'just now';
+  if (minutes < 60) return `${minutes}m ago`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 48) return `${hours}h ago`;
+  return `${Math.round(hours / 24)}d ago`;
+}
+
+function isFreshThreat(value) {
+  const time = Date.parse(value);
+  return Number.isFinite(time) && Date.now() - time < 3 * 60 * 60 * 1000;
+}
+
+function filteredThreats() {
+  const items = Array.isArray(state.threatIntel) ? state.threatIntel : [];
+  if (state.threatFilter === 'ALL') return items;
+  return items.filter((item) => item?.category === state.threatFilter);
+}
+
+function threatPageCount(items) {
+  return Math.max(1, Math.ceil(items.length / THREAT_PAGE_SIZE));
+}
+
+function renderThreatChips() {
+  const root = document.getElementById('threat-chips');
+  if (!root) return;
+  root.replaceChildren();
+  const counts = new Map();
+  for (const item of state.threatIntel || []) {
+    const category = item?.category || 'THREAT INTEL';
+    counts.set(category, (counts.get(category) || 0) + 1);
+  }
+  for (const chip of THREAT_CHIPS) {
+    const button = el('button', 'threat-chip', chip.id === 'ALL' ? `ALL ${state.threatIntel.length}` : `${chip.label} ${counts.get(chip.id) || 0}`);
+    button.type = 'button';
+    button.dataset.category = chip.id;
+    if (state.threatFilter === chip.id) button.classList.add('is-active');
+    if (chip.id !== 'ALL') button.style.color = THREAT_COLORS[chip.id] || '#c4b5fd';
+    button.addEventListener('click', () => {
+      state.threatFilter = chip.id;
+      state.threatPage = 0;
+      state.threatStarted = performance.now();
+      renderThreats();
+    });
+    root.append(button);
+  }
+}
+
+function threatCard(item, active) {
+  const card = el('article', active ? 'threat-card is-active' : 'threat-card is-compact');
+  const color = THREAT_COLORS[item.category] || '#a78bfa';
+  card.style.setProperty('--threat-accent', color);
+  const meta = el('div', 'threat-card-meta');
+  const badge = el('span', 'threat-badge', item.category || 'THREAT INTEL');
+  badge.style.color = color;
+  meta.append(badge);
+  if (isFreshThreat(item.publishedAt)) meta.append(el('span', 'threat-new', 'NEW'));
+  const age = relativeAge(item.publishedAt);
+  if (age) meta.append(el('span', 'threat-age', age));
+  card.append(meta);
+  const title = cleanHeadline(item.title);
+  if (isHttpsUrl(item.url)) card.append(externalLink(item.url, title, 'headline'));
+  else card.append(el('span', 'headline', title));
+  if (active && item.summary) card.append(el('p', 'threat-summary', item.summary));
+  else if (item.summary) card.append(el('p', 'threat-summary', item.summary));
+  card.append(el('span', 'threat-source', item.source || 'SOURCE'));
+  return card;
+}
+
+function renderThreats() {
+  renderThreatChips();
+  const feed = document.getElementById('threat-feed');
+  const count = document.getElementById('threat-count');
+  const pause = document.getElementById('threat-pause');
+  if (!feed) return;
+  const items = filteredThreats();
+  const pages = threatPageCount(items);
+  if (state.threatPage >= pages) state.threatPage = 0;
+  if (count) count.textContent = `${state.threatPage + 1} / ${pages} · ${items.length}`;
+  if (pause) pause.textContent = state.threatPaused ? 'Resume' : 'Pause';
+  feed.replaceChildren();
+  if (items.length === 0) {
+    feed.append(el('p', 'threat-summary', 'Live cyber threat items are unavailable right now.'));
+    return;
+  }
+  const start = state.threatPage * THREAT_PAGE_SIZE;
+  const pageItems = items.slice(start, start + THREAT_PAGE_SIZE);
+  pageItems.forEach((item, index) => feed.append(threatCard(item, index === 0)));
+}
+
+function renderCloudRadar() {
+  const root = document.getElementById('cloud-radar');
+  const tiles = document.getElementById('cloud-tiles');
+  const pill = document.getElementById('cloud-pill');
+  if (!root || !tiles || !pill) return;
+  const services = Array.isArray(state.cloudStatus?.services) ? state.cloudStatus.services : [];
+  const summary = state.cloudStatus?.summary || { operational: 0, degraded: 0, outage: 0, unknown: 0, total: 8 };
+  let mode = 'unknown';
+  let label = 'STATUS UNKNOWN';
+  if (summary.outage > 0) {
+    mode = 'outage';
+    label = `${summary.outage} OUTAGE`;
+  } else if (summary.degraded > 0) {
+    mode = 'degraded';
+    label = `${summary.degraded} DEGRADED`;
+  } else if (summary.operational === summary.total && summary.total > 0 && summary.unknown === 0) {
+    mode = 'operational';
+    label = 'ALL OPERATIONAL';
+  } else if (summary.unknown > 0) {
+    mode = 'unknown';
+    label = `${summary.unknown} UNKNOWN`;
+  }
+  root.dataset.state = mode;
+  pill.textContent = label;
+  tiles.replaceChildren();
+  for (const service of services) {
+    const tile = el('a', 'cloud-tile');
+    if (isHttpsUrl(service.statusUrl)) {
+      tile.href = service.statusUrl;
+      tile.target = '_blank';
+      tile.rel = 'noopener noreferrer';
+    }
+    tile.title = service.detail || service.name || 'Status';
+    tile.append(el('strong', '', service.name || service.id || 'Service'));
+    const statusLine = el('span', 'cloud-tile-status');
+    const dot = el('i', 'cloud-dot');
+    dot.dataset.status = service.status || 'unknown';
+    statusLine.append(dot, document.createTextNode(String(service.status || 'unknown').toUpperCase()));
+    tile.append(statusLine);
+    tile.append(el('span', 'cloud-tile-detail', service.detail || 'No detail'));
+    tiles.append(tile);
+  }
+}
+
 function renderBotnet() {
   const copy = document.getElementById('botnet-copy');
   if (!copy) return;
@@ -516,6 +689,8 @@ function renderAll() {
   renderRansomware();
   renderInfocon();
   renderBotnet();
+  renderThreats();
+  renderCloudRadar();
   renderTicker();
   renderMeta();
 }
@@ -539,7 +714,14 @@ function applyPayload(payload, source) {
   if (!keepSnapshotField('botnetPulse')) {
     state.botnetPulse = payload?.botnetPulse || null;
   }
+  if (!keepSnapshotField('threatIntel')) {
+    state.threatIntel = Array.isArray(payload?.threatIntel) ? payload.threatIntel : [];
+  }
+  if (!keepSnapshotField('cloudStatus')) {
+    state.cloudStatus = payload?.cloudStatus && Array.isArray(payload.cloudStatus.services) ? payload.cloudStatus : null;
+  }
   if (state.index >= state.kevs.length) state.index = 0;
+  if (state.threatPage >= threatPageCount(filteredThreats())) state.threatPage = 0;
   state.source = source;
   renderAll();
 }
@@ -586,20 +768,66 @@ function step(delta) {
 
 function tickProgress(now) {
   const bar = document.getElementById('spot-progress');
+  if (bar) {
+    if (state.paused || state.kevs.length === 0) {
+      bar.style.width = '0%';
+    } else {
+      const elapsed = now - state.slideStarted;
+      bar.style.width = `${Math.min(100, (elapsed / SLIDE_MS) * 100)}%`;
+      if (elapsed >= SLIDE_MS) step(1);
+    }
+  }
+  tickThreatProgress(now);
+}
+
+function stepThreat(delta) {
+  const pages = threatPageCount(filteredThreats());
+  if (pages <= 1) return;
+  state.threatPage = (state.threatPage + delta + pages) % pages;
+  state.threatStarted = performance.now();
+  renderThreats();
+}
+
+function setThreatPaused(paused) {
+  state.threatPaused = paused;
+  state.threatStarted = performance.now();
+  const pause = document.getElementById('threat-pause');
+  if (pause) pause.textContent = state.threatPaused ? 'Resume' : 'Pause';
+}
+
+function tickThreatProgress(now) {
+  const bar = document.getElementById('threat-progress');
   if (!bar) return;
-  if (state.paused || state.kevs.length === 0) {
-    bar.style.width = '0%';
+  const panel = document.getElementById('threat-panel');
+  const hovering = Boolean(panel?.matches(':hover, :focus-within'));
+  if (state.threatPaused || hovering || filteredThreats().length === 0) {
+    if (!state.threatPaused && hovering) state.threatStarted = now;
+    bar.style.width = state.threatPaused ? '0%' : bar.style.width;
+    if (state.threatPaused) bar.style.width = '0%';
     return;
   }
-  const elapsed = now - state.slideStarted;
-  bar.style.width = `${Math.min(100, (elapsed / SLIDE_MS) * 100)}%`;
-  if (elapsed >= SLIDE_MS) step(1);
+  const elapsed = now - state.threatStarted;
+  bar.style.width = `${Math.min(100, (elapsed / THREAT_MS) * 100)}%`;
+  if (elapsed >= THREAT_MS) stepThreat(1);
 }
 
 function bindControls() {
   document.getElementById('spot-prev')?.addEventListener('click', () => step(-1));
   document.getElementById('spot-next')?.addEventListener('click', () => step(1));
   document.getElementById('spot-pause')?.addEventListener('click', () => setPaused(!state.paused));
+  document.getElementById('threat-prev')?.addEventListener('click', () => {
+    setThreatPaused(true);
+    stepThreat(-1);
+  });
+  document.getElementById('threat-next')?.addEventListener('click', () => {
+    setThreatPaused(true);
+    stepThreat(1);
+  });
+  document.getElementById('threat-pause')?.addEventListener('click', () => setThreatPaused(!state.threatPaused));
+  document.getElementById('threat-panel')?.addEventListener('click', (event) => {
+    if (event.target.closest('a, button')) return;
+    setThreatPaused(true);
+  });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowLeft') {
       event.preventDefault();
@@ -621,6 +849,7 @@ setInterval(tickClocks, 1000);
 bindControls();
 window.addEventListener('resize', setTickerPace);
 state.slideStarted = performance.now();
+state.threatStarted = performance.now();
 loadSnapshot().then(loadLive);
 setInterval(loadLive, REFRESH_MS);
 

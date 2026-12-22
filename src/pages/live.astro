@@ -168,7 +168,16 @@ const lonLines = [-120, 0, 120];
         </div>
 
         <div class="stage-grid">
-          <section class="hero-deck">
+          <section class="cloud-radar glass" id="cloud-radar" data-state="unknown" aria-labelledby="cloud-heading">
+            <div class="cloud-head">
+              <h2 class="card-kicker" id="cloud-heading">CLOUD &amp; INFRA RADAR</h2>
+              <span class="cloud-pill" id="cloud-pill">CHECKING</span>
+            </div>
+            <div class="cloud-tiles" id="cloud-tiles"></div>
+          </section>
+
+          <section class="command-deck">
+            <div class="command-left">
             <section class="spotlight" id="spotlight" data-severity="critical" aria-labelledby="spot-heading">
               <div class="spot-top">
                 <div>
@@ -191,16 +200,34 @@ const lonLines = [-120, 0, 120];
               </div>
             </section>
 
-            <div class="map-viewport" aria-hidden="true">
-              <div class="glass legend-bar" aria-label="Active layers">
-                <span class="legend-kev">CISA KEV</span>
-                <span class="legend-crit">CRITICAL CVEs</span>
-                <span class="legend-adv">ADVISORIES</span>
-                <span class="legend-amb">AMBIENT TELEMETRY</span>
-              </div>
+              <section class="glass side-card" aria-labelledby="latest-heading">
+                <h2 class="card-kicker" id="latest-heading">LATEST EXPLOITS</h2>
+                <ul class="exploit-list" id="exploit-list"></ul>
+              </section>
+
+              <section class="glass side-card" aria-labelledby="vendor-heading">
+                <h2 class="card-kicker" id="vendor-heading">MOST-LISTED KEV VENDORS</h2>
+                <ul class="vendor-list" id="vendor-list"></ul>
+              </section>
             </div>
 
-            <div class="hero-side">
+            <section class="threat-panel" id="threat-panel" aria-labelledby="threat-heading">
+              <header class="threat-head">
+                <span class="threat-live-dot" aria-hidden="true"></span>
+                <h2 class="threat-pill" id="threat-heading">CURRENT LIVE CYBER THREATS</h2>
+                <span class="threat-count" id="threat-count">1 / 1 · 0</span>
+                <div class="threat-controls">
+                  <button type="button" id="threat-prev">Prev</button>
+                  <button type="button" id="threat-pause">Pause</button>
+                  <button type="button" id="threat-next">Next</button>
+                </div>
+              </header>
+              <div class="threat-chips" id="threat-chips" role="toolbar" aria-label="Threat category filters"></div>
+              <div class="threat-progress" aria-hidden="true"><span id="threat-progress"></span></div>
+              <div class="threat-feed" id="threat-feed"></div>
+            </section>
+
+            <div class="command-right">
               <section class="glass side-card" aria-labelledby="sev-heading">
                 <h2 class="card-kicker" id="sev-heading">SEVERITY DISTRIBUTION</h2>
                 <div class="sev-grid">
@@ -215,30 +242,25 @@ const lonLines = [-120, 0, 120];
                 </div>
               </section>
 
-              <section class="glass side-card" aria-labelledby="latest-heading">
-                <h2 class="card-kicker" id="latest-heading">LATEST EXPLOITS</h2>
-                <ul class="exploit-list" id="exploit-list"></ul>
+              <section class="glass side-card feed-card" aria-labelledby="epss-heading">
+                <h2 class="card-kicker" id="epss-heading">HIGHEST EPSS · LATEST 30 KEVs</h2>
+                <p class="card-sub">30-day exploitation probability for the latest 30 KEV entries</p>
+                <ul class="rank-list" id="epss-list"></ul>
               </section>
 
-              <section class="glass side-card" aria-labelledby="vendor-heading">
-                <h2 class="card-kicker" id="vendor-heading">MOST-LISTED KEV VENDORS</h2>
-                <ul class="vendor-list" id="vendor-list"></ul>
+              <section class="glass side-card feed-card" aria-labelledby="ransom-heading">
+                <h2 class="card-kicker" id="ransom-heading">RANSOMWARE-LINKED KEVS</h2>
+                <ul class="rank-list" id="ransom-list"></ul>
+              </section>
+
+              <section class="glass side-card" id="botnet-strip" aria-labelledby="botnet-heading">
+                <h2 class="card-kicker" id="botnet-heading">ABUSE.CH BOTNET C2 PULSE</h2>
+                <p class="botnet-copy" id="botnet-copy">Feodo Tracker recommended blocklist counts load with the intel feed.</p>
               </section>
             </div>
           </section>
 
           <section class="intel-deck">
-            <section class="glass side-card feed-card" aria-labelledby="epss-heading">
-              <h2 class="card-kicker" id="epss-heading">HIGHEST EPSS · LATEST 30 KEVs</h2>
-              <p class="card-sub">30-day exploitation probability for the latest 30 KEV entries</p>
-              <ul class="rank-list" id="epss-list"></ul>
-            </section>
-
-            <section class="glass side-card feed-card" aria-labelledby="ransom-heading">
-              <h2 class="card-kicker" id="ransom-heading">RANSOMWARE-LINKED KEVS</h2>
-              <ul class="rank-list" id="ransom-list"></ul>
-            </section>
-
             <section class="glass side-card feed-card" aria-labelledby="adv-heading">
               <h2 class="card-kicker" id="adv-heading">GOVERNMENT ADVISORIES</h2>
               <p class="card-sub">CISA &amp; UK NCSC</p>
@@ -248,10 +270,6 @@ const lonLines = [-120, 0, 120];
             <section class="glass side-card feed-card" aria-labelledby="news-heading">
               <h2 class="card-kicker" id="news-heading">LIVE CYBER NEWS</h2>
               <ul class="news-list" id="news-list"></ul>
-              <div class="botnet-strip" id="botnet-strip">
-                <p class="card-kicker">ABUSE.CH BOTNET C2 PULSE</p>
-                <p class="botnet-copy" id="botnet-copy">Feodo Tracker recommended blocklist counts load with the intel feed.</p>
-              </div>
             </section>
           </section>
         </div>
@@ -274,8 +292,20 @@ const lonLines = [-120, 0, 120];
         <a href="https://www.first.org/epss/" rel="noopener noreferrer" target="_blank">FIRST EPSS</a>,
         <a href="https://isc.sans.edu/" rel="noopener noreferrer" target="_blank">SANS ISC</a>,
         <a href="https://feodotracker.abuse.ch/" rel="noopener noreferrer" target="_blank">Abuse.ch Feodo Tracker</a>,
+        <a href="https://www.darkreading.com/" rel="noopener noreferrer" target="_blank">Dark Reading</a>,
+        <a href="https://www.securityweek.com/" rel="noopener noreferrer" target="_blank">SecurityWeek</a>,
         and public security news feeds.
-        Ambient map marks are visual telemetry, not live geo-tracking. Botnet counts are Feodo Tracker blocklist totals, not live attack telemetry. Late Watch Defense™ is not affiliated with CISA, UK NCSC, NIST, FIRST, SANS, or Abuse.ch.
+        Cloud &amp; Infra Radar uses official public status feeds from
+        <a href="https://health.aws.amazon.com/health/status" rel="noopener noreferrer" target="_blank">AWS</a>,
+        <a href="https://status.cloud.google.com/" rel="noopener noreferrer" target="_blank">Google Cloud</a>,
+        <a href="https://www.cloudflarestatus.com/" rel="noopener noreferrer" target="_blank">Cloudflare</a>,
+        <a href="https://www.githubstatus.com/" rel="noopener noreferrer" target="_blank">GitHub</a>,
+        <a href="https://status.openai.com/" rel="noopener noreferrer" target="_blank">OpenAI</a>,
+        <a href="https://status.digitalocean.com/" rel="noopener noreferrer" target="_blank">DigitalOcean</a>,
+        <a href="https://www.vercel-status.com/" rel="noopener noreferrer" target="_blank">Vercel</a>,
+        and
+        <a href="https://discordstatus.com/" rel="noopener noreferrer" target="_blank">Discord</a>.
+        Ambient map marks are visual telemetry, not live geo-tracking. Botnet counts are Feodo Tracker blocklist totals, not live attack telemetry. Late Watch Defense™ is not affiliated with CISA, UK NCSC, NIST, FIRST, SANS, Abuse.ch, Dark Reading, SecurityWeek, AWS, Google Cloud, Cloudflare, GitHub, OpenAI, DigitalOcean, Vercel, or Discord.
       </footer>
     </div>
     <script>
