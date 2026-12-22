@@ -22,6 +22,7 @@ const appsCurrent = currentPath === '/apps';
 const coverCurrent = currentPath === '/what-we-cover';
 const aboutCurrent = currentPath === '/about';
 const cramCurrent = currentPath === '/cram-sheets';
+const intelCurrent = currentPath === '/intel';
 const shareImage = new URL('/og-card-1200x630.png', site).href;
 const shareAlt =
   'Late Watch Defense™ shield with the host, and the line Defense-First Cyber Guides and CompTIA Security+ PBQ Cram Sheets.';
@@ -91,6 +92,9 @@ const jsonLd = {
             <li><a href="/about/" aria-current={aboutCurrent ? 'page' : undefined}>About</a></li>
             <li>
               <a href="/cram-sheets/" aria-current={cramCurrent ? 'page' : undefined}>Cram Sheets</a>
+            </li>
+            <li>
+              <a href="/intel/" aria-current={intelCurrent ? 'page' : undefined}>CVE &amp; Intel</a>
             </li>
             <li>
               <a href={subscribe} rel="noopener" target="_blank">

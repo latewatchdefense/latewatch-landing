@@ -9,6 +9,8 @@ const description =
 
 const subscribe = 'https://www.youtube.com/@latewatchdefense';
 const checklist = 'https://latewatcher1.gumroad.com/l/security-bot-checklist';
+const prepStore = 'https://apps.apple.com/us/app/late-watch-prep/id6849712847';
+const aplusStore = 'https://apps.apple.com/us/app/late-watch-prep-a-network/id6849745193';
 
 const signals = [
   'Weekly security breakdowns',
@@ -42,6 +44,62 @@ const overview = [
 ---
 
 <Base title={title} description={description}>
+  <section class="home-watch-strip" aria-labelledby="whats-new-heading">
+    <div class="wrap home-watch-inner">
+      <a class="intel-news-pill" href="/intel/">Intel News</a>
+      <div class="whats-new">
+        <p class="whats-new-label" id="whats-new-heading">What's New:</p>
+        <ul class="whats-new-list">
+          <li class="whats-new-item">
+            <p class="status-pill status-pill-live"><span>Live on iOS</span></p>
+            <div class="whats-new-copy">
+              <h2>Late Watch Prep</h2>
+              <p>
+                CompTIA Security+ exam prep. The Sec+ &amp; CySA+ update is currently in Apple
+                review.
+              </p>
+            </div>
+            <a class="button whats-new-store" href={prepStore} rel="noopener noreferrer" target="_blank">
+              Apple Store<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+          <li class="whats-new-item">
+            <p class="status-pill status-pill-live"><span>Live on iOS</span></p>
+            <div class="whats-new-copy">
+              <h2>Late Watch Prep: A+ &amp; Network+</h2>
+              <p>Independent CompTIA A+ and CompTIA Network+ exam preparation.</p>
+            </div>
+            <a class="button whats-new-store" href={aplusStore} rel="noopener noreferrer" target="_blank">
+              Apple Store<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+        </ul>
+        <a class="text-link whats-new-more" href="/apps/">See all apps →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="intel-callout" aria-labelledby="intel-callout-heading">
+    <div class="wrap">
+      <div class="intel-callout-card">
+        <div class="intel-callout-copy">
+          <p class="eyebrow">Live public feeds</p>
+          <h2 id="intel-callout-heading">CVE &amp; Threat Intel</h2>
+          <p>
+            Track actively exploited CVEs, official advisories, and vetted security headlines from
+            one same-origin feed.
+          </p>
+          <a class="button" href="/intel/">Explore Live CVE &amp; News Intel →</a>
+        </div>
+        <div class="intel-preview" id="intel-preview">
+          <p class="intel-fallback">
+            Live CVE and headline preview loads here. Open CVE &amp; Threat Intel for the full list.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="hero" aria-labelledby="hero-heading">
     <img
       class="hero-backdrop"
@@ -149,4 +207,122 @@ const overview = [
       </div>
     </div>
   </section>
+
+<script>
+  function isHttpsUrl(value) {
+    try {
+      return new URL(String(value ?? '')).protocol === 'https:';
+    } catch {
+      return false;
+    }
+  }
+
+  function ransomwareKnown(entry) {
+    return String(entry?.knownRansomwareCampaignUse ?? '').toLowerCase() === 'known';
+  }
+
+  function dueValue(entry) {
+    const time = Date.parse(`${entry?.dueDate ?? ''}T00:00:00Z`);
+    return Number.isFinite(time) ? time : Number.POSITIVE_INFINITY;
+  }
+
+  function addedValue(entry) {
+    const time = Date.parse(`${entry?.dateAdded ?? ''}T00:00:00Z`);
+    return Number.isFinite(time) ? time : 0;
+  }
+
+  function compareUrgency(a, b) {
+    const ransom = Number(ransomwareKnown(b)) - Number(ransomwareKnown(a));
+    if (ransom) return ransom;
+    const due = dueValue(a) - dueValue(b);
+    if (due) return due;
+    const added = addedValue(b) - addedValue(a);
+    if (added) return added;
+    return (b.epss ?? -1) - (a.epss ?? -1);
+  }
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  async function loadPreview() {
+    const root = document.getElementById('intel-preview');
+    if (!root) return;
+    try {
+      const response = await fetch('/api/intel.json', { headers: { Accept: 'application/json' } });
+      if (!response.ok) throw new Error('preview failed');
+      const payload = await response.json();
+      const kevs = Array.isArray(payload?.kevs) ? [...payload.kevs].sort(compareUrgency).slice(0, 3) : [];
+      const news = Array.isArray(payload?.news) ? payload.news.slice(0, 3) : [];
+      root.replaceChildren();
+
+      const cveBlock = el('div', 'intel-preview-block');
+      cveBlock.append(el('p', 'app-kicker', 'Highest urgency CVEs'));
+      if (kevs.length === 0) {
+        cveBlock.append(el('p', 'intel-fallback', 'CVE preview is unavailable. The list may be incomplete.'));
+      } else {
+        const list = el('ul', 'intel-preview-list');
+        for (const entry of kevs) {
+          const item = el('li');
+          const id = el('a', 'intel-cve-id', entry.cveID || 'CVE');
+          if (isHttpsUrl(entry.nvdUrl)) {
+            id.href = entry.nvdUrl;
+            id.rel = 'noopener noreferrer';
+            id.target = '_blank';
+          }
+          item.append(id);
+          item.append(el('span', 'intel-preview-product', entry.product || entry.vendorProject || ''));
+          const pills = el('span', 'intel-preview-pills');
+          pills.append(el('span', 'intel-badge intel-badge-kev', 'KEV'));
+          if (ransomwareKnown(entry)) {
+            pills.append(el('span', 'intel-badge intel-badge-ransom', 'Ransomware'));
+          }
+          const epss =
+            typeof entry.epss === 'number' ? `EPSS ${(entry.epss * 100).toFixed(1)}%` : 'EPSS Unscored';
+          pills.append(el('span', 'intel-badge intel-badge-epss', epss));
+          item.append(pills);
+          list.append(item);
+        }
+        cveBlock.append(list);
+      }
+
+      const newsBlock = el('div', 'intel-preview-block');
+      newsBlock.append(el('p', 'app-kicker', 'Top security headlines'));
+      if (news.length === 0) {
+        newsBlock.append(
+          el('p', 'intel-fallback', 'Headline preview is unavailable. The list may be incomplete.'),
+        );
+      } else {
+        const list = el('ul', 'intel-preview-list');
+        for (const item of news) {
+          if (!isHttpsUrl(item?.url)) continue;
+          const row = el('li');
+          row.append(el('span', 'intel-source-badge', item.source || 'News'));
+          const link = el('a', 'intel-feed-title', item.title || 'Untitled');
+          link.href = item.url;
+          link.rel = 'noopener noreferrer';
+          link.target = '_blank';
+          row.append(link);
+          list.append(row);
+        }
+        newsBlock.append(list);
+      }
+
+      root.append(cveBlock, newsBlock);
+    } catch {
+      root.replaceChildren(
+        el(
+          'p',
+          'intel-fallback',
+          'Live CVE and headline preview is unavailable. Open CVE & Threat Intel for the full list.',
+        ),
+      );
+    }
+  }
+
+  loadPreview();
+</script>
 </Base>

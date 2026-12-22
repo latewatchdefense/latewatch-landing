@@ -1,6 +1,6 @@
 /**
- * Writes dist/_routes.json and dist/_worker.js from src/data/cram-sheets.json.
- * npm run build runs this after astro build.
+ * Writes dist/_routes.json and dist/_worker.js from src/data/cram-sheets.json
+ * and src/lib/intel-feed.js. npm run build runs this after astro build.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -8,6 +8,10 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const sheets = JSON.parse(readFileSync(join(root, 'src/data/cram-sheets.json'), 'utf8'));
+const intelSource = readFileSync(join(root, 'src/lib/intel-feed.js'), 'utf8').replace(
+  /^export /gm,
+  '',
+);
 
 if (!Array.isArray(sheets) || sheets.length === 0) {
   throw new Error('src/data/cram-sheets.json must be a non-empty array');
@@ -39,10 +43,12 @@ for (const sheet of sheets) {
 const dist = join(root, 'dist');
 mkdirSync(dist, { recursive: true });
 
-const routes = { version: 1, include: ['/dl/*'], exclude: [] };
+const routes = { version: 1, include: ['/dl/*', '/api/intel.json'], exclude: [] };
 writeFileSync(join(dist, '_routes.json'), `${JSON.stringify(routes)}\n`);
 
-const worker = `// Generated from src/data/cram-sheets.json by scripts/build-worker.mjs. Do not edit by hand.
+const worker = `// Generated from src/data/cram-sheets.json and src/lib/intel-feed.js by scripts/build-worker.mjs. Do not edit by hand.
+${intelSource}
+
 const ALLOWLIST = ${JSON.stringify(allowlist, null, 2)};
 
 const PRIVATE_HEADERS = {
@@ -73,6 +79,11 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname.length > 1 ? url.pathname.replace(/\\/+$/, "") : url.pathname;
+
+    if (path === "/api/intel.json") {
+      return handleIntelRequest(request);
+    }
+
     const match = /^\\/dl\\/([^/]+)$/i.exec(path);
 
     if (!match) {
@@ -134,4 +145,6 @@ export default {
 `;
 
 writeFileSync(join(dist, '_worker.js'), worker);
-console.log(`Wrote dist/_worker.js with ${Object.keys(allowlist).length} cram sheet slug(s).`);
+console.log(
+  `Wrote dist/_worker.js with ${Object.keys(allowlist).length} cram sheet slug(s) and /api/intel.json.`,
+);
