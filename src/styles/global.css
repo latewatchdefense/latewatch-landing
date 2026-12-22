@@ -203,7 +203,9 @@ a:hover {
 }
 
 .update-ticker {
-  padding-block: 0.75rem 0.2rem;
+  position: relative;
+  z-index: 1;
+  padding-block: 1rem 2.75rem;
 }
 
 .update-ticker-oval {
@@ -256,7 +258,7 @@ a:hover {
 .update-ticker-viewport {
   flex: 1 1 auto;
   min-width: 0;
-  overflow: hidden;
+  overflow: clip;
   mask-image: linear-gradient(90deg, transparent, #000 1.15rem, #000 calc(100% - 1.15rem), transparent);
   -webkit-mask-image: linear-gradient(
     90deg,
@@ -1312,6 +1314,7 @@ a:hover {
 
   .update-ticker-viewport {
     overflow-x: auto;
+    overflow-y: clip;
     mask-image: none;
     -webkit-mask-image: none;
   }
