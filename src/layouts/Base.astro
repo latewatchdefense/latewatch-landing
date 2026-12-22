@@ -23,6 +23,7 @@ const coverCurrent = currentPath === '/what-we-cover';
 const aboutCurrent = currentPath === '/about';
 const cramCurrent = currentPath === '/cram-sheets';
 const intelCurrent = currentPath === '/intel';
+const liveCurrent = currentPath === '/live';
 const checkCurrent = currentPath === '/check';
 const shareImage = new URL('/og-card-1200x630.png', site).href;
 const shareAlt =
@@ -97,6 +98,12 @@ const jsonLd = {
             </li>
             <li>
               <a href="/intel/" aria-current={intelCurrent ? 'page' : undefined}>CVE &amp; Intel</a>
+            </li>
+            <li>
+              <a class="nav-live" href="/live/" aria-current={liveCurrent ? 'page' : undefined}>
+                <span class="nav-live-dot" aria-hidden="true"></span>
+                Live SOC
+              </a>
             </li>
             <li>
               <a href="/check/" aria-current={checkCurrent ? 'page' : undefined}>URL Check</a>

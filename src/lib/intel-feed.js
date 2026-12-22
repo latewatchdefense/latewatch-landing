@@ -4,6 +4,7 @@
  */
 
 const FETCH_TIMEOUT_MS = 6000;
+const NVD_TIMEOUT_MS = 8000;
 const USER_AGENT = 'LateWatchDefenseIntel/1.0 (+https://latewatchdefense.com/intel/)';
 const KEV_LIMIT = 30;
 const ADVISORY_LIMIT = 12;
@@ -12,6 +13,7 @@ const EXCERPT_LIMIT = 180;
 
 const KEV_URL = 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json';
 const EPSS_URL = 'https://api.first.org/data/v1/epss';
+const NVD_CVE_URL = 'https://services.nvd.nist.gov/rest/json/cves/2.0';
 const CISA_ADVISORIES_URL = 'https://www.cisa.gov/cybersecurity-advisories/all.xml';
 const NCSC_ADVISORIES_URL = 'https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml';
 
@@ -241,9 +243,9 @@ function byPublishedDesc(a, b) {
   return bTime - aTime;
 }
 
-async function fetchWithTimeout(url) {
+async function fetchWithTimeout(url, timeoutMs = FETCH_TIMEOUT_MS) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const response = await fetch(url, {
       method: 'GET',
@@ -285,13 +287,47 @@ function asFloat(value) {
   return Number.isFinite(number) ? number : null;
 }
 
-function sanitizeKev(entry, epssMap) {
+function severityFromScore(score, metricKey) {
+  if (score == null) return null;
+  if (metricKey === 'cvssMetricV2') {
+    if (score >= 7) return 'HIGH';
+    if (score >= 4) return 'MEDIUM';
+    return 'LOW';
+  }
+  if (score >= 9) return 'CRITICAL';
+  if (score >= 7) return 'HIGH';
+  if (score >= 4) return 'MEDIUM';
+  if (score > 0) return 'LOW';
+  return 'NONE';
+}
+
+function pickCvss(metrics) {
+  const order = ['cvssMetricV40', 'cvssMetricV31', 'cvssMetricV30', 'cvssMetricV2'];
+  for (const key of order) {
+    const rows = Array.isArray(metrics?.[key]) ? metrics[key] : [];
+    const primary = rows.find((row) => String(row?.type ?? '').toLowerCase() === 'primary') || rows[0];
+    const data = primary?.cvssData;
+    const score = asFloat(data?.baseScore);
+    if (score == null) continue;
+    const labeled = stripHtml(data?.baseSeverity).toUpperCase();
+    return {
+      cvssScore: Math.round(score * 10) / 10,
+      cvssSeverity: labeled || severityFromScore(score, key),
+      cvssVersion: stripHtml(data?.version) || null,
+    };
+  }
+  return { cvssScore: null, cvssSeverity: null, cvssVersion: null };
+}
+
+function sanitizeKev(entry, epssMap, cvssMap = new Map()) {
   const cveID = stripHtml(entry?.cveID);
   if (!/^CVE-\d{4}-\d+$/i.test(cveID)) return null;
-  const score = epssMap.get(cveID.toUpperCase()) ?? { epss: null, percentile: null };
+  const id = cveID.toUpperCase();
+  const score = epssMap.get(id) ?? { epss: null, percentile: null };
+  const cvss = cvssMap.get(id) ?? { cvssScore: null, cvssSeverity: null, cvssVersion: null };
   const notes = stripHtml(entry?.notes);
   return {
-    cveID: cveID.toUpperCase(),
+    cveID: id,
     vendorProject: stripHtml(entry?.vendorProject),
     product: stripHtml(entry?.product),
     vulnerabilityName: stripHtml(entry?.vulnerabilityName),
@@ -305,9 +341,12 @@ function sanitizeKev(entry, epssMap) {
       : [],
     notes,
     advisoryUrl: preferredAdvisoryUrl(entry?.notes, cveID),
-    nvdUrl: `https://nvd.nist.gov/vuln/detail/${encodeURIComponent(cveID.toUpperCase())}`,
+    nvdUrl: `https://nvd.nist.gov/vuln/detail/${encodeURIComponent(id)}`,
     epss: score.epss,
     percentile: score.percentile,
+    cvssScore: cvss.cvssScore,
+    cvssSeverity: cvss.cvssSeverity,
+    cvssVersion: cvss.cvssVersion,
   };
 }
 
@@ -336,6 +375,21 @@ async function loadEpss(cveIDs) {
       epss: asFloat(row?.epss),
       percentile: asFloat(row?.percentile),
     });
+  }
+  return map;
+}
+
+async function loadNvdCvss(cveIDs) {
+  if (!cveIDs.length) return new Map();
+  const url = `${NVD_CVE_URL}?cveIds=${cveIDs.map(encodeURIComponent).join(',')}`;
+  const text = await fetchWithTimeout(url, NVD_TIMEOUT_MS);
+  const payload = JSON.parse(text);
+  const rows = Array.isArray(payload?.vulnerabilities) ? payload.vulnerabilities : [];
+  const map = new Map();
+  for (const row of rows) {
+    const cve = stripHtml(row?.cve?.id).toUpperCase();
+    if (!/^CVE-\d{4}-\d+$/i.test(cve)) continue;
+    map.set(cve, pickCvss(row?.cve?.metrics));
   }
   return map;
 }
@@ -369,19 +423,24 @@ export async function buildIntelPayload() {
   ]);
 
   const rawKevs = kevResult.status === 'fulfilled' ? kevResult.value : [];
+  const cveIDs = rawKevs.map((entry) => stripHtml(entry?.cveID)).filter(Boolean);
   let epssMap = new Map();
   let epssStatus = 'error';
-  if (rawKevs.length > 0) {
-    try {
-      epssMap = await loadEpss(rawKevs.map((entry) => stripHtml(entry?.cveID)).filter(Boolean));
+  let cvssMap = new Map();
+  let cvssStatus = 'error';
+  if (cveIDs.length > 0) {
+    const [epssResult, cvssResult] = await Promise.allSettled([loadEpss(cveIDs), loadNvdCvss(cveIDs)]);
+    if (epssResult.status === 'fulfilled') {
+      epssMap = epssResult.value;
       epssStatus = epssMap.size > 0 ? 'ok' : 'error';
-    } catch {
-      epssMap = new Map();
-      epssStatus = 'error';
+    }
+    if (cvssResult.status === 'fulfilled') {
+      cvssMap = cvssResult.value;
+      cvssStatus = cvssMap.size > 0 ? 'ok' : 'error';
     }
   }
 
-  const kevs = rawKevs.map((entry) => sanitizeKev(entry, epssMap)).filter(Boolean);
+  const kevs = rawKevs.map((entry) => sanitizeKev(entry, epssMap, cvssMap)).filter(Boolean);
 
   const advisoryItems = [];
   if (cisaResult.status === 'fulfilled') advisoryItems.push(...cisaResult.value);
@@ -403,6 +462,7 @@ export async function buildIntelPayload() {
     feedsStatus: {
       kev: statusFrom(kevResult, kevs),
       epss: epssStatus,
+      cvss: cvssStatus,
       advisories: advisoriesFailed || advisories.length === 0 ? 'error' : 'ok',
       news: newsFailed || news.length === 0 ? 'error' : 'ok',
     },
@@ -437,7 +497,7 @@ export async function handleIntelRequest(request) {
   } catch {
     const fallback = {
       fetchedAt: new Date().toISOString(),
-      feedsStatus: { kev: 'error', epss: 'error', advisories: 'error', news: 'error' },
+      feedsStatus: { kev: 'error', epss: 'error', cvss: 'error', advisories: 'error', news: 'error' },
       kevs: [],
       advisories: [],
       news: [],

@@ -201,6 +201,18 @@ a:hover {
   text-decoration-color: var(--amber);
 }
 
+.nav-live {
+  gap: 0.4rem;
+}
+
+.nav-live-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #ff4562;
+  box-shadow: 0 0 0 2px rgba(255, 69, 98, 0.25);
+}
+
 .site-header nav {
   min-width: 0;
   max-width: 100%;
@@ -1678,6 +1690,10 @@ a:hover {
   min-height: 42px;
   padding: 0.45rem 0.95rem;
   font-size: 0.92rem;
+}
+
+.intel-callout-copy .button + .button {
+  margin-left: 0.5rem;
 }
 
 .intel-preview {

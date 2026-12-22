@@ -29,6 +29,8 @@ To add PBQ-05 or any later sheet, append one object to that file (`slug`, `code`
 
 `/intel` lists CISA KEV entries with FIRST EPSS scores, CISA and UK NCSC advisories, and vetted security headlines. The page reads `/api/intel.json`.
 
+`/live` is the Live CVE & Threat Command dashboard. It reads `/api/intel.json` and falls back to `/data/live-intel-snapshot.json` if the live feed is slow or unreachable. Rebuild the snapshot with `node scripts/build-live-snapshot.mjs`.
+
 `/check` is a public URL and domain lookup. The page loads Cloudflare Turnstile only on that route, using `PUBLIC_TURNSTILE_SITE_KEY`. The form posts to `/api/check`.
 
 `npm run build` writes `dist/_routes.json` and `dist/_worker.js` after the static site. Cloudflare Pages runs the worker for `/dl/*`, `/api/intel.json`, and `/api/check`. The intel endpoint aggregates public CISA, FIRST, NCSC, and publisher feeds, strips HTML on the server, and caches at the edge. `/api/check` verifies Turnstile with `TURNSTILE_SECRET_KEY`, queries Cloudflare URL Scanner and Domain Intelligence with `CF_INTEL_API_TOKEN` and `CF_ACCOUNT_ID`, caches each hostname in the `INTEL_KV` binding for 6 hours, and caps Domain Intelligence calls at 80 per UTC month. A known cram-sheet slug redirects to that sheet's Google Drive PDF. `GET` records the download when the D1 binding `DB` is present. `HEAD` redirects and does not count. An unknown slug returns 404 and writes nothing. There is no public stats URL. Counts are read privately from D1.
