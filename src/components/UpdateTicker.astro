@@ -1,0 +1,46 @@
+---
+import { tickerItems } from '../data/ticker';
+
+function statusClass(status: string) {
+  return `update-ticker-status update-ticker-status-${status.toLowerCase().replaceAll(' ', '-')}`;
+}
+---
+
+<section class="update-ticker" aria-label="Site updates">
+  <div class="wrap">
+    <div class="update-ticker-oval">
+      <p class="update-ticker-badge">
+        <span class="update-ticker-dot" aria-hidden="true"></span>
+        UPDATES
+      </p>
+      <div class="update-ticker-viewport">
+        <div class="update-ticker-track">
+          <ul class="update-ticker-list">
+            {
+              tickerItems.map((item) => (
+                <li>
+                  <a href={item.href}>
+                    <span class={statusClass(item.status)}>{item.status}</span>
+                    <span class="update-ticker-text">{item.text}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <ul class="update-ticker-list" aria-hidden="true">
+            {
+              tickerItems.map((item) => (
+                <li>
+                  <a href={item.href} tabindex="-1">
+                    <span class={statusClass(item.status)}>{item.status}</span>
+                    <span class="update-ticker-text">{item.text}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

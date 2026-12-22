@@ -5,6 +5,7 @@ import '@fontsource/inter/latin-600.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
 import '../styles/global.css';
 import { Picture } from 'astro:assets';
+import UpdateTicker from '../components/UpdateTicker.astro';
 import lockup from '../assets/brand/logo-lockup-dark.png';
 
 interface Props {
@@ -100,6 +101,7 @@ const jsonLd = {
         </nav>
       </div>
     </header>
+    <UpdateTicker />
     <main id="content">
       <slot />
     </main>
