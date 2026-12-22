@@ -20,6 +20,7 @@ const NVD_CVE_URL = 'https://services.nvd.nist.gov/rest/json/cves/2.0';
 const CISA_ADVISORIES_URL = 'https://www.cisa.gov/cybersecurity-advisories/all.xml';
 const NCSC_ADVISORIES_URL = 'https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml';
 const INFOCON_URL = 'https://isc.sans.edu/api/infocon?json';
+const INFOCON_TXT_URL = 'https://isc.sans.edu/infocon.txt';
 const FEODO_URL = 'https://feodotracker.abuse.ch/downloads/ipblocklist_recommended.json';
 const RANSOMWARE_LIMIT = 8;
 const TOP_EPSS_LIMIT = 8;
@@ -513,12 +514,23 @@ function ransomwareKevs(vulnerabilities, epssMap, cvssMap) {
 }
 
 async function loadInfocon() {
-  const text = await fetchWithTimeout(INFOCON_URL, FETCH_TIMEOUT_MS, {
-    Accept: 'application/json',
+  try {
+    const text = await fetchWithTimeout(INFOCON_URL, FETCH_TIMEOUT_MS, {
+      Accept: 'application/json',
+      'User-Agent': INFOCON_USER_AGENT,
+    });
+    const payload = JSON.parse(text);
+    const status = stripHtml(payload?.status).toLowerCase();
+    if (INFOCON_LEVELS.has(status)) return status;
+  } catch {
+    // JSON InfoCon can fail at the edge; the plain-text feed is the fallback.
+  }
+
+  const text = await fetchWithTimeout(INFOCON_TXT_URL, FETCH_TIMEOUT_MS, {
+    Accept: 'text/plain',
     'User-Agent': INFOCON_USER_AGENT,
   });
-  const payload = JSON.parse(text);
-  const status = stripHtml(payload?.status).toLowerCase();
+  const status = String(text ?? '').trim().toLowerCase();
   if (!INFOCON_LEVELS.has(status)) throw new Error('InfoCon status unavailable');
   return status;
 }

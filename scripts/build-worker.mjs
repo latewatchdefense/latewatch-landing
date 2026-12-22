@@ -162,9 +162,9 @@ async function handleIntelJson(request, env) {
       if (cached) {
         const parsed = JSON.parse(cached);
         if (
-          parsed?.infocon &&
+          Object.prototype.hasOwnProperty.call(parsed, "infocon") &&
           Array.isArray(parsed.ransomwareKevs) &&
-          parsed.botnetPulse &&
+          Object.prototype.hasOwnProperty.call(parsed, "botnetPulse") &&
           Array.isArray(parsed.threatIntel) &&
           parsed.cloudStatus &&
           Array.isArray(parsed.cloudStatus.services)
