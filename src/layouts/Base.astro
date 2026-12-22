@@ -23,6 +23,7 @@ const coverCurrent = currentPath === '/what-we-cover';
 const aboutCurrent = currentPath === '/about';
 const cramCurrent = currentPath === '/cram-sheets';
 const intelCurrent = currentPath === '/intel';
+const checkCurrent = currentPath === '/check';
 const shareImage = new URL('/og-card-1200x630.png', site).href;
 const shareAlt =
   'Late Watch Defense™ shield with the host, and the line Defense-First Cyber Guides and CompTIA Security+ PBQ Cram Sheets.';
@@ -65,6 +66,7 @@ const jsonLd = {
     <meta name="twitter:image" content={shareImage} />
     <meta name="twitter:image:alt" content={shareAlt} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -95,6 +97,9 @@ const jsonLd = {
             </li>
             <li>
               <a href="/intel/" aria-current={intelCurrent ? 'page' : undefined}>CVE &amp; Intel</a>
+            </li>
+            <li>
+              <a href="/check/" aria-current={checkCurrent ? 'page' : undefined}>URL Check</a>
             </li>
             <li>
               <a href={subscribe} rel="noopener" target="_blank">

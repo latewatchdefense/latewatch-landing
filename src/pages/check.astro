@@ -1,0 +1,314 @@
+---
+import Base from '../layouts/Base.astro';
+
+const title = 'URL & Domain Checker — Late Watch Defense™';
+const description =
+  'Look up public Cloudflare URL Scanner and Domain Intelligence signals for a URL or domain. Informational use only.';
+const siteKey = String(import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '').trim();
+const widgetReady = siteKey.length > 0;
+---
+
+<Base title={title} description={description} canonicalPath="/check/">
+  {
+    widgetReady && (
+      <script
+        slot="head"
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+        async
+        defer
+      />
+    )
+  }
+
+  <section class="section check-page" aria-labelledby="check-heading">
+    <div class="wrap">
+      <header class="check-header">
+        <p class="eyebrow">Public lookup</p>
+        <h1 id="check-heading">URL &amp; Domain Checker</h1>
+        <p class="section-lede">
+          Enter a public URL or domain to review recent Cloudflare URL Scanner verdicts and Domain
+          Intelligence signals. Late Watch Defense™ shows those public records for educational
+          lookup.
+        </p>
+      </header>
+
+      <form class="check-form" id="check-form" action="/api/check" method="post" novalidate>
+        <label class="check-field">
+          <span>URL or domain</span>
+          <input
+            id="check-input"
+            name="input"
+            type="text"
+            inputmode="url"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="2048"
+            placeholder="example.com or https://example.com/path"
+            required
+          />
+        </label>
+
+        <div class="check-turnstile">
+          {
+            widgetReady ? (
+              <div
+                class="cf-turnstile"
+                id="check-turnstile"
+                data-sitekey={siteKey}
+                data-action="check"
+                data-theme="dark"
+              />
+            ) : (
+              <p class="check-pending" id="check-pending" role="status">
+                Verification widget pending configuration
+              </p>
+            )
+          }
+        </div>
+
+        <button class="button check-submit" type="submit" id="check-submit" disabled={!widgetReady}>
+          Check Domain
+        </button>
+      </form>
+
+      <p class="check-status" id="check-status" hidden role="status"></p>
+      <p class="check-error" id="check-error" hidden role="alert"></p>
+
+      <article class="check-results" id="check-results" hidden aria-labelledby="check-results-heading">
+        <div class="check-results-top">
+          <h2 id="check-results-heading">Lookup results</h2>
+          <span class="check-badge" id="check-cache-badge"></span>
+        </div>
+        <dl class="check-meta">
+          <div>
+            <dt>Normalized domain</dt>
+            <dd id="check-domain"></dd>
+          </div>
+          <div>
+            <dt>Lookup timestamp</dt>
+            <dd><time id="check-timestamp" datetime=""></time></dd>
+          </div>
+        </dl>
+
+        <section class="check-block" aria-labelledby="check-scanner-heading">
+          <h3 id="check-scanner-heading">Cloudflare URL Scanner</h3>
+          <p class="check-verdict" id="check-verdict"></p>
+          <p class="check-scan-meta" id="check-scan-meta"></p>
+          <p id="check-report-wrap" hidden>
+            <a id="check-report-link" rel="noopener noreferrer" target="_blank">
+              Open public scan report<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </p>
+        </section>
+
+        <section class="check-block" aria-labelledby="check-intel-heading">
+          <h3 id="check-intel-heading">Domain Intelligence</h3>
+          <p class="check-intel-note" id="check-intel-note"></p>
+          <dl class="check-meta">
+            <div>
+              <dt>Content categories</dt>
+              <dd id="check-content-categories"></dd>
+            </div>
+            <div>
+              <dt>Security categories</dt>
+              <dd id="check-security-categories"></dd>
+            </div>
+            <div>
+              <dt>Popularity rank</dt>
+              <dd id="check-rank"></dd>
+            </div>
+            <div>
+              <dt>Resolved IPs</dt>
+              <dd id="check-ips"></dd>
+            </div>
+          </dl>
+        </section>
+      </article>
+
+      <aside class="check-disclaimer" aria-labelledby="check-disclaimer-heading">
+        <h2 id="check-disclaimer-heading">Educational disclaimer</h2>
+        <p>
+          This tool surfaces public signals from
+          <a href="https://developers.cloudflare.com/security-center/investigate/" rel="noopener noreferrer" target="_blank">Cloudflare URL Scanner<span class="visually-hidden"> (opens in a new tab)</span></a>
+          and
+          <a href="https://developers.cloudflare.com/security-center/intel-apis/" rel="noopener noreferrer" target="_blank">Cloudflare Domain Intelligence<span class="visually-hidden"> (opens in a new tab)</span></a>
+          for informational lookup only and does not guarantee a site is safe or malicious. A missing
+          scan or empty category list is not a finding. Late Watch Defense™ is not affiliated with
+          Cloudflare.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('check-form');
+    const input = document.getElementById('check-input');
+    const submit = document.getElementById('check-submit');
+    const statusEl = document.getElementById('check-status');
+    const errorEl = document.getElementById('check-error');
+    const results = document.getElementById('check-results');
+    const widgetReady = Boolean(document.getElementById('check-turnstile'));
+
+    function setHidden(node, hidden) {
+      if (node) node.hidden = hidden;
+    }
+
+    function setText(id, value) {
+      const node = document.getElementById(id);
+      if (node) node.textContent = value;
+    }
+
+    function formatList(values) {
+      return Array.isArray(values) && values.length > 0 ? values.join(', ') : 'Not listed';
+    }
+
+    function formatEt(iso) {
+      const date = iso ? new Date(iso) : new Date();
+      if (Number.isNaN(date.getTime())) return 'Unavailable';
+      return (
+        new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/New_York',
+          dateStyle: 'medium',
+          timeStyle: 'short',
+        }).format(date) + ' ET'
+      );
+    }
+
+    function isHttpsUrl(value) {
+      try {
+        return new URL(String(value ?? '')).protocol === 'https:';
+      } catch {
+        return false;
+      }
+    }
+
+    function turnstileToken() {
+      const field = form?.querySelector('[name="cf-turnstile-response"]');
+      return field && 'value' in field ? String(field.value || '') : '';
+    }
+
+    function resetTurnstile() {
+      if (window.turnstile && typeof window.turnstile.reset === 'function') {
+        window.turnstile.reset();
+      }
+    }
+
+    function showError(message) {
+      setHidden(statusEl, true);
+      if (errorEl) {
+        errorEl.hidden = false;
+        errorEl.textContent = message;
+      }
+    }
+
+    function renderResults(payload) {
+      setHidden(results, false);
+      setText('check-domain', payload.domain || 'Unavailable');
+      const stamp = document.getElementById('check-timestamp');
+      if (stamp) {
+        stamp.dateTime = payload.lookedUpAt || '';
+        stamp.textContent = formatEt(payload.lookedUpAt);
+      }
+      const badge = document.getElementById('check-cache-badge');
+      if (badge) {
+        badge.textContent = payload.cached ? 'Cached' : 'Fresh';
+        badge.classList.toggle('is-cached', Boolean(payload.cached));
+      }
+
+      const scanner = payload.urlScanner || {};
+      const verdict = scanner.label || 'no recent public scan';
+      setText('check-verdict', `Latest verdict: ${verdict}`);
+      const verdictEl = document.getElementById('check-verdict');
+      if (verdictEl) {
+        verdictEl.dataset.verdict = scanner.verdict || 'none';
+      }
+      setText(
+        'check-scan-meta',
+        scanner.scannedAt ? `Scan time: ${formatEt(scanner.scannedAt)}` : 'No recent public scan time listed.',
+      );
+
+      const reportWrap = document.getElementById('check-report-wrap');
+      const reportLink = document.getElementById('check-report-link');
+      if (reportWrap && reportLink) {
+        if (isHttpsUrl(scanner.reportUrl)) {
+          reportLink.href = scanner.reportUrl;
+          reportWrap.hidden = false;
+        } else {
+          reportLink.removeAttribute('href');
+          reportWrap.hidden = true;
+        }
+      }
+
+      const intel = payload.domainIntel || {};
+      const note = document.getElementById('check-intel-note');
+      if (note) {
+        if (intel.skipped && intel.skipReason === 'quota') {
+          note.textContent =
+            'Domain Intelligence is paused for this month after the lookup budget was reached. URL Scanner results are still shown.';
+        } else if (!intel.available) {
+          note.textContent = 'Domain Intelligence signals are unavailable for this lookup.';
+        } else {
+          note.textContent = 'Public Domain Intelligence signals for this hostname.';
+        }
+      }
+      setText('check-content-categories', formatList(intel.contentCategories));
+      setText('check-security-categories', formatList(intel.securityCategories));
+      setText(
+        'check-rank',
+        intel.popularityRank ? String(intel.popularityRank) : 'Not listed',
+      );
+      setText('check-ips', formatList(intel.resolvedIps));
+    }
+
+    form?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      setHidden(errorEl, true);
+      setHidden(results, true);
+
+      if (!widgetReady) {
+        showError('Verification widget pending configuration');
+        return;
+      }
+
+      const value = input && 'value' in input ? String(input.value || '').trim() : '';
+      if (!value) {
+        showError('Enter a public URL or domain.');
+        return;
+      }
+
+      const token = turnstileToken();
+      if (!token) {
+        showError('Complete the verification widget, then try again.');
+        return;
+      }
+
+      if (submit) submit.disabled = true;
+      if (statusEl) {
+        statusEl.hidden = false;
+        statusEl.textContent = 'Checking…';
+      }
+
+      try {
+        const response = await fetch('/api/check', {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ input: value, turnstileToken: token }),
+        });
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw new Error(payload?.error || 'Lookup failed. Try again.');
+        }
+        setHidden(statusEl, true);
+        renderResults(payload);
+      } catch (error) {
+        showError(error instanceof Error ? error.message : 'Lookup failed. Try again.');
+      } finally {
+        if (submit) submit.disabled = false;
+        resetTurnstile();
+      }
+    });
+  </script>
+</Base>

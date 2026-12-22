@@ -12,6 +12,10 @@ const intelSource = readFileSync(join(root, 'src/lib/intel-feed.js'), 'utf8').re
   /^export /gm,
   '',
 );
+const domainCheckSource = readFileSync(join(root, 'src/lib/domain-check.js'), 'utf8').replace(
+  /^export /gm,
+  '',
+);
 const aasaSource = readFileSync(
   join(root, 'public/.well-known/apple-app-site-association'),
   'utf8',
@@ -53,6 +57,7 @@ const routes = {
   include: [
     '/dl/*',
     '/api/intel.json',
+    '/api/check',
     '/.well-known/apple-app-site-association',
     '/app/*',
   ],
@@ -60,8 +65,10 @@ const routes = {
 };
 writeFileSync(join(dist, '_routes.json'), `${JSON.stringify(routes)}\n`);
 
-const worker = `// Generated from src/data/cram-sheets.json and src/lib/intel-feed.js by scripts/build-worker.mjs. Do not edit by hand.
+const worker = `// Generated from src/data/cram-sheets.json, src/lib/intel-feed.js, and src/lib/domain-check.js by scripts/build-worker.mjs. Do not edit by hand.
 ${intelSource}
+
+${domainCheckSource}
 
 const ALLOWLIST = ${JSON.stringify(allowlist, null, 2)};
 
@@ -175,6 +182,10 @@ export default {
       return handleIntelJson(request, env);
     }
 
+    if (path === "/api/check") {
+      return handleCheckRequest(request, env);
+    }
+
     const appFallback = appStoreFallback(path);
     if (appFallback) {
       return appFallback;
@@ -242,5 +253,5 @@ export default {
 
 writeFileSync(join(dist, '_worker.js'), worker);
 console.log(
-  `Wrote dist/_worker.js with ${Object.keys(allowlist).length} cram sheet slug(s), /api/intel.json, apple-app-site-association, and /app/* fallbacks.`,
+  `Wrote dist/_worker.js with ${Object.keys(allowlist).length} cram sheet slug(s), /api/intel.json, /api/check, apple-app-site-association, and /app/* fallbacks.`,
 );
