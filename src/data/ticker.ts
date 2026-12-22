@@ -14,7 +14,7 @@ export interface TickerItem {
 export const tickerItems: TickerItem[] = [
   {
     status: 'LIVE',
-    text: 'Late Watch Prep: Sec+ & CySA+ (CompTIA Security+ & CompTIA CySA+) is live on iOS',
+    text: 'Late Watch Prep (CompTIA Security+) is live on iOS',
     href: '/apps/',
   },
   {
@@ -24,7 +24,7 @@ export const tickerItems: TickerItem[] = [
   },
   {
     status: 'IN PROGRESS',
-    text: 'Google Play closed testing underway for Late Watch Prep: Sec+ & CySA+ (CompTIA Security+ & CompTIA CySA+)',
+    text: 'Late Watch Prep: Sec+ & CySA+ (CompTIA Security+ & CompTIA CySA+) in Apple review & Google Play closed testing',
     href: '/apps/',
   },
   {
@@ -39,7 +39,7 @@ export const tickerItems: TickerItem[] = [
   },
   {
     status: 'RESOURCES',
-    text: 'CompTIA Security+ cram sheets & free Security Bot Checklist available now',
+    text: 'CompTIA Security+ cram sheets available now',
     href: '/cram-sheets/',
   },
   {
