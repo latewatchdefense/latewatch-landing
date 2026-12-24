@@ -30,6 +30,7 @@ const shareImage = new URL('/og-card-1200x630.png', site).href;
 const shareAlt =
   'Late Watch Defense™ shield with the host, and the line Defense-First Cyber Guides and CompTIA Security+ PBQ Cram Sheets.';
 const subscribe = 'https://www.youtube.com/@latewatchdefense';
+const xProfile = 'https://x.com/latewatchdef';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -143,6 +144,10 @@ const jsonLd = {
           <p>Defense first. Subscribe to keep watch with us.</p>
           <p class="legal">
             <a href="/contact/" aria-current={contactCurrent ? 'page' : undefined}>Contact</a>
+            ·
+            <a href={xProfile} rel="noopener noreferrer" target="_blank">
+              X @latewatchdef<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
           </p>
           <p class="legal">© 2026 Late Watch Defense™</p>
           <p class="legal">Developed by Lars Thompson</p>
