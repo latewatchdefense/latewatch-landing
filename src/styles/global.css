@@ -247,20 +247,16 @@ a:hover {
 .nav-list a.nav-contact {
   padding-inline: 0.28rem;
   color: var(--amber);
-  font-weight: 700;
+  font-weight: 500;
   text-decoration-color: var(--amber);
-  text-shadow:
-    0 0 6px rgba(255, 159, 28, 0.92),
-    0 0 14px rgba(255, 179, 58, 0.55);
+  text-shadow: 0 0 10px rgba(255, 159, 28, 0.4);
 }
 
 .nav-list a.nav-contact:hover {
   color: var(--amber-hover);
   text-decoration-color: var(--amber-hover);
   text-decoration-thickness: 2px;
-  text-shadow:
-    0 0 8px rgba(255, 179, 58, 0.98),
-    0 0 16px rgba(255, 179, 58, 0.62);
+  text-shadow: 0 0 12px rgba(255, 179, 58, 0.38);
 }
 
 .nav-list a.nav-contact[aria-current='page'] {
@@ -279,7 +275,7 @@ a:hover {
   .nav-list a.nav-contact:hover,
   .nav-list a.nav-contact[aria-current='page'] {
     color: LinkText;
-    font-weight: 700;
+    font-weight: 500;
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-shadow: none;
