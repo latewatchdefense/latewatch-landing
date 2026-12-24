@@ -5,27 +5,231 @@ const title = 'Contact — Late Watch Defense™';
 const description =
   'Write to Late Watch Defense™ about app support, sponsorships or business, video ideas, or anything else.';
 const xProfile = 'https://x.com/latewatchdef';
+const siteKey = String(import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '').trim();
+const widgetReady = siteKey.length > 0;
 ---
 
 <Base title={title} description={description} canonicalPath="/contact/">
-  <section class="section about-band" aria-labelledby="contact-heading">
+  {
+    widgetReady && (
+      <script
+        slot="head"
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+        async
+        defer
+      />
+    )
+  }
+
+  <section class="section check-page" aria-labelledby="contact-heading">
     <div class="wrap">
-      <p class="eyebrow">Contact</p>
-      <h1 id="contact-heading">Contact</h1>
-      <div class="about">
-        <p>
+      <header class="check-header">
+        <p class="eyebrow">Contact</p>
+        <h1 id="contact-heading">Contact</h1>
+        <p class="section-lede">
           Write to Late Watch Defense™ about app support, sponsorships or business, video ideas, or
-          anything else.
-        </p>
-        <p>
-          <a href="mailto:support@latewatchdefense.com">support@latewatchdefense.com</a>
+          anything else. If the form cannot send, email
+          <a href="mailto:support@latewatchdefense.com">support@latewatchdefense.com</a>.
         </p>
         <p>
           <a href={xProfile} rel="noopener noreferrer" target="_blank">
             X @latewatchdef<span class="visually-hidden"> (opens in a new tab)</span>
           </a>
         </p>
-      </div>
+      </header>
+
+      <form class="check-form contact-form" id="contact-form" action="/api/contact" method="post" novalidate>
+        <label class="check-field">
+          <span>Name</span>
+          <input
+            id="contact-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            maxlength="80"
+            required
+          />
+        </label>
+
+        <label class="check-field">
+          <span>Email</span>
+          <input
+            id="contact-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            maxlength="254"
+            required
+          />
+        </label>
+
+        <label class="check-field">
+          <span>Topic</span>
+          <select id="contact-topic" name="topic" required>
+            <option value="">Choose a topic</option>
+            <option value="App support">App support</option>
+            <option value="Sponsor or business">Sponsor or business</option>
+            <option value="Video idea">Video idea</option>
+            <option value="Something else">Something else</option>
+          </select>
+        </label>
+
+        <label class="check-field">
+          <span>Message</span>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows="8"
+            maxlength="4000"
+            required
+          ></textarea>
+        </label>
+
+        <div class="check-turnstile">
+          {
+            widgetReady ? (
+              <div
+                class="cf-turnstile"
+                id="contact-turnstile"
+                data-sitekey={siteKey}
+                data-action="contact"
+                data-theme="dark"
+              />
+            ) : (
+              <p class="check-pending" id="contact-pending" role="status">
+                Verification widget pending configuration
+              </p>
+            )
+          }
+        </div>
+
+        <button class="button check-submit" type="submit" id="contact-submit" disabled={!widgetReady}>
+          Send message
+        </button>
+      </form>
+
+      <p class="check-status" id="contact-status" hidden role="status" aria-live="polite"></p>
+      <p class="check-error" id="contact-error" hidden role="alert"></p>
+
+      <aside class="check-disclaimer contact-privacy" aria-labelledby="contact-privacy-heading">
+        <h2 id="contact-privacy-heading">Privacy note</h2>
+        <p>
+          This form collects your name, email address, topic, and message so we can read and reply.
+          Cloudflare delivers messages to our Gmail inbox, and they are not stored on this site. We
+          keep them until we delete them; there is no set deletion date. To ask us to delete yours,
+          email <a href="mailto:support@latewatchdefense.com">support@latewatchdefense.com</a>.
+          Cloudflare Turnstile checks for spam using a verification token, browser signals, and your
+          IP address (<a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener noreferrer" target="_blank">Turnstile Privacy Addendum<span class="visually-hidden"> (opens in a new tab)</span></a>).
+          We also use your IP address to limit how often the form can be sent.
+        </p>
+      </aside>
     </div>
   </section>
+
+  <script>
+    const form = document.getElementById('contact-form');
+    const submit = document.getElementById('contact-submit');
+    const statusEl = document.getElementById('contact-status');
+    const errorEl = document.getElementById('contact-error');
+    const widgetReady = Boolean(document.getElementById('contact-turnstile'));
+
+    function fieldValue(id) {
+      const node = document.getElementById(id);
+      return node && 'value' in node ? String(node.value || '') : '';
+    }
+
+    function turnstileToken() {
+      const field = form?.querySelector('[name="cf-turnstile-response"]');
+      return field && 'value' in field ? String(field.value || '') : '';
+    }
+
+    function resetTurnstile() {
+      if (window.turnstile && typeof window.turnstile.reset === 'function') {
+        window.turnstile.reset();
+      }
+    }
+
+    function showStatus(message) {
+      if (errorEl) {
+        errorEl.hidden = true;
+        errorEl.textContent = '';
+      }
+      if (statusEl) {
+        statusEl.hidden = false;
+        statusEl.textContent = message;
+      }
+    }
+
+    function showError(message) {
+      if (statusEl) {
+        statusEl.hidden = true;
+        statusEl.textContent = '';
+      }
+      if (errorEl) {
+        errorEl.hidden = false;
+        errorEl.textContent = message;
+      }
+    }
+
+    form?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      if (!widgetReady) {
+        showError("Couldn't send. Verification widget pending configuration.");
+        return;
+      }
+
+      const name = fieldValue('contact-name').trim();
+      const email = fieldValue('contact-email').trim();
+      const topic = fieldValue('contact-topic').trim();
+      const message = fieldValue('contact-message').trim();
+      const token = turnstileToken();
+
+      if (!name || !email || !topic || !message) {
+        showError("Couldn't send. Fill in every field and try again.");
+        return;
+      }
+      if (!token) {
+        showError('Complete the verification widget, then try again.');
+        return;
+      }
+
+      if (submit) submit.disabled = true;
+      showStatus('Sending…');
+
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            topic,
+            message,
+            turnstileToken: token,
+          }),
+        });
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok || payload?.ok !== true) {
+          throw new Error(
+            payload?.error || "Couldn't send. Try again, or email support@latewatchdefense.com.",
+          );
+        }
+        showStatus('Sent. If a reply is needed, it will come by email.');
+        form.reset();
+      } catch (error) {
+        showError(
+          error instanceof Error
+            ? error.message
+            : "Couldn't send. Try again, or email support@latewatchdefense.com.",
+        );
+      } finally {
+        if (submit) submit.disabled = false;
+        resetTurnstile();
+      }
+    });
+  </script>
 </Base>

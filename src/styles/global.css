@@ -2071,7 +2071,9 @@ a:hover {
   text-transform: uppercase;
 }
 
-.check-field input {
+.check-field input,
+.check-field select,
+.check-field textarea {
   min-height: 48px;
   width: 100%;
   padding: 0.65rem 0.8rem;
@@ -2084,6 +2086,16 @@ a:hover {
   font-size: 1rem;
   letter-spacing: 0;
   text-transform: none;
+}
+
+.check-field textarea {
+  min-height: 10rem;
+  border-radius: 16px;
+  resize: vertical;
+}
+
+.contact-privacy p + p {
+  margin-top: 0.55rem;
 }
 
 .check-turnstile {

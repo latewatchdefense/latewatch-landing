@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import { handleIntelRequest } from './src/lib/intel-feed.js';
 import { handleCheckRequest } from './src/lib/domain-check.js';
+import { handleContactRequest } from './src/lib/contact.js';
 
 function readRequestBody(req) {
   return new Promise((resolve, reject) => {
@@ -14,7 +15,7 @@ function readRequestBody(req) {
 function intelApiPlugin() {
   async function serveApi(req, res, next) {
     const path = req.url?.split('?')[0] ?? '';
-    if (path !== '/api/intel.json' && path !== '/api/check') {
+    if (path !== '/api/intel.json' && path !== '/api/check' && path !== '/api/contact') {
       next();
       return;
     }
@@ -42,7 +43,9 @@ function intelApiPlugin() {
       const response =
         path === '/api/check'
           ? await handleCheckRequest(request, env)
-          : await handleIntelRequest(request);
+          : path === '/api/contact'
+            ? await handleContactRequest(request, env)
+            : await handleIntelRequest(request);
       res.statusCode = response.status;
       response.headers.forEach((value, key) => {
         res.setHeader(key, value);

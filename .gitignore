@@ -1,5 +1,7 @@
 node_modules/
 dist/
 dist-cron/
+dist-contact-mail/
 .astro/
+.wrangler/
 .DS_Store

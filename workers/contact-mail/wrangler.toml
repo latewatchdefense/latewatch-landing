@@ -1,0 +1,23 @@
+name = "latewatch-contact-mail"
+main = "index.js"
+compatibility_date = "2026-12-24"
+workers_dev = false
+preview_urls = false
+
+# No routes and no workers.dev hostname. Pages reaches this Worker only
+# through the CONTACT_MAIL service binding.
+
+[[send_email]]
+name = "EMAIL"
+destination_address = "latewatchdefense@gmail.com"
+allowed_sender_addresses = [ "contact@latewatchdefense.com" ]
+
+[[ratelimits]]
+name = "CONTACT_RATE_LIMITER"
+# Placeholder. Replace with an unused integer namespace id on the account.
+# Do not commit a real namespace id.
+namespace_id = "REPLACE_WITH_RATE_LIMIT_NAMESPACE_ID"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60
