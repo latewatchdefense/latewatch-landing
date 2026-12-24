@@ -16,6 +16,14 @@ const domainCheckSource = readFileSync(join(root, 'src/lib/domain-check.js'), 'u
   /^export /gm,
   '',
 );
+function stripModuleSyntax(source) {
+  return source.replace(/^import[\s\S]*?from\s+['"][^'"]+['"];?\n/gm, '').replace(/^export /gm, '');
+}
+
+const contactDeliverySource = stripModuleSyntax(
+  readFileSync(join(root, 'src/lib/contact-delivery.js'), 'utf8'),
+);
+const contactSource = stripModuleSyntax(readFileSync(join(root, 'src/lib/contact.js'), 'utf8'));
 const aasaSource = readFileSync(
   join(root, 'public/.well-known/apple-app-site-association'),
   'utf8',
@@ -58,6 +66,7 @@ const routes = {
     '/dl/*',
     '/api/intel.json',
     '/api/check',
+    '/api/contact',
     '/.well-known/apple-app-site-association',
     '/app/*',
   ],
@@ -65,10 +74,14 @@ const routes = {
 };
 writeFileSync(join(dist, '_routes.json'), `${JSON.stringify(routes)}\n`);
 
-const worker = `// Generated from src/data/cram-sheets.json, src/lib/intel-feed.js, and src/lib/domain-check.js by scripts/build-worker.mjs. Do not edit by hand.
+const worker = `// Generated from src/data/cram-sheets.json, src/lib/intel-feed.js, src/lib/domain-check.js, src/lib/contact.js, and src/lib/contact-delivery.js by scripts/build-worker.mjs. Do not edit by hand.
 ${intelSource}
 
 ${domainCheckSource}
+
+${contactDeliverySource}
+
+${contactSource}
 
 const ALLOWLIST = ${JSON.stringify(allowlist, null, 2)};
 
@@ -216,6 +229,10 @@ export default {
       return withSecurityHeaders(await handleCheckRequest(request, env));
     }
 
+    if (path === "/api/contact") {
+      return withSecurityHeaders(await handleContactRequest(request, env));
+    }
+
     const appFallback = appStoreFallback(path);
     if (appFallback) {
       return appFallback;
@@ -283,5 +300,5 @@ export default {
 
 writeFileSync(join(dist, '_worker.js'), worker);
 console.log(
-  `Wrote dist/_worker.js with ${Object.keys(allowlist).length} cram sheet slug(s), /api/intel.json, /api/check, apple-app-site-association, and /app/* fallbacks.`,
+  `Wrote dist/_worker.js with ${Object.keys(allowlist).length} cram sheet slug(s), /api/intel.json, /api/check, /api/contact, apple-app-site-association, and /app/* fallbacks.`,
 );

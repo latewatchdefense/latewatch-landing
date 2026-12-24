@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && node scripts/build-worker.mjs",
-    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview"
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
+    "test": "node --test tests/*.test.js",
+    "build:contact-mail": "node scripts/build-contact-mail-worker.mjs"
   },
   "dependencies": {
     "@fontsource/anton": "^5.3.1",
