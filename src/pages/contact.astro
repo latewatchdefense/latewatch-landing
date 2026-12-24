@@ -28,7 +28,7 @@ const widgetReady = siteKey.length > 0;
         <p class="section-lede">
           Write to Late Watch Defense™ about app support, sponsorships or business, video ideas, or
           anything else. If the form cannot send, email
-          <a href="mailto:latewatchdefense@gmail.com">latewatchdefense@gmail.com</a>.
+          <a href="mailto:support@latewatchdefense.com">support@latewatchdefense.com</a>.
         </p>
       </header>
 
@@ -112,7 +112,7 @@ const widgetReady = siteKey.length > 0;
           Cloudflare Turnstile processes a verification token and related browser signals to reduce
           spam. Rate limiting uses your IP address to cap how often the form can be sent. Messages
           go to our email inbox at
-          <a href="mailto:latewatchdefense@gmail.com">latewatchdefense@gmail.com</a>
+          <a href="mailto:support@latewatchdefense.com">support@latewatchdefense.com</a>
           and are not stored on this site.
         </p>
       </aside>
@@ -208,7 +208,7 @@ const widgetReady = siteKey.length > 0;
         const payload = await response.json().catch(() => ({}));
         if (!response.ok || payload?.ok !== true) {
           throw new Error(
-            payload?.error || "Couldn't send. Try again, or email latewatchdefense@gmail.com.",
+            payload?.error || "Couldn't send. Try again, or email support@latewatchdefense.com.",
           );
         }
         showStatus('Sent. We will reply by email.');
@@ -217,7 +217,7 @@ const widgetReady = siteKey.length > 0;
         showError(
           error instanceof Error
             ? error.message
-            : "Couldn't send. Try again, or email latewatchdefense@gmail.com.",
+            : "Couldn't send. Try again, or email support@latewatchdefense.com.",
         );
       } finally {
         if (submit) submit.disabled = false;

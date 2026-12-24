@@ -271,6 +271,8 @@ describe('POST /api/contact', () => {
     assert.equal(response.status, 503);
     const payload = await response.json();
     assert.match(payload.error, /Couldn't send/);
+    assert.match(payload.error, /support@latewatchdefense\.com/);
+    assert.doesNotMatch(payload.error, /latewatchdefense@gmail\.com/);
   });
 
   it('returns couldn\'t-send when send fails', async () => {

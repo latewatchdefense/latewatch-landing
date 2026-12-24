@@ -33,7 +33,7 @@ const CONTACT_JSON_HEADERS = {
   'Cache-Control': 'no-store',
 };
 
-const CONTACT_SEND_ERROR = "Couldn't send. Try again, or email latewatchdefense@gmail.com.";
+const CONTACT_SEND_ERROR = "Couldn't send. Try again, or email support@latewatchdefense.com.";
 const CONTACT_VERIFY_ERROR = 'Verification failed. Refresh the widget and try again.';
 const CONTACT_RATE_ERROR = "Couldn't send. Too many messages from this network. Try again later.";
 
