@@ -23,9 +23,11 @@ The home route is `index`. Copy is the recommended landing draft: hero, about, c
 
 ## Cram sheets
 
-`/cram-sheets` lists the free PBQ PDF downloads. The list lives in `src/data/cram-sheets.json`.
+`/cram-sheets` lists the free CompTIA Security+ PBQ and CompTIA CySA+ PDF downloads. The list lives in `src/data/cram-sheets.json`. Sheets tagged with a `SY0-` exam appear under CompTIA Security+ PBQ cram sheets. Sheets tagged `CS0-004` appear under CompTIA CySA+ cram sheets.
 
-To add PBQ-05 or any later sheet, append one object to that file (`slug`, `code`, `title`, `episodeTitle`, `exams`, `pages`, `summary`, `pdfFileId`, `folderUrl`, and an optional `preview` filename). Both the page and the download allowlist read that file, so one entry updates `/cram-sheets` and `dist/_worker.js` on the next build. A `preview` value such as `pbq-05-preview.png` points at a page-1 image in `src/assets/cram-sheets/`. If it is omitted, the card still renders.
+Each sheet needs `slug`, `code`, `title`, `exams`, `pages`, `summary`, and `pdfFileId`. Security+ PBQ sheets also keep `episodeTitle`. `folderUrl` and `preview` are optional: omit `folderUrl` to hide the Drive folder link, and omit `preview` to show the sheet code in the card. A `preview` value such as `cysa-01-preview.png` points at a page-1 image in `src/assets/cram-sheets/`. Existing previews are 1275×1650 PNG. Both the page and the download allowlist read that file, so one complete entry updates `/cram-sheets` and `dist/_worker.js` on the next build. `npm run build` fails and names the slug and field if `pages`, `summary`, or `pdfFileId` is missing, so an unfinished sheet cannot ship.
+
+To add PBQ-05 or a later CySA+ sheet, append one complete object to that file.
 
 `/intel` lists CISA KEV entries with FIRST EPSS scores, CISA and UK NCSC advisories, and vetted security headlines. The page reads `/api/intel.json`.
 

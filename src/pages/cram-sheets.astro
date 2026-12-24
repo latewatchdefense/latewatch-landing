@@ -4,11 +4,29 @@ import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
 import heroCram from '../assets/brand/hero-cram-sheets-2400x640.webp';
 import studyPackCover from '../assets/study-pack-cover.jpg';
-import sheets from '../data/cram-sheets.json';
+import rawSheets from '../data/cram-sheets.json';
+import {
+  assertCompleteCramSheets,
+  formatExamList,
+  isCysaSheet,
+  isSecurityPlusSheet,
+} from '../lib/cram-sheets.js';
 
-const title = 'Free CompTIA Security+ PBQ Cram Sheets — Late Watch Defense™';
+type CramSheet = {
+  slug: string;
+  code: string;
+  title: string;
+  exams: string[];
+  pages: number;
+  summary: string;
+  pdfFileId: string;
+  folderUrl?: string | null;
+  preview?: string | null;
+};
+
+const title = 'Free CompTIA Security+ & CompTIA CySA+ Cram Sheets — Late Watch Defense™';
 const description =
-  'Free CompTIA Security+ PBQ Cram Sheets from Late Watch Defense™. One-click PDF downloads for every PBQ episode — no signup, no checkout, no paywall.';
+  'Free CompTIA Security+ PBQ and CompTIA CySA+ cram sheets from Late Watch Defense™. One-click PDF downloads with no signup, no checkout, and no paywall.';
 const studyPackUrl = 'https://www.amazon.com/dp/B0HTVVTWS1';
 
 const previewModules = import.meta.glob<{ default: ImageMetadata }>(
@@ -20,20 +38,24 @@ function pageLabel(pages: number) {
   return pages === 1 ? '1 page' : `${pages} pages`;
 }
 
-function findPreview(file: string | undefined) {
+function findPreview(file: string | null | undefined) {
   if (!file) return undefined;
   const match = Object.entries(previewModules).find(([path]) => path.endsWith(`/${file}`));
   return match?.[1].default;
 }
 
+const sheets = assertCompleteCramSheets(rawSheets) as CramSheet[];
+const securitySheets = sheets.filter(isSecurityPlusSheet);
+const cysaSheets = sheets.filter(isCysaSheet);
 const exams = [...new Set(sheets.flatMap((sheet) => sheet.exams))];
 const pageTotal = sheets.reduce((sum, sheet) => sum + sheet.pages, 0);
 const telemetry = [
   sheets.length === 1 ? '1 Free PDF' : `${sheets.length} Free PDFs`,
   pageTotal === 1 ? '1 Printable Page' : `${pageTotal} Printable Pages`,
-  exams.join(' & '),
+  formatExamList(exams),
   'Zero Signup',
 ];
+const accents = ['sky', 'violet', 'emerald', 'sunset'];
 
 const highlights = [
   'All 5 SY0-801 domains',
@@ -56,7 +78,7 @@ const highlights = [
       loading="eager"
     />
     <div class="wrap">
-      <h1 id="cram-heading">Free CompTIA Security+ <span>PBQ Cram Sheets</span></h1>
+      <h1 id="cram-heading">Free CompTIA Security+ &amp; CompTIA CySA+ <span>Cram Sheets</span></h1>
       <p class="cs-lede">{description}</p>
       <ul class="cs-telemetry" aria-label={telemetry.join(' · ')}>
         {telemetry.map((item) => <li>{item}</li>)}
@@ -64,15 +86,15 @@ const highlights = [
     </div>
   </section>
 
-  <section class="cs-library" aria-labelledby="sheets-heading">
+  <section class="cs-library" aria-labelledby="security-sheets-heading">
     <div class="wrap">
-      <h2 id="sheets-heading">Cram sheets</h2>
+      <h2 id="security-sheets-heading">CompTIA Security+ PBQ cram sheets</h2>
       <ol class="cs-grid">
         {
-          sheets.map((sheet, index) => {
+          securitySheets.map((sheet, index) => {
             const preview = findPreview(sheet.preview);
             const number = String(index + 1).padStart(2, '0');
-            const accent = ['sky', 'violet', 'emerald', 'sunset'][index] ?? 'sky';
+            const accent = accents[index] ?? 'sky';
             return (
               <li class={`cs-card cs-card-${accent}`}>
                 <div class="cs-tray">
@@ -126,10 +148,93 @@ const highlights = [
                       </svg>
                       Download PDF<span class="visually-hidden"> {sheet.code}</span>
                     </a>
-                    <a class="cs-folder" href={sheet.folderUrl} target="_blank" rel="noopener noreferrer">
-                      Open Drive folder
-                      <span class="visually-hidden"> for {sheet.code} (opens in a new tab)</span>
+                    {sheet.folderUrl ? (
+                      <a class="cs-folder" href={sheet.folderUrl} target="_blank" rel="noopener noreferrer">
+                        Open Drive folder
+                        <span class="visually-hidden"> for {sheet.code} (opens in a new tab)</span>
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
+              </li>
+            );
+          })
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="cs-library" aria-labelledby="cysa-sheets-heading">
+    <div class="wrap">
+      <h2 id="cysa-sheets-heading">CompTIA CySA+ cram sheets</h2>
+      <p class="cs-section-lede">
+        One sheet for each CS0-004 exam domain. Each percentage is that domain's share of the exam.
+      </p>
+      <ol class="cs-grid">
+        {
+          cysaSheets.map((sheet, index) => {
+            const preview = findPreview(sheet.preview);
+            const number = String(index + 1).padStart(2, '0');
+            const accent = accents[index] ?? 'sky';
+            return (
+              <li class={`cs-card cs-card-${accent}`}>
+                <div class="cs-tray">
+                <div class="cs-sheet">
+                  {preview ? (
+                    <Picture
+                      src={preview}
+                      formats={['avif', 'webp']}
+                      fallbackFormat="jpg"
+                      widths={[480]}
+                      sizes="(min-width: 900px) 32rem, calc(100vw - 3rem)"
+                      alt={`Page 1 of the ${sheet.code} cram sheet`}
+                      quality={62}
+                      loading="lazy"
+                      decoding="async"
+                      fetchpriority="low"
+                    />
+                  ) : (
+                    <p class="cs-sheet-fallback">{sheet.code}</p>
+                  )}
+                </div>
+                </div>
+                <div class="cs-card-body">
+                  <div class="cs-card-top">
+                    <p class="cs-id">
+                      <span class="cs-num">{number}</span>
+                      <span aria-hidden="true"> · </span>
+                      {sheet.code}
+                    </p>
+                    <p class="cs-pages">{pageLabel(sheet.pages)}</p>
+                  </div>
+                  <ul class="cs-exams" aria-label={`Exams for ${sheet.code}`}>
+                    {sheet.exams.map((exam) => (
+                      <li>{exam}</li>
+                    ))}
+                  </ul>
+                  <div class="cs-copy">
+                    <h3>{sheet.title}</h3>
+                    <p>{sheet.summary}</p>
+                  </div>
+                  <div class="cs-actions">
+                    <a class="button cs-download" href={`/dl/${encodeURIComponent(sheet.slug)}`}>
+                      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                        <path
+                          d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19h14"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"></path>
+                      </svg>
+                      Download PDF<span class="visually-hidden"> {sheet.code}</span>
                     </a>
+                    {sheet.folderUrl ? (
+                      <a class="cs-folder" href={sheet.folderUrl} target="_blank" rel="noopener noreferrer">
+                        Open Drive folder
+                        <span class="visually-hidden"> for {sheet.code} (opens in a new tab)</span>
+                      </a>
+                    ) : null}
                   </div>
                 </div>
               </li>
@@ -179,8 +284,7 @@ const highlights = [
     <div class="wrap">
       <h2 id="notices-heading">Notices</h2>
       <p>
-        Independent study resource — not affiliated with or endorsed by CompTIA. Security+ is a
-        trademark of CompTIA.
+        Independent study resource — not affiliated with or endorsed by CompTIA. CompTIA Security+ and CompTIA CySA+ are trademarks of CompTIA.
       </p>
       <p>
         PDF Notice: © 2026 Late Watch Defense™. For personal, non-commercial use only. Not for
@@ -294,6 +398,13 @@ const highlights = [
 
   .cs-library h2 {
     margin-bottom: 0.7rem;
+  }
+
+  .cs-section-lede {
+    max-width: 40rem;
+    margin: 0 0 0.9rem;
+    font-size: 1.0625rem;
+    line-height: 1.55;
   }
 
   .cs-grid {

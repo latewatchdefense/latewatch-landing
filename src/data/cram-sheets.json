@@ -46,5 +46,49 @@
     "pdfFileId": "14LsZrTpsMXPOBgpcUYy__EyTbK1tLEz8",
     "folderUrl": "https://drive.google.com/drive/folders/1bDDVvwUnWA1P-Bv__HqWzZmdCchEe-ZC?usp=sharing",
     "preview": "pbq-04-preview.png"
+  },
+  {
+    "slug": "cysa-01",
+    "code": "CYSA-01",
+    "title": "Domain 1: Security Operations (34%)",
+    "exams": ["CS0-004"],
+    "pages": 2,
+    "summary": "Covers architecture, logging, indicators of malicious activity, key event IDs and tools, threat intelligence and hunting, efficiency, and AI, with memory hooks.",
+    "pdfFileId": "1NdE9XMGc_r3sbJRvTH7wD8mSSurJkJLx",
+    "folderUrl": "https://drive.google.com/drive/folders/158vc6u8dVQqhxbAoB4TKnp4_8c-sd0tu?usp=sharing",
+    "preview": "cysa-01-preview.png"
+  },
+  {
+    "slug": "cysa-02",
+    "code": "CYSA-02",
+    "title": "Domain 2: Vulnerability Management (26%)",
+    "exams": ["CS0-004"],
+    "pages": 2,
+    "summary": "Covers scanning methods, tool families, prioritizing and mitigating findings, CVSS v3.1 and v4.0, how CVSS, EPSS, and KEV differ, and controls and risk.",
+    "pdfFileId": "19JWTP7K7laCv6GnHKVoerV2-vD9rcDL4",
+    "folderUrl": "https://drive.google.com/drive/folders/158vc6u8dVQqhxbAoB4TKnp4_8c-sd0tu?usp=sharing",
+    "preview": "cysa-02-preview.png"
+  },
+  {
+    "slug": "cysa-03",
+    "code": "CYSA-03",
+    "title": "Domain 3: Incident Response and Management (24%)",
+    "exams": ["CS0-004"],
+    "pages": 1,
+    "summary": "Covers the kill chain, Diamond Model, and ATT&CK, the 7-phase response process, NIST SP 800-61 Rev. 2 and Rev. 3, response techniques, and order of volatility.",
+    "pdfFileId": "10abQVwjTMWBEM5TPtMpc7NaX4LCFY_du",
+    "folderUrl": "https://drive.google.com/drive/folders/158vc6u8dVQqhxbAoB4TKnp4_8c-sd0tu?usp=sharing",
+    "preview": "cysa-03-preview.png"
+  },
+  {
+    "slug": "cysa-04",
+    "code": "CYSA-04",
+    "title": "Domain 4: Reporting and Communication (16%)",
+    "exams": ["CS0-004"],
+    "pages": 1,
+    "summary": "Covers vulnerability reporting, the 7 inhibitors to remediation, incident reporting and handover, SOC metrics, and notification deadlines as of December 2026.",
+    "pdfFileId": "1RnHXs4U5D-kMtYkv4kDlwVuq8ArHdrUu",
+    "folderUrl": "https://drive.google.com/drive/folders/158vc6u8dVQqhxbAoB4TKnp4_8c-sd0tu?usp=sharing",
+    "preview": "cysa-04-preview.png"
   }
 ]
