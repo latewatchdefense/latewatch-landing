@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 const title = 'Contact — Late Watch Defense™';
 const description =
   'Write to Late Watch Defense™ about app support, sponsorships or business, video ideas, or anything else.';
+const xProfile = 'https://x.com/latewatchdef';
 const siteKey = String(import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '').trim();
 const widgetReady = siteKey.length > 0;
 ---
@@ -29,6 +30,11 @@ const widgetReady = siteKey.length > 0;
           Write to Late Watch Defense™ about app support, sponsorships or business, video ideas, or
           anything else. If the form cannot send, email
           <a href="mailto:support@latewatchdefense.com">support@latewatchdefense.com</a>.
+        </p>
+        <p>
+          <a href={xProfile} rel="noopener noreferrer" target="_blank">
+            X @latewatchdef<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
         </p>
       </header>
 
