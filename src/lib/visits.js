@@ -7,7 +7,7 @@ const LIVE_HOSTS = new Set(['latewatchdefense.com', 'www.latewatchdefense.com'])
 const VISIT_NO_STORE = {
   'Cache-Control': 'no-store',
 };
-const VISITS_JSON_CACHE = 'public, max-age=60';
+const VISITS_JSON_CACHE = 'public, max-age=10';
 
 function jsonHeaders(cacheControl) {
   return {
@@ -67,21 +67,33 @@ function unavailableVisits() {
   });
 }
 
-function sortCountries(rows) {
-  const known = [];
-  let unknown = null;
-  for (const row of rows) {
-    const code = String(row.country || row.code || 'XX').toUpperCase();
-    const total = Number(row.total) || 0;
-    if (code === 'XX') {
-      unknown = { code: 'XX', total: (unknown ? unknown.total : 0) + total };
-    } else {
-      known.push({ code, total });
-    }
+function countrySortName(code) {
+  if (code === 'XX') return 'Unknown';
+  try {
+    return new Intl.DisplayNames(['en'], { type: 'region' }).of(code) || code;
+  } catch {
+    return code;
   }
-  known.sort((a, b) => b.total - a.total || a.code.localeCompare(b.code));
-  if (unknown) known.push(unknown);
-  return known.slice(0, 10);
+}
+
+function sortCountries(rows) {
+  const merged = new Map();
+  for (const row of rows) {
+    const raw = String(row.country || row.code || 'XX').toUpperCase();
+    const code = /^[A-Z]{2}$/.test(raw) && raw !== 'T1' ? raw : 'XX';
+    const total = Number(row.total) || 0;
+    if (total < 1) continue;
+    merged.set(code, (merged.get(code) || 0) + total);
+  }
+  return [...merged.entries()]
+    .map(([code, total]) => ({ code, total }))
+    .sort(
+      (a, b) =>
+        b.total - a.total ||
+        countrySortName(a.code).localeCompare(countrySortName(b.code), 'en') ||
+        a.code.localeCompare(b.code),
+    )
+    .slice(0, 260);
 }
 
 async function recordVisit(env, site, country) {

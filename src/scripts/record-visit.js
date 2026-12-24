@@ -22,7 +22,13 @@ function recordVisit() {
       method: 'POST',
       keepalive: true,
       credentials: 'omit',
-    }).catch(() => {});
+    })
+      .then((response) => {
+        if (response && response.ok) {
+          window.dispatchEvent(new Event('latewatch:visit-recorded'));
+        }
+      })
+      .catch(() => {});
   } catch {
     // Counting must never block or break the page.
   }
