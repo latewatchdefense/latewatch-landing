@@ -19,6 +19,7 @@ const domainCheckSource = readFileSync(join(root, 'src/lib/domain-check.js'), 'u
   /^export /gm,
   '',
 );
+const visitsSource = readFileSync(join(root, 'src/lib/visits.js'), 'utf8').replace(/^export /gm, '');
 const aasaSource = readFileSync(
   join(root, 'public/.well-known/apple-app-site-association'),
   'utf8',
@@ -44,6 +45,8 @@ const routes = {
     '/dl/*',
     '/api/intel.json',
     '/api/check',
+    '/api/visit',
+    '/api/visits.json',
     '/.well-known/apple-app-site-association',
     '/app/*',
   ],
@@ -51,10 +54,12 @@ const routes = {
 };
 writeFileSync(join(dist, '_routes.json'), `${JSON.stringify(routes)}\n`);
 
-const worker = `// Generated from src/data/cram-sheets.json, src/lib/intel-feed.js, and src/lib/domain-check.js by scripts/build-worker.mjs. Do not edit by hand.
+const worker = `// Generated from src/data/cram-sheets.json, src/lib/intel-feed.js, src/lib/domain-check.js, and src/lib/visits.js by scripts/build-worker.mjs. Do not edit by hand.
 ${intelSource}
 
 ${domainCheckSource}
+
+${visitsSource}
 
 const ALLOWLIST = ${JSON.stringify(allowlist, null, 2)};
 
@@ -202,6 +207,14 @@ export default {
       return withSecurityHeaders(await handleCheckRequest(request, env));
     }
 
+    if (path === "/api/visit") {
+      return withSecurityHeaders(await handleVisitRequest(request, env));
+    }
+
+    if (path === "/api/visits.json") {
+      return withSecurityHeaders(await handleVisitsJsonRequest(request, env));
+    }
+
     const appFallback = appStoreFallback(path);
     if (appFallback) {
       return appFallback;
@@ -269,5 +282,5 @@ export default {
 
 writeFileSync(join(dist, '_worker.js'), worker);
 console.log(
-  `Wrote dist/_worker.js with ${Object.keys(allowlist).length} cram sheet slug(s), /api/intel.json, /api/check, apple-app-site-association, and /app/* fallbacks.`,
+  `Wrote dist/_worker.js with ${Object.keys(allowlist).length} cram sheet slug(s), /api/intel.json, /api/check, /api/visit, /api/visits.json, apple-app-site-association, and /app/* fallbacks.`,
 );
