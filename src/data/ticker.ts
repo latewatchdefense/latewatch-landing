@@ -34,7 +34,7 @@ export const tickerItems: TickerItem[] = [
   },
   {
     status: 'RESOURCES',
-    text: 'CompTIA Security+ cram sheets available now',
+    text: 'CompTIA Security+ and CompTIA CySA+ cram sheets available now',
     href: '/cram-sheets/',
   },
   {

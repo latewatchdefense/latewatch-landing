@@ -1,7 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import heroHome from '../assets/brand/hero-home-2400x900.webp';
-import sheets from '../data/cram-sheets.json';
+import rawSheets from '../data/cram-sheets.json';
+import { assertCompleteCramSheets } from '../lib/cram-sheets.js';
+
+const sheets = assertCompleteCramSheets(rawSheets);
 
 const title = 'Late Watch Defense™';
 const description =
@@ -182,8 +185,8 @@ const overview = [
                 <path d="M34 31.2v3.1l2 1.2" fill="none" stroke="#F7F9FF" stroke-width="1.6" stroke-linecap="round"></path>
               </svg>
             </div>
-            <p class="sheet-eyebrow">Free download · PBQ series</p>
-            <h3 class="sheet-title">CompTIA Security+ Cram Sheets</h3>
+            <p class="sheet-eyebrow">Free downloads · PDF</p>
+            <h3 class="sheet-title">CompTIA Security+ &amp; CompTIA CySA+ Cram Sheets</h3>
             <ul class="sheet-list">
               {
                 sheets.map((sheet) => (
@@ -199,10 +202,10 @@ const overview = [
         </a>
         <div class="resource-copy">
           <p class="section-lede">
-            Printable CompTIA Security+ PBQ cram sheets from the Late Watch Defense™ briefings. No
+            Printable CompTIA Security+ PBQ and CompTIA CySA+ cram sheets from Late Watch Defense™. No
             signup, no checkout, no paywall.
           </p>
-          <a class="button" href="/cram-sheets/">Free CompTIA Security+ Cram Sheets</a>
+          <a class="button" href="/cram-sheets/">Free CompTIA Cram Sheets</a>
           <a
             class="resource-card"
             href={checklist}

@@ -5,9 +5,12 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { assertCompleteCramSheets } from '../src/lib/cram-sheets.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const sheets = JSON.parse(readFileSync(join(root, 'src/data/cram-sheets.json'), 'utf8'));
+const sheets = assertCompleteCramSheets(
+  JSON.parse(readFileSync(join(root, 'src/data/cram-sheets.json'), 'utf8')),
+);
 const intelSource = readFileSync(join(root, 'src/lib/intel-feed.js'), 'utf8').replace(
   /^export /gm,
   '',
@@ -22,10 +25,6 @@ const aasaSource = readFileSync(
 );
 JSON.parse(aasaSource);
 
-if (!Array.isArray(sheets) || sheets.length === 0) {
-  throw new Error('src/data/cram-sheets.json must be a non-empty array');
-}
-
 const allowlist = {};
 
 for (const sheet of sheets) {
@@ -33,19 +32,6 @@ for (const sheet of sheets) {
     .trim()
     .toLowerCase();
   const fileId = String(sheet.pdfFileId ?? '').trim();
-
-  if (!/^[a-z0-9-]+$/.test(slug)) {
-    throw new Error(`Invalid cram sheet slug: ${sheet.slug}`);
-  }
-
-  if (!/^[A-Za-z0-9_-]+$/.test(fileId)) {
-    throw new Error(`Invalid pdfFileId for ${slug}`);
-  }
-
-  if (allowlist[slug]) {
-    throw new Error(`Duplicate cram sheet slug: ${slug}`);
-  }
-
   allowlist[slug] = `https://drive.google.com/uc?export=download&id=${fileId}`;
 }
 

@@ -46,5 +46,41 @@
     "pdfFileId": "14LsZrTpsMXPOBgpcUYy__EyTbK1tLEz8",
     "folderUrl": "https://drive.google.com/drive/folders/1bDDVvwUnWA1P-Bv__HqWzZmdCchEe-ZC?usp=sharing",
     "preview": "pbq-04-preview.png"
+  },
+  {
+    "slug": "cysa-01",
+    "code": "CYSA-01",
+    "title": "Domain 1: Security Operations (34%)",
+    "exams": ["CS0-004"],
+    "pages": null,
+    "summary": null,
+    "pdfFileId": null
+  },
+  {
+    "slug": "cysa-02",
+    "code": "CYSA-02",
+    "title": "Domain 2: Vulnerability Management (26%)",
+    "exams": ["CS0-004"],
+    "pages": null,
+    "summary": null,
+    "pdfFileId": null
+  },
+  {
+    "slug": "cysa-03",
+    "code": "CYSA-03",
+    "title": "Domain 3: Incident Response and Management (24%)",
+    "exams": ["CS0-004"],
+    "pages": null,
+    "summary": null,
+    "pdfFileId": null
+  },
+  {
+    "slug": "cysa-04",
+    "code": "CYSA-04",
+    "title": "Domain 4: Reporting and Communication (16%)",
+    "exams": ["CS0-004"],
+    "pages": null,
+    "summary": null,
+    "pdfFileId": null
   }
 ]
