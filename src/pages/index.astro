@@ -52,38 +52,50 @@ const overview = [
           <p class="whats-new-label" id="whats-new-heading">What's New:</p>
           <a class="text-link whats-new-more" href="/apps/">See all apps →</a>
         </div>
-        <ul class="whats-new-list">
-          <li class="whats-new-item">
-            <p class="status-pill status-pill-live"><span>Live on iOS</span></p>
-            <div class="whats-new-copy">
-              <h2>Late Watch Prep: Sec+ &amp; CySA+</h2>
-              <p>CompTIA Security+ exam prep.</p>
+        <div class="whats-new-body">
+          <ul class="whats-new-list">
+            <li class="whats-new-item">
+              <p class="status-pill status-pill-live"><span>Live on iOS</span></p>
+              <div class="whats-new-copy">
+                <h2>Late Watch Prep: Sec+ &amp; CySA+</h2>
+                <p>CompTIA Security+ exam prep.</p>
+              </div>
+              <a class="button whats-new-store" href={prepStore} rel="noopener noreferrer" target="_blank">
+                Apple Store<span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li class="whats-new-item">
+              <p class="status-pill status-pill-live"><span>Live on iOS</span></p>
+              <div class="whats-new-copy">
+                <h2>Late Watch Prep: A+ &amp; Network+</h2>
+                <p>Independent CompTIA A+ and CompTIA Network+ exam preparation.</p>
+              </div>
+              <a class="button whats-new-store" href={aplusStore} rel="noopener noreferrer" target="_blank">
+                Apple Store<span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li class="whats-new-item">
+              <p class="status-pill status-pill-live"><span>Live on iOS</span></p>
+              <div class="whats-new-copy">
+                <h2>Late Watch Intel™</h2>
+                <p>Public threat-intelligence lookup for defenders and homelabs.</p>
+              </div>
+              <a class="button whats-new-store" href={intelStore} rel="noopener noreferrer" target="_blank">
+                Apple Store<span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </li>
+          </ul>
+          <aside class="site-visits" id="site-visits" aria-labelledby="site-visits-label">
+            <p class="site-visits-label" id="site-visits-label">Site visits</p>
+            <p class="site-visits-total" data-visits-total>&nbsp;</p>
+            <div class="site-visits-countries-wrap" data-visits-countries-wrap>
+              <p class="site-visits-countries-label" id="site-visits-countries-label">Top countries</p>
+              <ol class="site-visits-countries" data-visits-countries aria-labelledby="site-visits-countries-label"></ol>
             </div>
-            <a class="button whats-new-store" href={prepStore} rel="noopener noreferrer" target="_blank">
-              Apple Store<span class="visually-hidden"> (opens in a new tab)</span>
-            </a>
-          </li>
-          <li class="whats-new-item">
-            <p class="status-pill status-pill-live"><span>Live on iOS</span></p>
-            <div class="whats-new-copy">
-              <h2>Late Watch Prep: A+ &amp; Network+</h2>
-              <p>Independent CompTIA A+ and CompTIA Network+ exam preparation.</p>
-            </div>
-            <a class="button whats-new-store" href={aplusStore} rel="noopener noreferrer" target="_blank">
-              Apple Store<span class="visually-hidden"> (opens in a new tab)</span>
-            </a>
-          </li>
-          <li class="whats-new-item">
-            <p class="status-pill status-pill-live"><span>Live on iOS</span></p>
-            <div class="whats-new-copy">
-              <h2>Late Watch Intel™</h2>
-              <p>Public threat-intelligence lookup for defenders and homelabs.</p>
-            </div>
-            <a class="button whats-new-store" href={intelStore} rel="noopener noreferrer" target="_blank">
-              Apple Store<span class="visually-hidden"> (opens in a new tab)</span>
-            </a>
-          </li>
-        </ul>
+            <p class="site-visits-status" data-visits-status hidden></p>
+            <p class="site-visits-note">No cookies. This counter doesn't save IP addresses.</p>
+          </aside>
+        </div>
       </div>
     </div>
   </section>
@@ -338,5 +350,8 @@ const overview = [
   }
 
   loadPreview();
+</script>
+<script>
+  import '../scripts/site-visits.js';
 </script>
 </Base>
