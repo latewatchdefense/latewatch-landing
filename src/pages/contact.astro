@@ -109,11 +109,12 @@ const widgetReady = siteKey.length > 0;
         <h2 id="contact-privacy-heading">Privacy note</h2>
         <p>
           This form collects your name, email address, topic, and message so we can read and reply.
-          Cloudflare Turnstile processes a verification token and related browser signals to reduce
-          spam. Rate limiting uses your IP address to cap how often the form can be sent. Messages
-          go to our email inbox at
-          <a href="mailto:support@latewatchdefense.com">support@latewatchdefense.com</a>
-          and are not stored on this site.
+          Cloudflare delivers messages to our Gmail inbox, and they are not stored on this site. We
+          keep them until we delete them; there is no set deletion date. To ask us to delete yours,
+          email <a href="mailto:support@latewatchdefense.com">support@latewatchdefense.com</a>.
+          Cloudflare Turnstile checks for spam using a verification token, browser signals, and your
+          IP address (<a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener noreferrer" target="_blank">Turnstile Privacy Addendum<span class="visually-hidden"> (opens in a new tab)</span></a>).
+          We also use your IP address to limit how often the form can be sent.
         </p>
       </aside>
     </div>
@@ -211,7 +212,7 @@ const widgetReady = siteKey.length > 0;
             payload?.error || "Couldn't send. Try again, or email support@latewatchdefense.com.",
           );
         }
-        showStatus('Sent. We will reply by email.');
+        showStatus('Sent. If a reply is needed, it will come by email.');
         form.reset();
       } catch (error) {
         showError(
