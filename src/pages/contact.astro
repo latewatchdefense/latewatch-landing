@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 const title = 'Contact — Late Watch Defense™';
 const description =
   'Write to Late Watch Defense™ about app support, sponsorships or business, video ideas, or anything else.';
+const xProfile = 'https://x.com/latewatchdef';
 ---
 
 <Base title={title} description={description} canonicalPath="/contact/">
@@ -18,6 +19,11 @@ const description =
         </p>
         <p>
           <a href="mailto:latewatchdefense@gmail.com">latewatchdefense@gmail.com</a>
+        </p>
+        <p>
+          <a href={xProfile} rel="noopener noreferrer" target="_blank">
+            X @latewatchdef<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
         </p>
       </div>
     </div>

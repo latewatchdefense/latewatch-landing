@@ -11,11 +11,12 @@ const subscribe = 'https://www.youtube.com/@latewatchdefense';
 const checklist = 'https://latewatcher1.gumroad.com/l/security-bot-checklist';
 const prepStore = 'https://apps.apple.com/us/app/late-watch-prep/id6849712847';
 const aplusStore = 'https://apps.apple.com/us/app/late-watch-prep-a-network/id6849745193';
+const intelStore = 'https://apps.apple.com/us/app/id6850427176';
 
 const signals = [
   'Weekly security breakdowns',
   'Defense first · no clickbait',
-  '2 iOS apps live · 2 coming soon',
+  '3 iOS apps live · 1 coming soon',
 ];
 
 const overview = [
@@ -23,7 +24,7 @@ const overview = [
     href: '/apps/',
     kicker: 'Apps',
     title: 'Apps for the watch',
-    text: 'Two iOS exam-prep apps are live now, with Scam and Log Check and Late Watch Intel coming soon.',
+    text: 'Late Watch Prep: Sec+ & CySA+, Late Watch Prep: A+ & Network+, and Late Watch Intel™ are live on iOS. Scam and Log Check is coming soon.',
     cta: 'Open Apps',
   },
   {
@@ -55,11 +56,8 @@ const overview = [
           <li class="whats-new-item">
             <p class="status-pill status-pill-live"><span>Live on iOS</span></p>
             <div class="whats-new-copy">
-              <h2>Late Watch Prep</h2>
-              <p>
-                CompTIA Security+ exam prep. The CompTIA Security+ &amp; CompTIA CySA+ update is
-                currently in Apple review.
-              </p>
+              <h2>Late Watch Prep: Sec+ &amp; CySA+</h2>
+              <p>CompTIA Security+ exam prep.</p>
             </div>
             <a class="button whats-new-store" href={prepStore} rel="noopener noreferrer" target="_blank">
               Apple Store<span class="visually-hidden"> (opens in a new tab)</span>
@@ -72,6 +70,16 @@ const overview = [
               <p>Independent CompTIA A+ and CompTIA Network+ exam preparation.</p>
             </div>
             <a class="button whats-new-store" href={aplusStore} rel="noopener noreferrer" target="_blank">
+              Apple Store<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+          <li class="whats-new-item">
+            <p class="status-pill status-pill-live"><span>Live on iOS</span></p>
+            <div class="whats-new-copy">
+              <h2>Late Watch Intel™</h2>
+              <p>Public threat-intelligence lookup for defenders and homelabs.</p>
+            </div>
+            <a class="button whats-new-store" href={intelStore} rel="noopener noreferrer" target="_blank">
               Apple Store<span class="visually-hidden"> (opens in a new tab)</span>
             </a>
           </li>
