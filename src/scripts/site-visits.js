@@ -1,7 +1,6 @@
 const ZERO_TEXT = 'Counting has just started.';
 const UNAVAILABLE_TEXT = "Visit counts aren't available right now.";
-const MAX_COUNTRIES = 5;
-const MIN_COUNTRIES = 3;
+const MAX_COUNTRIES = 4;
 
 function countryLabel(code) {
   if (code === 'XX') return 'Unknown';
@@ -33,45 +32,17 @@ function sortCountries(countries) {
 
 function setStatus(root, message) {
   const total = root.querySelector('[data-visits-total]');
-  const countriesWrap = root.querySelector('[data-visits-countries-wrap]');
+  const list = root.querySelector('[data-visits-countries]');
   const status = root.querySelector('[data-visits-status]');
   if (total) {
     total.hidden = true;
     total.textContent = '';
   }
-  if (countriesWrap) countriesWrap.hidden = true;
+  if (list) list.replaceChildren();
   if (status) {
     status.hidden = false;
     status.textContent = message;
   }
-}
-
-function fitCountries(root) {
-  const list = root.querySelector('[data-visits-countries]');
-  if (!list) return;
-  const items = [...list.children];
-  for (const item of items) item.hidden = false;
-  if (items.length <= MIN_COUNTRIES) return;
-
-  const wide = window.matchMedia('(min-width: 720px)').matches;
-  const cards = document.querySelectorAll('.whats-new-item');
-  const slot = cards[2] || cards[0];
-  if (!wide || !slot) return;
-
-  const previousAlign = root.style.alignSelf;
-  const previousCardAlign = slot.style.alignSelf;
-  root.style.alignSelf = 'start';
-  slot.style.alignSelf = 'start';
-  const limit = slot.getBoundingClientRect().height;
-
-  while (list.querySelectorAll('li:not([hidden])').length > MIN_COUNTRIES) {
-    if (root.getBoundingClientRect().height <= limit + 1) break;
-    const visible = [...list.querySelectorAll('li:not([hidden])')];
-    visible[visible.length - 1].hidden = true;
-  }
-
-  root.style.alignSelf = previousAlign;
-  slot.style.alignSelf = previousCardAlign;
 }
 
 function renderVisits(root, payload) {
@@ -87,10 +58,9 @@ function renderVisits(root, payload) {
   }
 
   const total = root.querySelector('[data-visits-total]');
-  const countriesWrap = root.querySelector('[data-visits-countries-wrap]');
   const list = root.querySelector('[data-visits-countries]');
   const status = root.querySelector('[data-visits-status]');
-  if (!total || !countriesWrap || !list || !status) return;
+  if (!total || !list || !status) return;
 
   status.hidden = true;
   status.textContent = '';
@@ -113,8 +83,6 @@ function renderVisits(root, payload) {
     item.append(name, count);
     list.append(item);
   }
-  countriesWrap.hidden = countries.length === 0;
-  fitCountries(root);
 }
 
 async function loadSiteVisits() {
@@ -134,7 +102,3 @@ async function loadSiteVisits() {
 }
 
 loadSiteVisits();
-window.addEventListener('resize', () => {
-  const root = document.getElementById('site-visits');
-  if (root) fitCountries(root);
-});
