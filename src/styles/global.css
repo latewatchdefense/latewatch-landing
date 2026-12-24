@@ -1870,11 +1870,12 @@ a:hover {
 
   .site-visits {
     position: absolute;
-    top: calc((100% + 36rem - 7.3848rem - 0.15rem + 0.2rem) / 2 - 9.2875rem);
+    top: 100%;
+    right: 1.25rem;
     bottom: auto;
+    left: auto;
     height: 18.575rem;
-    left: calc(100% + 0.85rem);
-    width: min(23rem, calc((100vw - 70rem) / 2 - 2.1rem));
+    width: 22.9rem;
     min-width: 17rem;
     min-height: 18.575rem;
     overflow: hidden;
