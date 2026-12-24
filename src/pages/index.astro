@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import heroHome from '../assets/brand/hero-home-2400x900.webp';
 import rawSheets from '../data/cram-sheets.json';
 import { assertCompleteCramSheets } from '../lib/cram-sheets.js';
 
@@ -106,16 +105,6 @@ const overview = [
   </section>
 
   <section class="hero" aria-labelledby="hero-heading">
-    <img
-      class="hero-backdrop"
-      src={heroHome.src}
-      alt=""
-      width={heroHome.width}
-      height={heroHome.height}
-      decoding="async"
-      fetchpriority="high"
-      loading="eager"
-    />
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero-copy">
