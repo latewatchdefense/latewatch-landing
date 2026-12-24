@@ -202,7 +202,19 @@ a:hover {
 }
 
 .nav-live {
+  position: relative;
   gap: 0.4rem;
+  padding-inline: 0.28rem;
+}
+
+.nav-live::after {
+  content: "";
+  position: absolute;
+  inset: 0.42rem 0;
+  border: 1.5px solid #ff4562;
+  border-radius: 0.35rem;
+  pointer-events: none;
+  opacity: 0.7;
 }
 
 .nav-live-dot {
@@ -211,6 +223,70 @@ a:hover {
   border-radius: 50%;
   background: #ff4562;
   box-shadow: 0 0 0 2px rgba(255, 69, 98, 0.25);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-live::after {
+    animation: live-soc-pulse 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes live-soc-pulse {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: scale(0.97);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.nav-list a.nav-contact {
+  padding-inline: 0.28rem;
+  color: var(--amber);
+  font-weight: 500;
+  text-decoration-color: var(--amber);
+  text-shadow: 0 0 10px rgba(255, 159, 28, 0.4);
+}
+
+.nav-list a.nav-contact:hover {
+  color: var(--amber-hover);
+  text-decoration-color: var(--amber-hover);
+  text-decoration-thickness: 2px;
+  text-shadow: 0 0 12px rgba(255, 179, 58, 0.38);
+}
+
+.nav-list a.nav-contact[aria-current='page'] {
+  color: var(--amber-hover);
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--amber-hover);
+}
+
+.nav-list a.nav-contact:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  .nav-list a.nav-contact,
+  .nav-list a.nav-contact:hover,
+  .nav-list a.nav-contact[aria-current='page'] {
+    color: LinkText;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-shadow: none;
+    outline: 2px solid LinkText;
+    outline-offset: 2px;
+  }
+
+  .nav-list a.nav-contact:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
+  }
 }
 
 .site-header nav {

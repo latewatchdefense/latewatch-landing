@@ -673,7 +673,10 @@ function renderMeta() {
   const pill = document.getElementById('live-pill');
   const label = document.getElementById('live-pill-label');
   const pause = document.getElementById('spot-pause');
-  if (pill) pill.classList.toggle('is-paused', state.paused);
+  if (pill) {
+    pill.classList.toggle('is-paused', state.paused);
+    pill.classList.toggle('is-live', !state.paused && state.source === 'live');
+  }
   if (label) {
     label.textContent = state.paused ? 'PAUSED' : state.source === 'live' ? 'LIVE' : 'SNAPSHOT';
   }
