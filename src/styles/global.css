@@ -1854,6 +1854,7 @@ a:hover {
 @media (min-width: 1760px) {
   .home-watch-strip {
     position: relative;
+    z-index: 2;
     overflow: visible;
   }
 
@@ -1869,13 +1870,13 @@ a:hover {
 
   .site-visits {
     position: absolute;
-    top: -7.4rem;
-    bottom: 0.15rem;
+    top: 0.75rem;
+    bottom: auto;
+    height: 18.575rem;
     left: calc(100% + 0.85rem);
     width: min(23rem, calc((100vw - 70rem) / 2 - 2.1rem));
     min-width: 17rem;
-    height: auto;
-    min-height: 0;
+    min-height: 18.575rem;
     overflow: hidden;
     z-index: 1;
     align-content: stretch;
