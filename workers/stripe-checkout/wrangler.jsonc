@@ -24,7 +24,7 @@
     {
       "binding": "DB",
       "database_name": "latewatch-stripe-orders",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "2313f79f-6670-44e5-95f0-699a2d0108b7",
       "migrations_dir": "migrations"
     }
   ]
