@@ -24,9 +24,11 @@ const description =
         <h2 id="on-device">What stays on your device</h2>
         <p>
           Study progress, exam choice, flashcard marks, mock results, and the disclaimer
-          acknowledgement are stored locally on your device. Late Watch Prep: Sec+ &amp; CySA+ does not require an
+          acknowledgement are stored locally on your device. Free study features stay fully
+          offline and on-device. Late Watch Prep: Sec+ &amp; CySA+ does not require an
           account, does not operate a login server, and does not sell personal information.
-          Uninstalling the app removes the data stored on your device.
+          Uninstalling the app removes the data stored on your device, including any paid
+          question packs that were downloaded to it.
         </p>
       </section>
 
@@ -49,12 +51,32 @@ const description =
         </p>
       </section>
 
+      <section aria-labelledby="paid-packs">
+        <h2 id="paid-packs">Paid question packs</h2>
+        <p>
+          When a subscriber unlocks paid question packs, Late Watch Prep: Sec+ &amp; CySA+ sends its
+          Apple App Store or Google Play subscription proof (a signed transaction or purchase token)
+          to packs.latewatchdefense.com, operated by Late Watch Defense™ on Cloudflare Workers,
+          solely to verify active subscription status and download paid question packs to the device.
+        </p>
+        <p>
+          No personal account, name, email, or profile is required or created. The verification
+          server does not store personal data, subscription proofs, or invocation logs or traces.
+          Rate-limiting is applied at the edge to prevent abuse without building user profiles.
+        </p>
+        <p>
+          Once verified, paid question packs are delivered to the device and stored locally so
+          study progress stays on-device. Free study features stay fully offline and on-device.
+        </p>
+      </section>
+
       <section aria-labelledby="not-collected">
         <h2 id="not-collected">What we do not collect</h2>
         <p>
-          Late Watch Prep: Sec+ &amp; CySA+ does not collect personal information from you. It does not include
-          third-party advertising, analytics, or tracking SDKs. It does not request access to your
-          contacts, photos, location, or microphone.
+          Late Watch Prep: Sec+ &amp; CySA+ does not collect a name, email, or personal profile from you.
+          It does not include third-party advertising, analytics, or tracking SDKs. It does not
+          request access to your contacts, photos, location, or microphone. Aside from the paid-pack
+          verification described above, the app does not send data to Late Watch Defense™.
         </p>
       </section>
 
