@@ -1,0 +1,139 @@
+# Late Watch Defense™ Android App Storefront — deployment checklist
+
+This checklist is for `apps.latewatchdefense.com`. Complete each step **only after owner approval**. This repository change does **not** provision live Cloudflare, Stripe, DNS, or R2 resources.
+
+Existing `latewatchdefense.com` site files stay untouched. All storefront code lives in `apps-storefront/`.
+
+## Cost note (read first)
+
+Cloudflare R2 includes a free tier of **10 GB-month of Standard storage per month**, plus 1 million Class A operations and 10 million Class B operations. **R2 egress (data transfer to the Internet) is free**, including APK downloads streamed through the Worker. Signed APKs for these four apps are expected to stay well inside the 10 GB free storage tier.
+
+## 0. Preconditions
+
+- [ ] Owner approval is recorded for provisioning.
+- [ ] Confirm the Cloudflare account that already hosts Late Watch Defense™ Workers.
+- [ ] Keep `STRIPE_MODE` at `"test"` until a separate live-mode approval.
+- [ ] Do not enable `workers.dev` or preview URLs (`workers_dev: false`, `preview_urls: false`).
+
+## 1. Create the R2 bucket
+
+- [ ] Create R2 bucket `latewatch-android-apks`.
+- [ ] Leave the bucket **private**. Do not enable a public `r2.dev` URL.
+- [ ] Confirm the Worker binding name remains `APKS`.
+
+## 2. Deploy the Worker
+
+From `apps-storefront/worker/`:
+
+```bash
+npm ci
+npx tsc --noEmit
+npm test
+npx wrangler deploy
+```
+
+- [ ] Worker name is `latewatch-apps-storefront`.
+- [ ] Observability is enabled with `"redact_query_string": true`.
+- [ ] Vars remain `STRIPE_MODE: "test"` and `STOREFRONT_ORIGIN: "https://apps.latewatchdefense.com"`.
+
+## 3. Attach the custom domain
+
+- [ ] Add custom domain `apps.latewatchdefense.com` to the Worker (or to the Pages project plus Worker routes).
+- [ ] Route these paths to the Worker:
+  - `/releases.json`
+  - `/releases/*`
+  - `/download/*`
+  - `/api/storefront/*`
+- [ ] Confirm HTTPS on `https://apps.latewatchdefense.com`.
+- [ ] Do **not** attach this Worker to `latewatchdefense.com`.
+
+## 4. Deploy the static storefront UI
+
+From `apps-storefront/web/`:
+
+```bash
+npm ci
+npm run build
+```
+
+- [ ] Publish `apps-storefront/web/dist/` to Cloudflare Pages (or Worker static assets) on `apps.latewatchdefense.com`.
+- [ ] Confirm `public/_headers` is applied (nosniff, DENY, strict-origin referrer, CSP with no third-party scripts).
+- [ ] Confirm the homepage, Copy SHA-256, download state, and Pro Upgrade coming-soon labels.
+
+## 5. Upload the signed APK and publish the manifest
+
+- [ ] Build and sign the Late Watch Intel™ `1.1.0` (`versionCode` 10) APK offline.
+- [ ] Compute SHA-256 and byte size of the **signed** file. The checksum must be 64 hexadecimal characters.
+- [ ] Upload to:
+
+```text
+apks/com.latewatchdefense.intel/1.1.0/late-watch-intel-1.1.0.apk
+```
+
+- [ ] Replace `PLACEHOLDER_PENDING_SIGNED_APK_UPLOAD` and `null` `sizeBytes` in the catalog.
+- [ ] Upload `releases/manifest.json` (see `worker/r2-layout.json`).
+- [ ] Enable the storefront **Download Signed APK** button only after the signed APK and 64-hex checksum are published.
+- [ ] Verify:
+  - `GET https://apps.latewatchdefense.com/releases.json`
+  - `GET https://apps.latewatchdefense.com/releases/com.latewatchdefense.intel.json`
+  - `GET https://apps.latewatchdefense.com/download/com.latewatchdefense.intel/late-watch-intel-1.1.0.apk`
+- [ ] Confirm response headers: `Content-Type: application/vnd.android.package-archive`, `Content-Disposition`, `X-Content-Type-Options: nosniff`, `Cache-Control: public, max-age=3600`. Emit `X-APK-SHA256` only when the published checksum is 64-hex.
+
+Until the object exists, the download route returns JSON 404 (`apk_not_uploaded`). If the `APKS` binding is missing, it returns JSON 503 (`r2_unbound`).
+
+## 6. Stripe sandbox secrets and D1 (STRIPE-01)
+
+Do this only after owner approval for Stripe work. Default remains sandbox/test.
+
+- [ ] Create D1 database `latewatch-stripe-orders`.
+- [ ] Apply `apps-storefront/worker/schema/stripe_orders.sql`.
+- [ ] Uncomment the D1 binding in `wrangler.jsonc` and set the real `database_id`.
+- [ ] Set Worker secrets (never commit values):
+
+```bash
+npx wrangler secret put STRIPE_SECRET_KEY
+npx wrangler secret put STRIPE_WEBHOOK_SECRET
+npx wrangler secret put STRIPE_PRICE_INTEL_MONTHLY
+npx wrangler secret put STRIPE_PRICE_INTEL_YEARLY
+npx wrangler secret put STRIPE_PRICE_INTEL_LIFETIME
+npx wrangler secret put LICENSE_SIGNING_KEY
+```
+
+- [ ] Use **test-mode** Stripe keys (`sk_test_…`) while `STRIPE_MODE` is `"test"`.
+- [ ] `POST /api/storefront/checkout` must keep using the server-side price allowlist. Ignore any client-supplied price.
+- [ ] `POST /api/storefront/license/verify` reads `stripe_orders` and returns an ECDSA P-256 offline unlock token.
+- [ ] Until D1 and `LICENSE_SIGNING_KEY` are bound, license verify returns structured 503.
+- [ ] Until Stripe secrets are bound, checkout returns structured 503.
+
+### Mandatory pre-live Stripe gates
+
+Do **not** enable live Stripe Checkout or label Pro Upgrade as an active purchase path until all three gates are complete:
+
+- [ ] **(a)** A signature-verified Stripe webhook handler records paid orders into `stripe_orders`.
+- [ ] **(b)** An Android app release can redeem storefront licenses.
+- [ ] **(c)** The Privacy Policy and Terms of Use cover Stripe billing, cancellations, refunds, and non-transferability with Google Play and the Apple App Store.
+
+Live-mode keys and `"STRIPE_MODE": "live"` require a separate explicit owner approval after those gates.
+
+## 7. Rollback
+
+If a deploy misbehaves:
+
+1. [ ] Roll the Worker back to the previous version in the Cloudflare dashboard, or:
+
+```bash
+npx wrangler rollback
+```
+
+2. [ ] Restore the previous Pages/static deployment if the UI is wrong.
+3. [ ] If a bad APK was published, delete or replace the R2 object and republish `releases/manifest.json` with the last known-good SHA-256.
+4. [ ] If Stripe checkout is faulty, delete `STRIPE_SECRET_KEY` (or rotate it) so `/api/storefront/checkout` returns 503 again.
+5. [ ] Custom domain `apps.latewatchdefense.com` can be detached without affecting `latewatchdefense.com`.
+6. [ ] Worker rollback does **not** roll back R2 objects, D1 rows, or secrets. Revert those separately.
+
+## 8. Out of scope until approved
+
+- Creating the R2 bucket, D1 database, Worker, Pages project, DNS records, or custom domain
+- Uploading a real signed APK
+- Setting Stripe live keys
+- Changing any file outside `apps-storefront/`

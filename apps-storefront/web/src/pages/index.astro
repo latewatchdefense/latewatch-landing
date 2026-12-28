@@ -1,0 +1,247 @@
+---
+import '@fontsource/red-hat-display/latin-700.css';
+import '@fontsource/red-hat-display/latin-800.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '../styles/storefront.css';
+
+const title = 'Late Watch Defense™ Android App Storefront';
+const description =
+  'Direct signed Android APKs from Late Watch Defense™ with published SHA-256 checksums for download verification.';
+const canonical = 'https://apps.latewatchdefense.com/';
+const intelSha = 'ca26cd1d63ab0721dfb22145f1db9bebc5201dd0aa2f04f4858633eaee77ba1d';
+
+const apps = [
+  {
+    id: 'com.latewatchdefense.intel',
+    kicker: '01 · ANDROID STOREFRONT',
+    name: 'Late Watch Intel™',
+    status: 'ready-for-apk',
+    badge: 'v1.1.0 · Build 10',
+    badgeClass: 'version-badge',
+    highlights: [
+      'Command tab with Instant Security Shield, Live Pocket SOC Pulse, and Today\'s Brief.',
+      'Navigation updated to Command, Threats, My Gear, and Network.',
+      'Android DNS Monitor hardened. It reads DNS queries on-device, forwards UDP/53 queries to Cloudflare (1.1.1.1) or Google (8.8.8.8), and does not inspect or block non-DNS traffic.',
+      'Requires Android 8.0 (API 26) or newer.',
+    ],
+    sha256: intelSha,
+    shaPending: false,
+    downloadHref: '/download/com.latewatchdefense.intel/late-watch-intel-1.1.0.apk',
+    downloadLabel: 'Download Signed APK',
+    downloadReady: true,
+    proEnabled: false,
+    proLabel: 'Pro Upgrade coming soon',
+    proNote:
+      'Pro Upgrade is coming soon. It stays unavailable until an Android build can redeem storefront licenses and the Privacy Policy and Terms of Use cover Stripe billing, cancellations, refunds, and non-transferability with Google Play and the Apple App Store.',
+  },
+  {
+    id: 'com.latewatchdefense.scamlogcheck',
+    kicker: '02 · COMING SOON',
+    name: 'Scam & Log Check',
+    status: 'coming-soon',
+    badge: 'Coming Soon',
+    badgeClass: 'status-badge',
+    highlights: [
+      'Helps you slow down before you trust a message, link, phone number, call, or log.',
+      'On-device checks and log/image text analysis.',
+      'No account, ads, or tracking.',
+    ],
+    sha256: '',
+    shaPending: true,
+    downloadHref: '',
+    downloadLabel: 'Download Signed APK',
+    downloadReady: false,
+    proEnabled: false,
+    proLabel: 'Pro Upgrade (Stripe)',
+    proNote: 'Pro Upgrade opens after this Android slot leaves Coming Soon.',
+  },
+  {
+    id: 'com.latewatchdefense.prep',
+    kicker: '03 · COMING SOON',
+    name: 'Late Watch Prep: CompTIA Security+ & CompTIA CySA+',
+    status: 'coming-soon',
+    badge: 'Coming Soon',
+    badgeClass: 'status-badge',
+    highlights: [
+      'Independent exam preparation for CompTIA Security+ and CompTIA CySA+.',
+      'Domain practice, explanations, and local progress tracking.',
+      'Android signed APK slot reserved until the first storefront release is uploaded.',
+    ],
+    sha256: '',
+    shaPending: true,
+    downloadHref: '',
+    downloadLabel: 'Download Signed APK',
+    downloadReady: false,
+    proEnabled: false,
+    proLabel: 'Pro Upgrade (Stripe)',
+    proNote: 'Pro Upgrade opens after this Android slot leaves Coming Soon.',
+  },
+  {
+    id: 'com.latewatchdefense.aplusnetwork',
+    kicker: '04 · COMING SOON',
+    name: 'Late Watch Prep: CompTIA A+ & CompTIA Network+',
+    status: 'coming-soon',
+    badge: 'Coming Soon',
+    badgeClass: 'status-badge',
+    highlights: [
+      'Independent study companion for CompTIA A+ and CompTIA Network+.',
+      'Domain practice with an explanation after every answer.',
+      'Android signed APK slot reserved until the first storefront release is uploaded.',
+    ],
+    sha256: '',
+    shaPending: true,
+    downloadHref: '',
+    downloadLabel: 'Download Signed APK',
+    downloadReady: false,
+    proEnabled: false,
+    proLabel: 'Pro Upgrade (Stripe)',
+    proNote: 'Pro Upgrade opens after this Android slot leaves Coming Soon.',
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0A0D12" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <div class="shell">
+      <header class="site-header">
+        <div class="brand-lockup">
+          <p class="brand-title">LATE WATCH DEFENSE™</p>
+          <span class="store-badge">APPS</span>
+          <p class="kicker">// ANDROID APP STOREFRONT</p>
+        </div>
+        <a class="home-link" href="https://latewatchdefense.com/">latewatchdefense.com</a>
+      </header>
+
+      <main id="content">
+        <section class="hero" aria-labelledby="hero-heading">
+          <p class="kicker">apps.latewatchdefense.com</p>
+          <h1 id="hero-heading">Late Watch Defense™ Android App Storefront</h1>
+          <p class="lede">
+            Direct signed APKs for Late Watch Defense™ Android apps. Every published package is
+            listed with a SHA-256 checksum so you can verify the download before install.
+          </p>
+          <ul class="hero-points">
+            <li>Direct signed APK downloads hosted for apps.latewatchdefense.com.</li>
+            <li>SHA-256 verification on this page before you install.</li>
+            <li>Return to this storefront for a newer signed APK and compare its published SHA-256.</li>
+          </ul>
+        </section>
+
+        <section class="app-grid" aria-label="Android app showcase">
+          {
+            apps.map((app) => (
+              <article class="app-card" data-status={app.status} aria-labelledby={`${app.id}-heading`}>
+                <p class="app-kicker">{app.kicker}</p>
+                <h2 id={`${app.id}-heading`}>{app.name}</h2>
+                <div class="badge-row">
+                  <span class={app.badgeClass}>{app.badge}</span>
+                </div>
+                <ul>
+                  {app.highlights.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+                <div class="sha-panel">
+                  <p class="sha-label">SHA-256 CHECKSUM</p>
+                  <p class="sha-value">
+                    {app.status === 'coming-soon'
+                      ? 'Checksum publishes when this Android slot is ready.'
+                      : app.shaPending
+                        ? 'PLACEHOLDER_PENDING_SIGNED_APK_UPLOAD — checksum publishes with the signed APK.'
+                        : app.sha256}
+                  </p>
+                  <div class="actions">
+                    <button
+                      type="button"
+                      data-copy-sha={app.sha256 || 'PLACEHOLDER_PENDING_SIGNED_APK_UPLOAD'}
+                    >
+                      Copy SHA-256
+                    </button>
+                  </div>
+                  <p class="status-note" data-copy-note></p>
+                </div>
+                <div class="actions">
+                  {app.downloadReady ? (
+                    <a class="button button-primary" href={app.downloadHref}>
+                      {app.downloadLabel}
+                    </a>
+                  ) : (
+                    <span class="button" aria-disabled="true">
+                      {app.downloadLabel}
+                    </span>
+                  )}
+                  {app.proEnabled ? (
+                    <button
+                      type="button"
+                      class="button-pro"
+                      data-pro-upgrade
+                      data-app-id={app.id}
+                      data-plan="yearly"
+                    >
+                      {app.proLabel}
+                    </button>
+                  ) : (
+                    <span class="button" aria-disabled="true">
+                      {app.proLabel}
+                    </span>
+                  )}
+                </div>
+                <p class="checkout-note" data-checkout-note>
+                  {app.proNote}
+                </p>
+              </article>
+            ))
+          }
+        </section>
+
+        <section class="guide" aria-labelledby="install-heading">
+          <p class="kicker">DIRECT INSTALL</p>
+          <h2 id="install-heading">3-step Android direct-install guide</h2>
+          <ol class="steps">
+            <li>
+              <strong>Download signed APK.</strong> Tap Download Signed APK on the Late Watch Intel™
+              card, then compare the SHA-256 checksum shown on that card.
+            </li>
+            <li>
+              <strong>Verify SHA-256 and allow install from your browser.</strong> Copy the checksum,
+              confirm it matches the downloaded file, then use Android's Install unknown apps setting
+              for your browser if Android asks. Leave Google Play Protect turned on.
+            </li>
+            <li>
+              <strong>Install, then check this storefront for later releases.</strong> After install,
+              return to apps.latewatchdefense.com, download the newer signed APK, and compare its
+              published SHA-256 checksum.
+            </li>
+          </ol>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>
+          Independent study apps by Late Watch Defense™. Not affiliated with or endorsed by CompTIA.
+          CompTIA, Security+, CySA+, A+, and Network+ are trademarks of CompTIA, Inc.
+        </p>
+        <p>
+          <a href="https://latewatchdefense.com/late-watch-intel/privacy/">Late Watch Intel™ Privacy Policy</a>
+          ·
+          <a href="https://latewatchdefense.com/late-watch-intel/terms/">Terms of Use</a>
+        </p>
+      </footer>
+    </div>
+    <script src="/storefront.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "bucket": "latewatch-android-apks",
+  "layout": {
+    "releases/manifest.json": "Master release catalog consumed by GET /releases.json",
+    "apks/<app-id>/<version>/<filename>.apk": "Signed Android APK objects streamed by GET /download/<app-id>/<filename>"
+  },
+  "exampleKeys": [
+    "releases/manifest.json",
+    "apks/com.latewatchdefense.intel/1.1.0/late-watch-intel-1.1.0.apk"
+  ],
+  "manifestSchema": {
+    "schemaVersion": 1,
+    "updatedAt": "ISO-8601 timestamp",
+    "apps": [
+      {
+        "appId": "com.latewatchdefense.intel",
+        "name": "Late Watch Intel™",
+        "status": "ready-for-apk | coming-soon",
+        "latestVersion": "1.1.0",
+        "versionCode": 10,
+        "minAndroidSdk": 26,
+        "filename": "late-watch-intel-1.1.0.apk",
+        "sha256": "ca26cd1d63ab0721dfb22145f1db9bebc5201dd0aa2f04f4858633eaee77ba1d",
+        "sha256Status": "verified",
+        "sizeBytes": 5665094,
+        "sizeBytesStatus": "verified",
+        "changelog": ["bullet", "bullet"],
+        "apkUrl": "https://apps.latewatchdefense.com/download/<app-id>/<filename>"
+      }
+    ]
+  },
+  "notes": [
+    "Upload signed APKs only after owner approval to provision.",
+    "Late Watch Intel 1.1.0 uses the verified Standard signed APK checksum and byte size in this example.",
+    "Keep the bucket private. The Worker streams objects through the APKS binding."
+  ]
+}
