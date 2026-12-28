@@ -17,6 +17,7 @@
   --font-display: "Red Hat Display", "Segoe UI", sans-serif;
   --font-body: "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
+  --storefront-header-height: 11.5rem;
   color-scheme: dark;
 }
 
@@ -35,6 +36,10 @@ body {
     linear-gradient(180deg, var(--obsidian), var(--canvas));
   color: var(--text);
   font-family: var(--font-body);
+}
+
+html {
+  scroll-padding-top: var(--storefront-header-height);
 }
 
 body::before {
@@ -61,7 +66,7 @@ a {
   position: absolute;
   left: 0.75rem;
   top: -3rem;
-  z-index: 20;
+  z-index: 30;
   padding: 0.4rem 0.7rem;
   background: var(--glass-2);
   color: var(--text);
@@ -77,25 +82,37 @@ a {
   width: min(72rem, calc(100% - 1.5rem));
   max-width: 100%;
   margin: 0 auto;
-  padding: 1rem 0 2.5rem;
+  padding: 0.9rem 0 2.5rem;
 }
 
-.site-header,
 .hero,
 .app-card,
-.guide,
 .site-footer {
   background: linear-gradient(180deg, rgba(27, 27, 60, 0.86), rgba(19, 19, 40, 0.9));
   border: 1px solid var(--hairline);
 }
 
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--obsidian);
+  border-bottom: 1px solid var(--hairline);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+.site-header-inner {
+  width: min(72rem, calc(100% - 1.5rem));
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0.45rem 0 0.5rem;
+}
+
+.site-header-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.7rem 1rem;
-  padding: 0.85rem 1rem;
-  margin-bottom: 0.9rem;
+  gap: 0.35rem 0.75rem;
 }
 
 .brand-lockup {
@@ -441,6 +458,10 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .preview-gallery {
     scroll-behavior: auto;
   }
@@ -628,14 +649,86 @@ button:disabled,
   display: none;
 }
 
+.guide-desktop {
+  display: none;
+}
+
+.steps-compact {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps-compact li {
+  counter-increment: step;
+  min-width: 0;
+  padding: 0.32rem 0.28rem 0.36rem;
+  position: relative;
+  background: #10141c;
+  border: 1px solid var(--hairline);
+  color: var(--text);
+  text-align: center;
+}
+
+.steps-compact li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0 auto 0.18rem;
+  border: 1px solid var(--indigo);
+  color: var(--violet);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.steps-compact li strong {
+  display: block;
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.guide-panel {
+  width: min(72rem, calc(100% - 1.5rem));
+  max-width: 100%;
+  margin: 0.75rem auto 0;
+  padding: 0.75rem 0.85rem 0.9rem;
+  background: #10141c;
+  border: 1px solid var(--hairline);
+}
+
+.guide-panel summary {
+  cursor: pointer;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.guide-panel .guide {
+  margin-top: 0.65rem;
+}
+
+.guide-panel .kicker {
+  margin-bottom: 0.25rem;
+}
+
 .guide {
-  margin-top: 0.9rem;
-  padding: 1rem 1.1rem 1.15rem;
+  margin: 0;
+  padding: 0;
 }
 
 .guide h2 {
-  margin: 0 0 0.8rem;
+  margin: 0 0 0.7rem;
   font-family: var(--font-display);
+  font-size: 1.05rem;
 }
 
 .steps {
@@ -653,6 +746,9 @@ button:disabled,
   position: relative;
   background: rgba(10, 13, 18, 0.4);
   border: 1px solid var(--hairline);
+  color: #d5dcf0;
+  font-size: 0.92rem;
+  line-height: 1.45;
 }
 
 .steps li::before {
@@ -713,7 +809,62 @@ button:disabled,
   }
 }
 
+@media (min-width: 1024px) {
+  :root {
+    --storefront-header-height: 15rem;
+  }
+
+  .site-header-inner {
+    padding: 0.7rem 0 0.75rem;
+  }
+
+  .steps-compact,
+  .guide-panel {
+    display: none;
+  }
+
+  .guide-desktop {
+    display: block;
+    margin-top: 0.55rem;
+  }
+
+  .guide-desktop .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .guide-desktop .steps li {
+    padding: 0.55rem 0.6rem 0.6rem 2.55rem;
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+
+  .guide-desktop .steps li::before {
+    left: 0.5rem;
+    top: 0.55rem;
+    width: 1.45rem;
+    height: 1.45rem;
+    font-size: 0.74rem;
+  }
+}
+
 html,
 body {
   overflow-x: clip;
+}
+
+@media (max-width: 1023px) {
+  .brand-title {
+    font-size: 0.98rem;
+  }
+
+  .store-badge {
+    font-size: 0.68rem;
+    padding: 0.08rem 0.35rem;
+  }
+
+  .site-header .kicker,
+  .home-link {
+    font-size: 0.64rem;
+  }
 }

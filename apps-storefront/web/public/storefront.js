@@ -197,3 +197,18 @@ lightbox?.addEventListener('close', () => {
   if (lightboxTrigger instanceof HTMLElement) lightboxTrigger.focus();
   lightboxTrigger = null;
 });
+
+const stickyHeader = document.querySelector('.site-header');
+
+function syncStorefrontHeaderHeight() {
+  if (!(stickyHeader instanceof HTMLElement)) return;
+  const height = Math.ceil(stickyHeader.getBoundingClientRect().height);
+  if (height > 0) {
+    document.documentElement.style.setProperty('--storefront-header-height', `${height}px`);
+  }
+}
+
+syncStorefrontHeaderHeight();
+if (stickyHeader instanceof HTMLElement && 'ResizeObserver' in window) {
+  new ResizeObserver(syncStorefrontHeaderHeight).observe(stickyHeader);
+}
