@@ -5,22 +5,55 @@ import scamIcon from '../../assets/apps/scam-log-check-icon.png';
 import scamFeature from '../../assets/apps/scam-log-check-feature.png';
 import prepIcon from '../../assets/apps/late-watch-prep-icon.png';
 import prepFeature from '../../assets/apps/late-watch-prep-feature.png';
+import intelIcon from '../../assets/apps/late-watch-intel-icon.png';
 
 const title = 'Apps — Late Watch Defense™';
 const description =
-  'Late Watch Defense™ apps for exam prep, scam checks, and threat intelligence. Three iOS apps are live now, with more platforms coming soon.';
+  'Late Watch Defense™ apps for exam prep, scam checks, and threat intelligence. Late Watch Intel™ v1.1.0 is live as a signed Android APK, three iOS apps are live, and more platforms are coming soon.';
+const androidStorefront = 'https://apps.latewatchdefense.com/';
+const intelPreviews = [
+  {
+    id: 'command-hud',
+    title: 'Command HUD',
+    alt: 'Late Watch Intel™ 1.1.0 Command HUD preview',
+  },
+  {
+    id: 'threats-feed',
+    title: 'Threats Feed',
+    alt: 'Late Watch Intel™ 1.1.0 Threats Feed preview',
+  },
+  {
+    id: 'my-gear',
+    title: 'My Gear',
+    alt: 'Late Watch Intel™ 1.1.0 My Gear preview',
+  },
+  {
+    id: 'network-siem',
+    title: 'Network SIEM',
+    alt: 'Late Watch Intel™ 1.1.0 Network and Android DNS SIEM preview',
+  },
+];
 ---
 
 <Base title={title} description={description} canonicalPath="/apps/">
   <section class="section apps-band" id="apps" aria-labelledby="apps-heading">
     <div class="wrap">
-      <p class="eyebrow">Now on the App Store · More Coming Soon</p>
+      <p class="eyebrow">Android storefront live · iOS apps live · More coming soon</p>
       <h1 id="apps-heading">New apps built for the watch</h1>
       <p class="section-lede">
-        Four Late Watch Defense™ apps built for the same defense-first briefings — three live now on
-        Apple iOS, with more platforms on the way.
+        Four Late Watch Defense™ apps built for the same defense-first briefings. Late Watch Intel™
+        v1.1.0 is live now as a signed Android APK, three apps are live on Apple iOS, and more
+        Android packages are on the way.
       </p>
       <p class="apps-updates-link">
+        <a
+          class="button"
+          href={androidStorefront}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          Android App Storefront<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
         <a class="text-link" href="/apps/updates/">App Updates &amp; Release Notes →</a>
       </p>
 
@@ -33,7 +66,7 @@ const description =
               fallbackFormat="png"
               widths={[480, 768, 1024]}
               sizes="(min-width: 720px) 32rem, calc(100vw - 2.5rem)"
-              alt="Late Watch Prep: Sec+ &amp; CySA+ feature graphic for independent CompTIA Security+ exam preparation"
+              alt="Late Watch Prep: CompTIA Security+ and CompTIA CySA+ feature graphic for independent exam preparation"
               loading="lazy"
               decoding="async"
             />
@@ -44,37 +77,41 @@ const description =
                 fallbackFormat="png"
                 widths={[96, 160, 256]}
                 sizes="5.5rem"
-                alt="Late Watch Prep: Sec+ &amp; CySA+ app icon: amber shield over brickwork with a blue padlock"
+                alt="Late Watch Prep: CompTIA Security+ and CompTIA CySA+ app icon: amber shield over brickwork with a blue padlock"
                 loading="lazy"
                 decoding="async"
               />
             </div>
           </div>
           <div class="app-body">
-            <p class="app-kicker">01 · Late Watch Prep: Sec+ &amp; CySA+</p>
-            <h2 id="prep-app-heading">Late Watch Prep: Sec+ &amp; CySA+</h2>
+            <p class="app-kicker">01 · Late Watch Prep: CompTIA Security+ &amp; CompTIA CySA+</p>
+            <h2 id="prep-app-heading">Late Watch Prep: CompTIA Security+ &amp; CompTIA CySA+</h2>
             <p class="status-pill status-pill-live">
-              <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path
-                  fill="currentColor"
-                  d="M17.6 9.48 19.44 6.3a.5.5 0 0 0-.86-.5l-1.88 3.24A7.2 7.2 0 0 0 12 8.1a7.2 7.2 0 0 0-4.7.94L5.42 5.8a.5.5 0 1 0-.86.5L6.4 9.48A6.7 6.7 0 0 0 4 14.7v.55c0 .97.78 1.75 1.75 1.75h.5V21a1.25 1.25 0 0 0 2.5 0v-4h6.5v4a1.25 1.25 0 0 0 2.5 0v-4h.5c.97 0 1.75-.78 1.75-1.75v-.55a6.7 6.7 0 0 0-2.4-5.22ZM8.75 13.1a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Zm6.5 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Z"
-                ></path>
-              </svg>
-              <span>Available Now on iOS · Android Coming Soon</span>
+              <span>iOS v1.1.0 live · Android APK coming soon</span>
             </p>
             <p>
-              Independent exam preparation for the CompTIA Security+ certification, covering both
-              SY0-801 and SY0-701.
+              Independent exam preparation for CompTIA Security+ and CompTIA CySA+. Active exam
+              codes: SY0-701/801 and CS0-004.
             </p>
             <p>CompTIA CySA+ practice is included with the Annual plan only.</p>
-            <a
-              class="button app-cta"
-              href="https://apps.apple.com/us/app/late-watch-prep/id6849712847"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Apple Store<span class="visually-hidden"> (opens in a new tab)</span>
-            </a>
+            <div class="app-cta-row">
+              <a
+                class="button app-cta"
+                href="https://apps.apple.com/app/id6849712847"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Apple App Store<span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+              <a
+                class="button button-ghost app-cta"
+                href={androidStorefront}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Android APK coming soon<span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </div>
             <div class="app-links">
               <a class="text-link" href="/late-watch-prep/privacy/">Privacy Policy →</a>
               <a class="text-link" href="/apps/updates/#secplus">Release notes →</a>
@@ -153,28 +190,39 @@ const description =
             </div>
           </div>
           <div class="app-body">
-            <p class="app-kicker">02 · Late Watch Prep: A+ &amp; Network+</p>
-            <h2 id="prep-aplus-app-heading">Late Watch Prep: A+ &amp; Network+</h2>
+            <p class="app-kicker">02 · Late Watch Prep: CompTIA A+ &amp; CompTIA Network+</p>
+            <h2 id="prep-aplus-app-heading">Late Watch Prep: CompTIA A+ &amp; CompTIA Network+</h2>
             <p class="status-pill status-pill-live">
-              <span>Available Now on iOS</span>
+              <span>iOS v1.1.0 live · Android APK coming soon</span>
             </p>
             <p>
               Independent study companion for CompTIA A+ and CompTIA Network+ exam preparation —
-              focused practice questions, explanations, and local progress tracking.
+              focused practice questions, explanations, and local progress tracking. Active exam
+              codes: 220-1201/1202 and N10-009.
             </p>
             <ul class="app-highlights">
               <li>Domain practice with an explanation after every answer</li>
               <li>Timed practice exams and flashcards for CompTIA A+ and CompTIA Network+</li>
               <li>Study progress stays on your device</li>
             </ul>
-            <a
-              class="button app-cta"
-              href="https://apps.apple.com/us/app/late-watch-prep-a-network/id6849745193"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Apple Store<span class="visually-hidden"> (opens in a new tab)</span>
-            </a>
+            <div class="app-cta-row">
+              <a
+                class="button app-cta"
+                href="https://apps.apple.com/app/id6849745193"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Apple App Store<span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+              <a
+                class="button button-ghost app-cta"
+                href={androidStorefront}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Android APK coming soon<span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </div>
             <div class="app-links">
               <a class="text-link" href="/late-watch-prep-a-plus-network/privacy/">Privacy Policy →</a>
               <a class="text-link" href="/late-watch-prep-a-plus-network/terms/">Terms →</a>
@@ -210,16 +258,10 @@ const description =
             </div>
           </div>
           <div class="app-body">
-            <p class="app-kicker">03 · Scam and Log Check</p>
-            <h2 id="scam-app-heading">Scam and Log Check</h2>
+            <p class="app-kicker">03 · Scam &amp; Log Check</p>
+            <h2 id="scam-app-heading">Scam &amp; Log Check</h2>
             <p class="status-pill">
-              <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path
-                  fill="currentColor"
-                  d="M17.6 9.48 19.44 6.3a.5.5 0 0 0-.86-.5l-1.88 3.24A7.2 7.2 0 0 0 12 8.1a7.2 7.2 0 0 0-4.7.94L5.42 5.8a.5.5 0 1 0-.86.5L6.4 9.48A6.7 6.7 0 0 0 4 14.7v.55c0 .97.78 1.75 1.75 1.75h.5V21a1.25 1.25 0 0 0 2.5 0v-4h6.5v4a1.25 1.25 0 0 0 2.5 0v-4h.5c.97 0 1.75-.78 1.75-1.75v-.55a6.7 6.7 0 0 0-2.4-5.22ZM8.75 13.1a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Zm6.5 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Z"
-                ></path>
-              </svg>
-              <span>Coming Soon · Android &amp; Apple iOS</span>
+              <span>Coming soon · Apple App Store and Android APK</span>
             </p>
             <p>
               Helps you slow down before you trust a message, link, phone number, call, or log.
@@ -228,6 +270,16 @@ const description =
               <li>On-device checks and log/image text analysis</li>
               <li>No account, ads, or tracking</li>
             </ul>
+            <div class="app-cta-row">
+              <a
+                class="button button-ghost app-cta"
+                href={androidStorefront}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Android storefront<span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </div>
             <div class="app-links">
               <a class="text-link" href="/scam-and-log-check/privacy/">Privacy Policy →</a>
               <a class="text-link" href="/apps/updates/#scamcheck">Release notes →</a>
@@ -283,65 +335,76 @@ const description =
               </g>
             </svg>
             <div class="app-icon">
-              <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-                <rect width="256" height="256" rx="48" fill="#06122A"></rect>
-                <circle cx="128" cy="128" r="92" fill="none" stroke="#2F80FF" stroke-width="8"></circle>
-                <circle cx="128" cy="128" r="64" fill="none" stroke="#2F80FF" stroke-opacity="0.55" stroke-width="4"></circle>
-                <circle cx="128" cy="128" r="36" fill="none" stroke="#FF9F1C" stroke-width="4"></circle>
-                <path d="M128 36v184M36 128h184" stroke="#2F80FF" stroke-opacity="0.45" stroke-width="3"></path>
-                <path d="M128 128 L128 40 A88 88 0 0 1 206 96 Z" fill="#FF9F1C" fill-opacity="0.28"></path>
-                <path d="M128 128 L206 96" stroke="#FF9F1C" stroke-width="5" stroke-linecap="round"></path>
-                <circle cx="176" cy="78" r="7" fill="#FF9F1C"></circle>
-                <path
-                  d="M128 78c22 8 36 10 48 10v42c0 34-18 58-48 72-30-14-48-38-48-72V88c12 0 26-2 48-10Z"
-                  fill="#06122A"
-                  stroke="#FF9F1C"
-                  stroke-width="8"
-                  stroke-linejoin="round"
-                ></path>
-                <path d="M128 104v48" stroke="#F7F9FF" stroke-width="7" stroke-linecap="round"></path>
-                <path d="M106 128h44" stroke="#2F80FF" stroke-width="7" stroke-linecap="round"></path>
-              </svg>
+              <Picture
+                src={intelIcon}
+                formats={['avif', 'webp']}
+                fallbackFormat="png"
+                widths={[96, 160, 256]}
+                sizes="5.5rem"
+                alt="Late Watch Intel™ app icon: navy shield with a radar sweep and clock ring"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </div>
           <div class="app-body">
             <p class="app-kicker">04 · Late Watch Intel™</p>
             <h2 id="intel-app-heading">Late Watch Intel™</h2>
             <p class="status-pill status-pill-live">
-              <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path
-                  fill="currentColor"
-                  d="M17.6 9.48 19.44 6.3a.5.5 0 0 0-.86-.5l-1.88 3.24A7.2 7.2 0 0 0 12 8.1a7.2 7.2 0 0 0-4.7.94L5.42 5.8a.5.5 0 1 0-.86.5L6.4 9.48A6.7 6.7 0 0 0 4 14.7v.55c0 .97.78 1.75 1.75 1.75h.5V21a1.25 1.25 0 0 0 2.5 0v-4h6.5v4a1.25 1.25 0 0 0 2.5 0v-4h.5c.97 0 1.75-.78 1.75-1.75v-.55a6.7 6.7 0 0 0-2.4-5.22ZM8.75 13.1a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Zm6.5 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Z"
-                ></path>
-              </svg>
-              <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path fill="currentColor" d="M3 5.4 10.4 4.3v7.2H3V5.4Zm8.2-1.3L21 3v8.5h-9.8V4.1ZM3 12.5h7.4v7.2L3 18.6v-6.1Zm8.2 0H21V21l-9.8-1.4v-7.1Z"></path>
-              </svg>
-              <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path
-                  fill="currentColor"
-                  d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm6.9 8h-3.1a13.4 13.4 0 0 0-1.2-5.1A7.03 7.03 0 0 1 18.9 11ZM12 5c.8 1.3 1.5 3.4 1.8 6H10.2C10.5 8.4 11.2 6.3 12 5ZM5.1 13h3.1c.2 1.9.7 3.6 1.2 5.1A7.03 7.03 0 0 1 5.1 13Zm3.1-2H5.1a7.03 7.03 0 0 1 4.3-5.1C8.9 7.4 8.4 9.1 8.2 11Zm1.8 0c.3-2.6 1-4.7 1.8-6 .8 1.3 1.5 3.4 1.8 6h-3.6Zm0 2h3.6c-.3 2.6-1 4.7-1.8 6-.8-1.3-1.5-3.4-1.8-6Zm5.6 5.1c.5-1.5 1-3.2 1.2-5.1h3.1a7.03 7.03 0 0 1-4.3 5.1Z"
-                ></path>
-              </svg>
-              <span>Available Now on iOS · Android, Windows &amp; Web PWA Coming Soon</span>
+              <span>Android v1.1.0 live · iOS live on Apple App Store</span>
             </p>
             <p>
-              Cross-platform threat intelligence and stack triage reference tool for tracking public
-              security feeds and organizing local remediation notes.
+              Threat intelligence HUD for defenders and home labs: Command, Threats, My Gear, and
+              Network, plus Cloud &amp; Infra Radar, Wi-Fi/Cellular monitor cards, and the
+              Android-only local DNS SIEM Console.
             </p>
             <ul class="app-highlights">
-              <li>On-device "My Stack", fix tracker, and triage notes — no account or tracking server.</li>
-              <li>Free tier + 7-day free trial; $2.99/mo, $19.99/yr, or $49.99 Lifetime unlock.</li>
+              <li>Command · Threats · My Gear · Network HUD, with Cloud &amp; Infra Radar.</li>
+              <li>
+                Android-only local DNS SIEM Console forwards IPv4 UDP/53 queries to Cloudflare
+                1.1.1.1, with fallback to Google 8.8.8.8.
+              </li>
+              <li>iOS is live on the Apple App Store. Late Watch Intel™ 1.1.0 for iOS is in Apple Review.</li>
               <li>Informational reference tool only — Not found ≠ clean.</li>
             </ul>
-            <a
-              class="button app-cta"
-              href="https://apps.apple.com/us/app/id6850427176"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Apple Store<span class="visually-hidden"> (opens in a new tab)</span>
-            </a>
+            <div class="intel-preview-strip" aria-label="Late Watch Intel™ 1.1.0 previews">
+              {
+                intelPreviews.map((preview) => (
+                  <figure>
+                    <picture>
+                      <source srcset={`/apps/intel-previews/${preview.id}.webp`} type="image/webp" />
+                      <img
+                        src={`/apps/intel-previews/${preview.id}.png`}
+                        width="390"
+                        height="844"
+                        alt={preview.alt}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                    <figcaption>{preview.title}</figcaption>
+                  </figure>
+                ))
+              }
+            </div>
+            <div class="app-cta-row">
+              <a
+                class="button app-cta"
+                href={androidStorefront}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Android signed APK<span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+              <a
+                class="button button-ghost app-cta"
+                href="https://apps.apple.com/app/id6850427176"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Apple App Store<span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </div>
             <div class="app-links">
               <a class="text-link" href="/late-watch-intel/privacy/">Privacy Policy →</a>
               <a class="text-link" href="/late-watch-intel/terms/">Terms of Use →</a>
@@ -352,7 +415,7 @@ const description =
       </div>
 
       <p class="disclaimer">
-        Late Watch Prep: Sec+ &amp; CySA+ and Late Watch Prep: A+ &amp; Network+ are independent study apps and are not affiliated with, endorsed by, or sponsored by CompTIA. CompTIA Security+, CompTIA CySA+, CompTIA A+, and CompTIA Network+ are trademarks of CompTIA.
+        Late Watch Prep: CompTIA Security+ &amp; CompTIA CySA+ and Late Watch Prep: CompTIA A+ &amp; CompTIA Network+ are independent study apps and are not affiliated with, endorsed by, or sponsored by CompTIA. CompTIA Security+, CompTIA CySA+, CompTIA A+, and CompTIA Network+ are trademarks of CompTIA.
       </p>
       <p class="disclaimer">
         The Late Watch Defense™ apps are developed by Lars Thompson.

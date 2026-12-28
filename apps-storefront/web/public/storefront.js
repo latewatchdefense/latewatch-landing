@@ -108,3 +108,92 @@ document.querySelectorAll('[data-pro-upgrade]').forEach((button) => {
     }
   });
 });
+
+const previewButtons = Array.from(document.querySelectorAll('[data-preview-open]'));
+const lightbox = document.getElementById('preview-lightbox');
+const lightboxImage = lightbox?.querySelector('[data-lightbox-img]');
+const lightboxWebp = lightbox?.querySelector('[data-lightbox-webp]');
+const lightboxCaption = lightbox?.querySelector('[data-lightbox-caption]');
+const lightboxAlt = lightbox?.querySelector('[data-lightbox-alt]');
+const lightboxClose = lightbox?.querySelector('[data-lightbox-close]');
+const lightboxPrev = lightbox?.querySelector('[data-lightbox-prev]');
+const lightboxNext = lightbox?.querySelector('[data-lightbox-next]');
+
+let lightboxIndex = 0;
+let lightboxTrigger = null;
+
+function previewCount() {
+  return previewButtons.length;
+}
+
+function showPreview(index) {
+  if (!previewCount() || !lightboxImage || !lightboxWebp || !lightboxCaption || !lightboxAlt) {
+    return;
+  }
+  lightboxIndex = ((index % previewCount()) + previewCount()) % previewCount();
+  const button = previewButtons[lightboxIndex];
+  const webp = button.getAttribute('data-preview-webp') || '';
+  const png = button.getAttribute('data-preview-png') || '';
+  const alt = button.getAttribute('data-preview-alt') || '';
+  const caption = button.getAttribute('data-preview-caption') || '';
+  lightboxWebp.setAttribute('srcset', webp);
+  lightboxImage.setAttribute('src', png);
+  lightboxImage.alt = alt;
+  lightboxCaption.textContent = caption;
+  lightboxAlt.textContent = alt;
+}
+
+function openLightbox(index, trigger) {
+  if (!(lightbox instanceof HTMLDialogElement) || !previewCount()) return;
+  lightboxTrigger = trigger instanceof HTMLElement ? trigger : null;
+  showPreview(index);
+  if (!lightbox.open) lightbox.showModal();
+  if (lightboxClose instanceof HTMLElement) lightboxClose.focus();
+}
+
+function closeLightbox() {
+  if (lightbox instanceof HTMLDialogElement && lightbox.open) lightbox.close();
+}
+
+previewButtons.forEach((button, index) => {
+  button.addEventListener('click', () => {
+    openLightbox(index, button);
+  });
+});
+
+lightboxClose?.addEventListener('click', () => {
+  closeLightbox();
+});
+
+lightboxPrev?.addEventListener('click', () => {
+  showPreview(lightboxIndex - 1);
+});
+
+lightboxNext?.addEventListener('click', () => {
+  showPreview(lightboxIndex + 1);
+});
+
+lightbox?.addEventListener('click', (event) => {
+  if (event.target === lightbox) closeLightbox();
+});
+
+lightbox?.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    closeLightbox();
+    return;
+  }
+  if (event.key === 'ArrowLeft') {
+    event.preventDefault();
+    showPreview(lightboxIndex - 1);
+  }
+  if (event.key === 'ArrowRight') {
+    event.preventDefault();
+    showPreview(lightboxIndex + 1);
+  }
+});
+
+lightbox?.addEventListener('close', () => {
+  if (lightboxTrigger instanceof HTMLElement) lightboxTrigger.focus();
+  lightboxTrigger = null;
+});

@@ -32,6 +32,7 @@ const shareAlt =
   'Late Watch Defense™ shield with the host, and the line Defense-First Cyber Guides and CompTIA Security+ PBQ Cram Sheets.';
 const subscribe = 'https://www.youtube.com/@latewatchdefense';
 const xProfile = 'https://x.com/latewatchdef';
+const androidStorefront = 'https://apps.latewatchdefense.com/';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -93,6 +94,16 @@ const jsonLd = {
           <ul class="nav-list">
             <li><a href="/apps/" aria-current={appsCurrent ? 'page' : undefined}>Apps</a></li>
             <li>
+              <a
+                class="nav-android"
+                href={androidStorefront}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                Android Apps<span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li>
               <a href="/what-we-cover/" aria-current={coverCurrent ? 'page' : undefined}>What we cover</a>
             </li>
             <li><a href="/about/" aria-current={aboutCurrent ? 'page' : undefined}>About</a></li>
@@ -148,6 +159,10 @@ const jsonLd = {
           <p>Defense first. Subscribe to keep watch with us.</p>
           <p class="legal">
             <a href="/study-guides/" aria-current={studyGuidesCurrent ? 'page' : undefined}>Study Guides</a>
+            ·
+            <a href={androidStorefront} rel="noopener noreferrer" target="_blank">
+              Android Apps<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
             ·
             <a href="/contact/" aria-current={contactCurrent ? 'page' : undefined}>Contact</a>
             ·
