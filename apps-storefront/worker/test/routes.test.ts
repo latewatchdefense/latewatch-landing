@@ -15,6 +15,12 @@ describe('worker routing and headers', () => {
     expectSecurityHeaders(response);
   });
 
+  it('rejects GET on the Stripe webhook', async () => {
+    const response = await dispatch('/api/storefront/webhook');
+    expect(response.status).toBe(405);
+    expectSecurityHeaders(response);
+  });
+
   it('handles CORS preflight for the storefront origin', async () => {
     const response = await dispatch('/api/storefront/checkout', {
       method: 'OPTIONS',
