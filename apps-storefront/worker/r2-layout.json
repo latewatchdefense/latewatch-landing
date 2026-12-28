@@ -6,7 +6,10 @@
   },
   "exampleKeys": [
     "releases/manifest.json",
-    "apks/com.latewatchdefense.intel/1.1.0/late-watch-intel-1.1.0.apk"
+    "apks/com.latewatchdefense.intel/1.1.0/late-watch-intel-1.1.0.apk",
+    "apks/com.latewatchdefense.scamlogcheck/1.0.21/ScamAndLogCheck-1.0.21-android.apk",
+    "apks/com.latewatchdefense.prep/1.1.0/LateWatchPrep-SecPlus-1.1.0-android.apk",
+    "apks/com.latewatchdefense.aplusnetwork/1.1.0/LateWatchPrep-APlusNetwork-1.1.0-android.apk"
   ],
   "manifestSchema": {
     "schemaVersion": 1,
@@ -26,12 +29,58 @@
         "sizeBytesStatus": "verified",
         "changelog": ["bullet", "bullet"],
         "apkUrl": "https://apps.latewatchdefense.com/download/<app-id>/<filename>"
+      },
+      {
+        "appId": "com.latewatchdefense.scamlogcheck",
+        "name": "Scam & Log Check",
+        "status": "ready-for-apk",
+        "latestVersion": "1.0.21",
+        "versionCode": 23,
+        "minAndroidSdk": 26,
+        "filename": "ScamAndLogCheck-1.0.21-android.apk",
+        "sha256": "3f6818c40520cb466d8906ee592d7d4d5d848c8942cf185e9f4ba618902f5166",
+        "sha256Status": "verified",
+        "sizeBytes": 11236248,
+        "sizeBytesStatus": "verified",
+        "changelog": ["bullet", "bullet"],
+        "apkUrl": "https://apps.latewatchdefense.com/download/com.latewatchdefense.scamlogcheck/ScamAndLogCheck-1.0.21-android.apk"
+      },
+      {
+        "appId": "com.latewatchdefense.prep",
+        "name": "Late Watch Prep: CompTIA Security+ & CompTIA CySA+",
+        "status": "ready-for-apk",
+        "latestVersion": "1.1.0",
+        "versionCode": 5,
+        "minAndroidSdk": 24,
+        "filename": "LateWatchPrep-SecPlus-1.1.0-android.apk",
+        "sha256": "b5e9a54081ed501420dbfeffb63294d507cd13372a1bcdef2c1932f8c54d9450",
+        "sha256Status": "verified",
+        "sizeBytes": 4313132,
+        "sizeBytesStatus": "verified",
+        "changelog": ["bullet", "bullet"],
+        "apkUrl": "https://apps.latewatchdefense.com/download/com.latewatchdefense.prep/LateWatchPrep-SecPlus-1.1.0-android.apk"
+      },
+      {
+        "appId": "com.latewatchdefense.aplusnetwork",
+        "name": "Late Watch Prep: CompTIA A+ & CompTIA Network+",
+        "status": "ready-for-apk",
+        "latestVersion": "1.1.0",
+        "versionCode": 4,
+        "minAndroidSdk": 24,
+        "filename": "LateWatchPrep-APlusNetwork-1.1.0-android.apk",
+        "sha256": "7ab416989fb0aac2527b81935780b022e7397f613eceeb2dae68516a683677a2",
+        "sha256Status": "verified",
+        "sizeBytes": 4092233,
+        "sizeBytesStatus": "verified",
+        "changelog": ["bullet", "bullet"],
+        "apkUrl": "https://apps.latewatchdefense.com/download/com.latewatchdefense.aplusnetwork/LateWatchPrep-APlusNetwork-1.1.0-android.apk"
       }
     ]
   },
   "notes": [
     "Upload signed APKs only after owner approval to provision.",
     "Late Watch Intel 1.1.0 uses the verified Standard signed APK checksum and byte size in this example.",
+    "Late Watch Prep: CompTIA Security+ & CompTIA CySA+ 1.1.0, Late Watch Prep: CompTIA A+ & CompTIA Network+ 1.1.0, and Scam & Log Check 1.0.21 use the verified Standard signed APK checksums and byte sizes in this example.",
     "Keep the bucket private. The Worker streams objects through the APKS binding."
   ]
 }

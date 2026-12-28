@@ -49,8 +49,8 @@ document.querySelectorAll('[data-copy-sha]').forEach((button) => {
   button.addEventListener('click', async () => {
     const value = button.getAttribute('data-copy-sha') || '';
     const note = button.closest('.sha-panel')?.querySelector('[data-copy-note]');
-    if (!value || value.startsWith('PLACEHOLDER_')) {
-      setNote(note, 'SHA-256 will be published after the signed APK upload.');
+    if (!/^[0-9a-f]{64}$/i.test(value)) {
+      setNote(note, 'SHA-256 is not available for this app yet.');
       return;
     }
     try {

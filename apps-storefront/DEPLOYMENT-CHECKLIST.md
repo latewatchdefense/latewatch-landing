@@ -58,25 +58,38 @@ npm run build
 
 - [ ] Publish `apps-storefront/web/dist/` to Cloudflare Pages (or Worker static assets) on `apps.latewatchdefense.com`.
 - [ ] Confirm `public/_headers` is applied (nosniff, DENY, strict-origin referrer, CSP with no third-party scripts).
-- [ ] Confirm the homepage, Copy SHA-256, download state, Intel 3-plan selector, and disabled Pro Upgrade labels on the other three apps.
+- [ ] Confirm the homepage, Copy SHA-256, Download Signed APK on all four cards, Intel 3-plan selector, and disabled Pro Upgrade labels on the other three apps.
 
-## 5. Upload the signed APK and publish the manifest
+## 5. Upload the signed APKs and publish the manifest
 
-- [ ] Build and sign the Late Watch Intel™ `1.1.0` (`versionCode` 11) APK offline.
-- [ ] Compute SHA-256 and byte size of the **signed** file. The checksum must be 64 hexadecimal characters.
+- [ ] Build and sign each Standard Android APK offline. Verified catalog values:
+  - Late Watch Intel™ `1.1.0` (`versionCode` 11), `5,669,401` bytes, SHA-256 `75c32e7a37d68c35c393725ef39fb450e4bdf8109cf276f8d4a3ffb51cd69b72`
+  - Late Watch Prep: CompTIA Security+ & CompTIA CySA+ `1.1.0` (`versionCode` 5, `minAndroidSdk` 24, `targetSdk` 36), `4,313,132` bytes, SHA-256 `b5e9a54081ed501420dbfeffb63294d507cd13372a1bcdef2c1932f8c54d9450`
+  - Late Watch Prep: CompTIA A+ & CompTIA Network+ `1.1.0` (`versionCode` 4, `minAndroidSdk` 24, `targetSdk` 36), `4,092,233` bytes, SHA-256 `7ab416989fb0aac2527b81935780b022e7397f613eceeb2dae68516a683677a2`
+  - Scam & Log Check `1.0.21` (`versionCode` 23, `minAndroidSdk` 26, `targetSdk` 36), `11,236,248` bytes, SHA-256 `3f6818c40520cb466d8906ee592d7d4d5d848c8942cf185e9f4ba618902f5166`
+- [ ] Compute SHA-256 and byte size of each **signed** file. The checksum must be 64 hexadecimal characters.
 - [ ] Upload to:
 
 ```text
 apks/com.latewatchdefense.intel/1.1.0/late-watch-intel-1.1.0.apk
+apks/com.latewatchdefense.prep/1.1.0/LateWatchPrep-SecPlus-1.1.0-android.apk
+apks/com.latewatchdefense.aplusnetwork/1.1.0/LateWatchPrep-APlusNetwork-1.1.0-android.apk
+apks/com.latewatchdefense.scamlogcheck/1.0.21/ScamAndLogCheck-1.0.21-android.apk
 ```
 
-- [ ] Replace `PLACEHOLDER_PENDING_SIGNED_APK_UPLOAD` and `null` `sizeBytes` in the catalog.
+- [ ] Keep the catalog SHA-256 and `sizeBytes` values aligned with the uploaded signed files.
 - [ ] Upload `releases/manifest.json` (see `worker/r2-layout.json`).
-- [ ] Enable the storefront **Download Signed APK** button only after the signed APK and 64-hex checksum are published.
+- [ ] Enable each storefront **Download Signed APK** button only after that signed APK and 64-hex checksum are published.
 - [ ] Verify:
   - `GET https://apps.latewatchdefense.com/releases.json`
   - `GET https://apps.latewatchdefense.com/releases/com.latewatchdefense.intel.json`
+  - `GET https://apps.latewatchdefense.com/releases/com.latewatchdefense.prep.json`
+  - `GET https://apps.latewatchdefense.com/releases/com.latewatchdefense.aplusnetwork.json`
+  - `GET https://apps.latewatchdefense.com/releases/com.latewatchdefense.scamlogcheck.json`
   - `GET https://apps.latewatchdefense.com/download/com.latewatchdefense.intel/late-watch-intel-1.1.0.apk`
+  - `GET https://apps.latewatchdefense.com/download/com.latewatchdefense.prep/LateWatchPrep-SecPlus-1.1.0-android.apk`
+  - `GET https://apps.latewatchdefense.com/download/com.latewatchdefense.aplusnetwork/LateWatchPrep-APlusNetwork-1.1.0-android.apk`
+  - `GET https://apps.latewatchdefense.com/download/com.latewatchdefense.scamlogcheck/ScamAndLogCheck-1.0.21-android.apk`
 - [ ] Confirm response headers: `Content-Type: application/vnd.android.package-archive`, `Content-Disposition`, `X-Content-Type-Options: nosniff`, `Cache-Control: public, max-age=3600`. Emit `X-APK-SHA256` only when the published checksum is 64-hex.
 
 Until the object exists, the download route returns JSON 404 (`apk_not_uploaded`). If the `APKS` binding is missing, it returns JSON 503 (`r2_unbound`).

@@ -102,69 +102,100 @@ const intelChangelog = [
   'Direct-storefront license verification and unlock.',
 ];
 
-const comingSoonApps = [
+const signedApps = [
   {
     id: 'com.latewatchdefense.scamlogcheck',
-    kicker: '02 · COMING SOON',
+    kicker: '02 · ANDROID STOREFRONT',
     name: 'Scam & Log Check',
-    status: 'coming-soon',
-    badge: 'Coming Soon',
-    badgeClass: 'status-badge',
+    status: 'ready-for-apk',
+    badges: [
+      'v1.0.21 (Build 23)',
+      '10.72 MB',
+      'Android 8.0+',
+      'targetSdk 36',
+      'Signed APK (v2/v3)',
+      'Free tier live',
+    ],
     highlights: [
       'Helps you slow down before you trust a message, link, phone number, call, or log.',
       'On-device checks and log/image text analysis.',
       'No account, ads, or tracking.',
     ],
-    sha256: '',
-    shaPending: true,
-    sizeBytes: null,
-    downloadHref: '',
-    downloadLabel: 'Signed APK publishing shortly',
-    downloadReady: false,
+    versionLabel: '1.0.21 (Build 23)',
+    sizeBytes: 11236248,
+    sizeMb: '10.72 MB',
+    sizeLabel: '11,236,248 bytes (10.72 MB)',
+    androidLabel: '8.0+',
+    minAndroidSdk: 26,
+    targetSdk: 36,
+    sha256: '3f6818c40520cb466d8906ee592d7d4d5d848c8942cf185e9f4ba618902f5166',
+    downloadHref: '/download/com.latewatchdefense.scamlogcheck/ScamAndLogCheck-1.0.21-android.apk',
+    downloadReady: true,
     proEnabled: false,
     proLabel: 'Pro Upgrade coming soon',
     proNote: 'Pro Upgrade coming soon.',
   },
   {
     id: 'com.latewatchdefense.prep',
-    kicker: '03 · COMING SOON',
+    kicker: '03 · ANDROID STOREFRONT',
     name: 'Late Watch Prep: CompTIA Security+ & CompTIA CySA+',
-    status: 'coming-soon',
-    badge: 'Coming Soon',
-    badgeClass: 'status-badge',
+    status: 'ready-for-apk',
+    badges: [
+      'v1.1.0 (Build 5)',
+      '4.11 MB',
+      'Android 7.0+',
+      'targetSdk 36',
+      'Signed APK (v2/v3)',
+      'Free tier live',
+    ],
     highlights: [
       'Independent exam preparation for CompTIA Security+ and CompTIA CySA+.',
       'Domain practice, explanations, and local progress tracking.',
-      'Android signed APK slot reserved until the first storefront release is uploaded.',
+      'Active exam codes: SY0-701/801 and CS0-004.',
     ],
-    sha256: '',
-    shaPending: true,
-    sizeBytes: null,
-    downloadHref: '',
-    downloadLabel: 'Signed APK publishing shortly',
-    downloadReady: false,
+    versionLabel: '1.1.0 (Build 5)',
+    sizeBytes: 4313132,
+    sizeMb: '4.11 MB',
+    sizeLabel: '4,313,132 bytes (4.11 MB)',
+    androidLabel: '7.0+',
+    minAndroidSdk: 24,
+    targetSdk: 36,
+    sha256: 'b5e9a54081ed501420dbfeffb63294d507cd13372a1bcdef2c1932f8c54d9450',
+    downloadHref: '/download/com.latewatchdefense.prep/LateWatchPrep-SecPlus-1.1.0-android.apk',
+    downloadReady: true,
     proEnabled: false,
     proLabel: 'Pro Upgrade coming soon',
     proNote: 'Pro Upgrade coming soon.',
   },
   {
     id: 'com.latewatchdefense.aplusnetwork',
-    kicker: '04 · COMING SOON',
+    kicker: '04 · ANDROID STOREFRONT',
     name: 'Late Watch Prep: CompTIA A+ & CompTIA Network+',
-    status: 'coming-soon',
-    badge: 'Coming Soon',
-    badgeClass: 'status-badge',
+    status: 'ready-for-apk',
+    badges: [
+      'v1.1.0 (Build 4)',
+      '3.90 MB',
+      'Android 7.0+',
+      'targetSdk 36',
+      'Signed APK (v2/v3)',
+      'Free tier live',
+    ],
     highlights: [
       'Independent study companion for CompTIA A+ and CompTIA Network+.',
       'Domain practice with an explanation after every answer.',
-      'Android signed APK slot reserved until the first storefront release is uploaded.',
+      'Active exam codes: 220-1201/1202 and N10-009.',
     ],
-    sha256: '',
-    shaPending: true,
-    sizeBytes: null,
-    downloadHref: '',
-    downloadLabel: 'Signed APK publishing shortly',
-    downloadReady: false,
+    versionLabel: '1.1.0 (Build 4)',
+    sizeBytes: 4092233,
+    sizeMb: '3.90 MB',
+    sizeLabel: '4,092,233 bytes (3.90 MB)',
+    androidLabel: '7.0+',
+    minAndroidSdk: 24,
+    targetSdk: 36,
+    sha256: '7ab416989fb0aac2527b81935780b022e7397f613eceeb2dae68516a683677a2',
+    downloadHref:
+      '/download/com.latewatchdefense.aplusnetwork/LateWatchPrep-APlusNetwork-1.1.0-android.apk',
+    downloadReady: true,
     proEnabled: false,
     proLabel: 'Pro Upgrade coming soon',
     proNote: 'Pro Upgrade coming soon.',
@@ -418,32 +449,62 @@ const comingSoonApps = [
           </article>
 
           {
-            comingSoonApps.map((app) => (
+            signedApps.map((app) => (
               <article class="app-card" data-status={app.status} aria-labelledby={`${app.id}-heading`}>
                 <p class="app-kicker">{app.kicker}</p>
                 <h2 id={`${app.id}-heading`}>{app.name}</h2>
-                <div class="badge-row">
-                  <span class={app.badgeClass}>{app.badge}</span>
+                <div class="badge-row" aria-label={`${app.name} trust badges`}>
+                  {app.badges.map((badge) => (
+                    <span class="version-badge">{badge}</span>
+                  ))}
                 </div>
                 <ul>
                   {app.highlights.map((item) => (
                     <li>{item}</li>
                   ))}
                 </ul>
+                <section class="listing-block" aria-labelledby={`${app.id}-specs-heading`}>
+                  <h3 id={`${app.id}-specs-heading`}>Technical specs</h3>
+                  <dl class="spec-list">
+                    <div>
+                      <dt>Package ID</dt>
+                      <dd>
+                        <code>{app.id}</code>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Version</dt>
+                      <dd>{app.versionLabel}</dd>
+                    </div>
+                    <div>
+                      <dt>Size</dt>
+                      <dd>{app.sizeLabel}</dd>
+                    </div>
+                    <div>
+                      <dt>Android</dt>
+                      <dd>
+                        {app.androidLabel} · minSdk {app.minAndroidSdk} · targetSdk {app.targetSdk}
+                      </dd>
+                    </div>
+                  </dl>
+                </section>
                 <div class="sha-panel">
                   <p class="sha-label">SHA-256 CHECKSUM</p>
-                  <p class="sha-value">Checksum publishes when this Android slot is ready.</p>
+                  <p class="sha-value">{app.sha256}</p>
+                  <p class="sha-size">
+                    {app.sizeMb} · {app.sizeBytes.toLocaleString('en-US')} bytes
+                  </p>
                   <div class="actions">
-                    <button type="button" data-copy-sha="PLACEHOLDER_PENDING_SIGNED_APK_UPLOAD">
+                    <button type="button" data-copy-sha={app.sha256}>
                       Copy SHA-256
                     </button>
                   </div>
                   <p class="status-note" data-copy-note></p>
                 </div>
                 <div class="actions">
-                  <span class="button" aria-disabled="true">
-                    {app.downloadLabel}
-                  </span>
+                  <a class="button button-primary" href={app.downloadHref}>
+                    Download Signed APK
+                  </a>
                   <span class="button" aria-disabled="true">
                     {app.proLabel}
                   </span>
@@ -461,8 +522,8 @@ const comingSoonApps = [
           <h2 id="install-heading">3-step Android direct-install guide</h2>
           <ol class="steps">
             <li>
-              <strong>Download signed APK.</strong> Tap Download Signed APK on the Late Watch Intel™
-              card, then compare the SHA-256 checksum shown on that card.
+              <strong>Download signed APK.</strong> Tap Download Signed APK on the app card, then
+              compare the SHA-256 checksum shown on that card.
             </li>
             <li>
               <strong>Verify SHA-256 and allow install from your browser.</strong> Copy the checksum,

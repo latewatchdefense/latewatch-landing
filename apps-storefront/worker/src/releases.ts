@@ -1,9 +1,20 @@
 export const SCHEMA_VERSION = 1;
 export const MANIFEST_KEY = 'releases/manifest.json';
-export const PLACEHOLDER_SHA256 = 'PLACEHOLDER_PENDING_SIGNED_APK_UPLOAD';
 export const INTEL_SHA256 = '75c32e7a37d68c35c393725ef39fb450e4bdf8109cf276f8d4a3ffb51cd69b72';
 export const INTEL_SIZE_BYTES = 5669401;
 export const INTEL_VERSION_CODE = 11;
+export const PREP_SHA256 = 'b5e9a54081ed501420dbfeffb63294d507cd13372a1bcdef2c1932f8c54d9450';
+export const PREP_SIZE_BYTES = 4313132;
+export const PREP_VERSION_CODE = 5;
+export const PREP_MIN_ANDROID_SDK = 24;
+export const APLUS_SHA256 = '7ab416989fb0aac2527b81935780b022e7397f613eceeb2dae68516a683677a2';
+export const APLUS_SIZE_BYTES = 4092233;
+export const APLUS_VERSION_CODE = 4;
+export const APLUS_MIN_ANDROID_SDK = 24;
+export const SCAM_SHA256 = '3f6818c40520cb466d8906ee592d7d4d5d848c8942cf185e9f4ba618902f5166';
+export const SCAM_SIZE_BYTES = 11236248;
+export const SCAM_VERSION_CODE = 23;
+export const SCAM_MIN_ANDROID_SDK = 26;
 export const APK_CONTENT_TYPE = 'application/vnd.android.package-archive';
 export const SHA256_HEX_PATTERN = /^[0-9a-f]{64}$/i;
 
@@ -56,6 +67,9 @@ export function apkObjectKey(appId: string, version: string, filename: string): 
 
 export function bundledCatalog(origin: string): ReleaseManifest {
   const intelFilename = 'late-watch-intel-1.1.0.apk';
+  const scamFilename = 'ScamAndLogCheck-1.0.21-android.apk';
+  const prepFilename = 'LateWatchPrep-SecPlus-1.1.0-android.apk';
+  const aplusFilename = 'LateWatchPrep-APlusNetwork-1.1.0-android.apk';
   return {
     schemaVersion: SCHEMA_VERSION,
     updatedAt: '2026-12-28T00:00:00.000Z',
@@ -83,56 +97,59 @@ export function bundledCatalog(origin: string): ReleaseManifest {
       {
         appId: 'com.latewatchdefense.scamlogcheck',
         name: 'Scam & Log Check',
-        status: 'coming-soon',
-        latestVersion: null,
-        versionCode: null,
-        minAndroidSdk: null,
-        filename: null,
-        sha256: null,
-        sha256Status: 'unavailable',
-        sizeBytes: null,
-        sizeBytesStatus: 'unavailable',
+        status: 'ready-for-apk',
+        latestVersion: '1.0.21',
+        versionCode: SCAM_VERSION_CODE,
+        minAndroidSdk: SCAM_MIN_ANDROID_SDK,
+        filename: scamFilename,
+        sha256: SCAM_SHA256,
+        sha256Status: 'verified',
+        sizeBytes: SCAM_SIZE_BYTES,
+        sizeBytesStatus: 'verified',
         changelog: [
           'Helps you slow down before you trust a message, link, phone number, call, or log.',
           'On-device checks and log/image text analysis. No account, ads, or tracking.',
+          'Verify the published SHA-256 checksum on apps.latewatchdefense.com before installing a signed APK.',
         ],
-        apkUrl: null,
+        apkUrl: `${origin}/download/com.latewatchdefense.scamlogcheck/${scamFilename}`,
       },
       {
         appId: 'com.latewatchdefense.prep',
         name: 'Late Watch Prep: CompTIA Security+ & CompTIA CySA+',
-        status: 'coming-soon',
-        latestVersion: null,
-        versionCode: null,
-        minAndroidSdk: null,
-        filename: null,
-        sha256: null,
-        sha256Status: 'unavailable',
-        sizeBytes: null,
-        sizeBytesStatus: 'unavailable',
+        status: 'ready-for-apk',
+        latestVersion: '1.1.0',
+        versionCode: PREP_VERSION_CODE,
+        minAndroidSdk: PREP_MIN_ANDROID_SDK,
+        filename: prepFilename,
+        sha256: PREP_SHA256,
+        sha256Status: 'verified',
+        sizeBytes: PREP_SIZE_BYTES,
+        sizeBytesStatus: 'verified',
         changelog: [
           'Independent exam preparation for CompTIA Security+ and CompTIA CySA+.',
-          'Android signed APK slot reserved until the first storefront release is uploaded.',
+          'Free tier is live on the Android storefront. Android Pro Upgrade coming soon.',
+          'Verify the published SHA-256 checksum on apps.latewatchdefense.com before installing a signed APK.',
         ],
-        apkUrl: null,
+        apkUrl: `${origin}/download/com.latewatchdefense.prep/${prepFilename}`,
       },
       {
         appId: 'com.latewatchdefense.aplusnetwork',
         name: 'Late Watch Prep: CompTIA A+ & CompTIA Network+',
-        status: 'coming-soon',
-        latestVersion: null,
-        versionCode: null,
-        minAndroidSdk: null,
-        filename: null,
-        sha256: null,
-        sha256Status: 'unavailable',
-        sizeBytes: null,
-        sizeBytesStatus: 'unavailable',
+        status: 'ready-for-apk',
+        latestVersion: '1.1.0',
+        versionCode: APLUS_VERSION_CODE,
+        minAndroidSdk: APLUS_MIN_ANDROID_SDK,
+        filename: aplusFilename,
+        sha256: APLUS_SHA256,
+        sha256Status: 'verified',
+        sizeBytes: APLUS_SIZE_BYTES,
+        sizeBytesStatus: 'verified',
         changelog: [
           'Independent study companion for CompTIA A+ and CompTIA Network+.',
-          'Android signed APK slot reserved until the first storefront release is uploaded.',
+          'Free tier is live on the Android storefront. Android Pro Upgrade coming soon.',
+          'Verify the published SHA-256 checksum on apps.latewatchdefense.com before installing a signed APK.',
         ],
-        apkUrl: null,
+        apkUrl: `${origin}/download/com.latewatchdefense.aplusnetwork/${aplusFilename}`,
       },
     ],
   };
