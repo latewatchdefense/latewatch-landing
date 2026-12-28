@@ -20,8 +20,10 @@
         "versionCode": 10,
         "minAndroidSdk": 26,
         "filename": "late-watch-intel-1.1.0.apk",
-        "sha256": "PLACEHOLDER_PENDING_SIGNED_APK_UPLOAD",
-        "sizeBytes": null,
+        "sha256": "ca26cd1d63ab0721dfb22145f1db9bebc5201dd0aa2f04f4858633eaee77ba1d",
+        "sha256Status": "verified",
+        "sizeBytes": 5665094,
+        "sizeBytesStatus": "verified",
         "changelog": ["bullet", "bullet"],
         "apkUrl": "https://apps.latewatchdefense.com/download/<app-id>/<filename>"
       }
@@ -29,7 +31,7 @@
   },
   "notes": [
     "Upload signed APKs only after owner approval to provision.",
-    "Replace PLACEHOLDER_PENDING_SIGNED_APK_UPLOAD and null sizeBytes after hashing the signed APK.",
+    "Late Watch Intel 1.1.0 uses the verified Standard signed APK checksum and byte size in this example.",
     "Keep the bucket private. The Worker streams objects through the APKS binding."
   ]
 }

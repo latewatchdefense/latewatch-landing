@@ -10,7 +10,7 @@ const title = 'Late Watch Defense™ Android App Storefront';
 const description =
   'Direct signed Android APKs from Late Watch Defense™ with published SHA-256 checksums for download verification.';
 const canonical = 'https://apps.latewatchdefense.com/';
-const intelSha = 'PLACEHOLDER_PENDING_SIGNED_APK_UPLOAD';
+const intelSha = 'ca26cd1d63ab0721dfb22145f1db9bebc5201dd0aa2f04f4858633eaee77ba1d';
 
 const apps = [
   {
@@ -27,10 +27,10 @@ const apps = [
       'Requires Android 8.0 (API 26) or newer.',
     ],
     sha256: intelSha,
-    shaPending: true,
+    shaPending: false,
     downloadHref: '/download/com.latewatchdefense.intel/late-watch-intel-1.1.0.apk',
-    downloadLabel: 'Signed APK publishing shortly',
-    downloadReady: false,
+    downloadLabel: 'Download Signed APK',
+    downloadReady: true,
     proEnabled: false,
     proLabel: 'Pro Upgrade coming soon',
     proNote:
@@ -213,9 +213,8 @@ const apps = [
           <h2 id="install-heading">3-step Android direct-install guide</h2>
           <ol class="steps">
             <li>
-              <strong>Download signed APK.</strong> When the Late Watch Intel™ card shows an active
-              Download Signed APK button, save that storefront package. Until then the card reads
-              Signed APK publishing shortly.
+              <strong>Download signed APK.</strong> Tap Download Signed APK on the Late Watch Intel™
+              card, then compare the SHA-256 checksum shown on that card.
             </li>
             <li>
               <strong>Verify SHA-256 and allow install from your browser.</strong> Copy the checksum,

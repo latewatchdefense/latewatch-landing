@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bundledCatalog, PLACEHOLDER_SHA256 } from '../src/releases';
+import { bundledCatalog, INTEL_SHA256, INTEL_SIZE_BYTES, PLACEHOLDER_SHA256 } from '../src/releases';
 import { dispatch, expectSecurityHeaders, ORIGIN, readJson } from './helpers';
 
 describe('GET /releases.json', () => {
@@ -32,9 +32,9 @@ describe('GET /releases.json', () => {
       latestVersion: '1.1.0',
       versionCode: 10,
       minAndroidSdk: 26,
-      sha256: PLACEHOLDER_SHA256,
-      sha256Status: 'pending',
-      sizeBytes: null,
+      sha256: INTEL_SHA256,
+      sha256Status: 'verified',
+      sizeBytes: INTEL_SIZE_BYTES,
     });
     expect(body.apps[0].changelog.length).toBeGreaterThan(0);
     expect(body.apps[0].apkUrl).toBe(

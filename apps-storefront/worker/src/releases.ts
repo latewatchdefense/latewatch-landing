@@ -1,6 +1,8 @@
 export const SCHEMA_VERSION = 1;
 export const MANIFEST_KEY = 'releases/manifest.json';
 export const PLACEHOLDER_SHA256 = 'PLACEHOLDER_PENDING_SIGNED_APK_UPLOAD';
+export const INTEL_SHA256 = 'ca26cd1d63ab0721dfb22145f1db9bebc5201dd0aa2f04f4858633eaee77ba1d';
+export const INTEL_SIZE_BYTES = 5665094;
 export const APK_CONTENT_TYPE = 'application/vnd.android.package-archive';
 export const SHA256_HEX_PATTERN = /^[0-9a-f]{64}$/i;
 
@@ -65,10 +67,10 @@ export function bundledCatalog(origin: string): ReleaseManifest {
         versionCode: 10,
         minAndroidSdk: 26,
         filename: intelFilename,
-        sha256: PLACEHOLDER_SHA256,
-        sha256Status: 'pending',
-        sizeBytes: null,
-        sizeBytesStatus: 'placeholder',
+        sha256: INTEL_SHA256,
+        sha256Status: 'verified',
+        sizeBytes: INTEL_SIZE_BYTES,
+        sizeBytesStatus: 'verified',
         changelog: [
           'Command tab with Instant Security Shield, Live Pocket SOC Pulse, and Today\'s Brief.',
           'Navigation updated to Command, Threats, My Gear, and Network.',
