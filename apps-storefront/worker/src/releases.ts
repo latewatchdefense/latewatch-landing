@@ -1,8 +1,9 @@
 export const SCHEMA_VERSION = 1;
 export const MANIFEST_KEY = 'releases/manifest.json';
 export const PLACEHOLDER_SHA256 = 'PLACEHOLDER_PENDING_SIGNED_APK_UPLOAD';
-export const INTEL_SHA256 = 'ca26cd1d63ab0721dfb22145f1db9bebc5201dd0aa2f04f4858633eaee77ba1d';
-export const INTEL_SIZE_BYTES = 5665094;
+export const INTEL_SHA256 = '75c32e7a37d68c35c393725ef39fb450e4bdf8109cf276f8d4a3ffb51cd69b72';
+export const INTEL_SIZE_BYTES = 5669401;
+export const INTEL_VERSION_CODE = 11;
 export const APK_CONTENT_TYPE = 'application/vnd.android.package-archive';
 export const SHA256_HEX_PATTERN = /^[0-9a-f]{64}$/i;
 
@@ -64,7 +65,7 @@ export function bundledCatalog(origin: string): ReleaseManifest {
         name: 'Late Watch Intel™',
         status: 'ready-for-apk',
         latestVersion: '1.1.0',
-        versionCode: 10,
+        versionCode: INTEL_VERSION_CODE,
         minAndroidSdk: 26,
         filename: intelFilename,
         sha256: INTEL_SHA256,

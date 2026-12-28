@@ -10,7 +10,16 @@ const title = 'Late Watch Defense™ Android App Storefront';
 const description =
   'Direct signed Android APKs from Late Watch Defense™ with published SHA-256 checksums for download verification.';
 const canonical = 'https://apps.latewatchdefense.com/';
-const intelSha = 'ca26cd1d63ab0721dfb22145f1db9bebc5201dd0aa2f04f4858633eaee77ba1d';
+const intelSha = '75c32e7a37d68c35c393725ef39fb450e4bdf8109cf276f8d4a3ffb51cd69b72';
+const intelSizeBytes = 5669401;
+const intelPrivacyHref = 'https://latewatchdefense.com/late-watch-intel/privacy/';
+const intelTermsHref = 'https://latewatchdefense.com/late-watch-intel/terms/';
+
+const intelPlans = [
+  { id: 'monthly', label: 'Monthly', price: '$2.99/mo' },
+  { id: 'yearly', label: 'Yearly', price: '$19.99/yr' },
+  { id: 'lifetime', label: 'Lifetime', price: '$49.99' },
+];
 
 const apps = [
   {
@@ -18,7 +27,7 @@ const apps = [
     kicker: '01 · ANDROID STOREFRONT',
     name: 'Late Watch Intel™',
     status: 'ready-for-apk',
-    badge: 'v1.1.0 · Build 10',
+    badge: 'v1.1.0 · Build 11',
     badgeClass: 'version-badge',
     highlights: [
       'Command tab with Instant Security Shield, Live Pocket SOC Pulse, and Today\'s Brief.',
@@ -28,13 +37,13 @@ const apps = [
     ],
     sha256: intelSha,
     shaPending: false,
+    sizeBytes: intelSizeBytes,
     downloadHref: '/download/com.latewatchdefense.intel/late-watch-intel-1.1.0.apk',
     downloadLabel: 'Download Signed APK',
     downloadReady: true,
-    proEnabled: false,
-    proLabel: 'Pro Upgrade coming soon',
-    proNote:
-      'Pro Upgrade is coming soon. It stays unavailable until an Android build can redeem storefront licenses and the Privacy Policy and Terms of Use cover Stripe billing, cancellations, refunds, and non-transferability with Google Play and the Apple App Store.',
+    proEnabled: true,
+    proLabel: 'Pro Upgrade',
+    proNote: '',
   },
   {
     id: 'com.latewatchdefense.scamlogcheck',
@@ -50,12 +59,13 @@ const apps = [
     ],
     sha256: '',
     shaPending: true,
+    sizeBytes: null,
     downloadHref: '',
-    downloadLabel: 'Download Signed APK',
+    downloadLabel: 'Signed APK publishing shortly',
     downloadReady: false,
     proEnabled: false,
-    proLabel: 'Pro Upgrade (Stripe)',
-    proNote: 'Pro Upgrade opens after this Android slot leaves Coming Soon.',
+    proLabel: 'Pro Upgrade coming soon',
+    proNote: 'Pro Upgrade coming soon.',
   },
   {
     id: 'com.latewatchdefense.prep',
@@ -71,12 +81,13 @@ const apps = [
     ],
     sha256: '',
     shaPending: true,
+    sizeBytes: null,
     downloadHref: '',
-    downloadLabel: 'Download Signed APK',
+    downloadLabel: 'Signed APK publishing shortly',
     downloadReady: false,
     proEnabled: false,
-    proLabel: 'Pro Upgrade (Stripe)',
-    proNote: 'Pro Upgrade opens after this Android slot leaves Coming Soon.',
+    proLabel: 'Pro Upgrade coming soon',
+    proNote: 'Pro Upgrade coming soon.',
   },
   {
     id: 'com.latewatchdefense.aplusnetwork',
@@ -92,12 +103,13 @@ const apps = [
     ],
     sha256: '',
     shaPending: true,
+    sizeBytes: null,
     downloadHref: '',
-    downloadLabel: 'Download Signed APK',
+    downloadLabel: 'Signed APK publishing shortly',
     downloadReady: false,
     proEnabled: false,
-    proLabel: 'Pro Upgrade (Stripe)',
-    proNote: 'Pro Upgrade opens after this Android slot leaves Coming Soon.',
+    proLabel: 'Pro Upgrade coming soon',
+    proNote: 'Pro Upgrade coming soon.',
   },
 ];
 ---
@@ -164,6 +176,11 @@ const apps = [
                         ? 'PLACEHOLDER_PENDING_SIGNED_APK_UPLOAD — checksum publishes with the signed APK.'
                         : app.sha256}
                   </p>
+                  {app.sizeBytes ? (
+                    <p class="sha-size">
+                      {`${(app.sizeBytes / (1024 * 1024)).toFixed(1)} MB · ${app.sizeBytes.toLocaleString('en-US')} bytes`}
+                    </p>
+                  ) : null}
                   <div class="actions">
                     <button
                       type="button"
@@ -174,6 +191,25 @@ const apps = [
                   </div>
                   <p class="status-note" data-copy-note></p>
                 </div>
+                {app.proEnabled ? (
+                  <fieldset class="plan-selector" data-plan-selector>
+                    <legend>Choose a Pro plan</legend>
+                    <div class="plan-options">
+                      {intelPlans.map((plan) => (
+                        <label class="plan-option">
+                          <input
+                            type="radio"
+                            name={`${app.id}-plan`}
+                            value={plan.id}
+                            checked={plan.id === 'yearly'}
+                          />
+                          <span class="plan-name">{plan.label}</span>
+                          <span class="plan-price">{plan.price}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                ) : null}
                 <div class="actions">
                   {app.downloadReady ? (
                     <a class="button button-primary" href={app.downloadHref}>
@@ -200,9 +236,24 @@ const apps = [
                     </span>
                   )}
                 </div>
-                <p class="checkout-note" data-checkout-note>
-                  {app.proNote}
-                </p>
+                {app.proEnabled ? (
+                  <>
+                    <p class="checkout-note" data-checkout-note>
+                      Direct Android Pro upgrade is processed by Stripe at $2.99/mo, $19.99/yr, or
+                      $49.99 lifetime. It unlocks Pro in the direct-download Android build (1.1.0
+                      Build 11+) and is non-transferable between the direct Android storefront and
+                      Apple App Store / Google Play. Stripe billing and refunds are covered in the
+                      Late Watch Intel™{' '}
+                      <a href={intelPrivacyHref}>Privacy Policy</a> and{' '}
+                      <a href={intelTermsHref}>Terms of Service</a>.
+                    </p>
+                    <p class="checkout-error" data-checkout-error role="alert" hidden></p>
+                  </>
+                ) : (
+                  <p class="checkout-note" data-checkout-note>
+                    {app.proNote}
+                  </p>
+                )}
               </article>
             ))
           }
@@ -236,9 +287,9 @@ const apps = [
           CompTIA, Security+, CySA+, A+, and Network+ are trademarks of CompTIA, Inc.
         </p>
         <p>
-          <a href="https://latewatchdefense.com/late-watch-intel/privacy/">Late Watch Intel™ Privacy Policy</a>
+          <a href={intelPrivacyHref}>Late Watch Intel™ Privacy Policy</a>
           ·
-          <a href="https://latewatchdefense.com/late-watch-intel/terms/">Terms of Use</a>
+          <a href={intelTermsHref}>Terms of Service</a>
         </p>
       </footer>
     </div>

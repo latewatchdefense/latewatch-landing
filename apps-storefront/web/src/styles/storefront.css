@@ -265,6 +265,67 @@ a {
   color: var(--cyan);
 }
 
+.sha-size {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.plan-selector {
+  margin: 0 0 0.85rem;
+  padding: 0.7rem 0.75rem 0.8rem;
+  border: 1px solid var(--hairline);
+  background: rgba(10, 13, 18, 0.4);
+}
+
+.plan-selector legend {
+  padding: 0 0.25rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+}
+
+.plan-options {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.plan-option {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--hairline);
+  background: rgba(10, 13, 18, 0.45);
+  cursor: pointer;
+}
+
+.plan-option:has(input:checked) {
+  border-color: rgba(249, 156, 0, 0.7);
+  box-shadow: 0 0 12px rgba(249, 156, 0, 0.12);
+}
+
+.plan-option input {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--amber);
+}
+
+.plan-name {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.plan-price {
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -307,11 +368,20 @@ button:disabled,
 }
 
 .status-note,
-.checkout-note {
+.checkout-note,
+.checkout-error {
   min-height: 1.2rem;
   margin: 0.55rem 0 0;
   color: var(--muted);
   font-size: 0.82rem;
+}
+
+.checkout-error {
+  color: var(--crimson);
+}
+
+.checkout-error[hidden] {
+  display: none;
 }
 
 .guide {
@@ -366,6 +436,21 @@ button:disabled,
 
 .site-footer p {
   margin: 0 0 0.55rem;
+}
+
+@media (min-width: 640px) {
+  .plan-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .plan-option {
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  .plan-price {
+    grid-column: 2;
+  }
 }
 
 @media (min-width: 840px) {
