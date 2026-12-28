@@ -1,0 +1,31 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "latewatch-stripe-checkout",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-26",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "logs": { "enabled": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.01 }
+  },
+  "vars": {
+    "STRIPE_MODE": "test",
+    "STRIPE_AUTOMATIC_TAX_ENABLED": "false",
+    "SITE_ORIGIN": "https://latewatchdefense.com"
+  },
+  "secrets": {
+    "required": ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "latewatch-stripe-orders",
+      "database_id": "2313f79f-6670-44e5-95f0-699a2d0108b7",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

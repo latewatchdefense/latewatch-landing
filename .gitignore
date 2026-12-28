@@ -3,3 +3,7 @@ dist/
 dist-cron/
 .astro/
 .DS_Store
+.dev.vars
+.wrangler/
+workers/stripe-checkout/.dev.vars
+workers/stripe-checkout/.wrangler/
