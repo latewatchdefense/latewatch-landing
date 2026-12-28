@@ -25,6 +25,8 @@ The home route is `index`. Copy is the recommended landing draft: hero, about, c
 
 `/cram-sheets` lists the free CompTIA Security+ PBQ and CompTIA CySA+ PDF downloads. The list lives in `src/data/cram-sheets.json`. Sheets tagged with a `SY0-` exam appear under CompTIA Security+ PBQ cram sheets. Sheets tagged `CS0-004` appear under CompTIA CySA+ cram sheets.
 
+`/study-guides` lists the free CompTIA CySA+ V4 (CS0-004) study-guide PDFs. Metadata lives in `src/data/study-guides.ts`. The files themselves are static downloads under `public/downloads/cysa-v4/`.
+
 Each sheet needs `slug`, `code`, `title`, `exams`, `pages`, `summary`, and `pdfFileId`. Security+ PBQ sheets also keep `episodeTitle`. `folderUrl` and `preview` are optional: omit `folderUrl` to hide the Drive folder link, and omit `preview` to show the sheet code in the card. A `preview` value such as `cysa-01-preview.png` points at a page-1 image in `src/assets/cram-sheets/`. Existing previews are 1275×1650 PNG. Both the page and the download allowlist read that file, so one complete entry updates `/cram-sheets` and `dist/_worker.js` on the next build. `npm run build` fails and names the slug and field if `pages`, `summary`, or `pdfFileId` is missing, so an unfinished sheet cannot ship.
 
 To add PBQ-05 or a later CySA+ sheet, append one complete object to that file.
