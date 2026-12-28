@@ -1,0 +1,16 @@
+# Late Watch Defense™ Android App Storefront
+
+Standalone storefront for `https://apps.latewatchdefense.com`.
+
+- `worker/` — Cloudflare Worker, R2 APK streaming, release JSON, Stripe Checkout hooks
+- `web/` — Astro static UI matching the `/live/` midnight-indigo HUD
+- `DEPLOYMENT-CHECKLIST.md` — resources to create only after explicit approval
+
+The existing root `latewatchdefense.com` site is separate and is not modified by this directory.
+
+## Local checks
+
+```bash
+cd worker && npm ci && npm test && npx tsc --noEmit
+cd ../web && npm ci && npm run build
+```
