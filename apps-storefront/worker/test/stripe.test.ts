@@ -167,6 +167,7 @@ describe('POST /api/storefront/license/verify', () => {
           status: 'paid',
           customer_email: null,
           license_token: null,
+          expires_at: null,
           created_at: '2026-12-28T00:00:00.000Z',
           updated_at: '2026-12-28T00:00:00.000Z',
         }),
@@ -176,7 +177,15 @@ describe('POST /api/storefront/license/verify', () => {
     expect(response.status).toBe(200);
     const body = await readJson<{
       ok: boolean;
-      unlock: { alg: string; curve: string; appId: string; plan: string; signature: string };
+      unlock: {
+        alg: string;
+        curve: string;
+        appId: string;
+        plan: string;
+        signature: string;
+        issuedAt: string;
+        expiresAt: string | null;
+      };
     }>(response);
     expect(body.ok).toBe(true);
     expect(body.unlock).toMatchObject({
@@ -186,6 +195,96 @@ describe('POST /api/storefront/license/verify', () => {
       plan: 'lifetime',
     });
     expect(body.unlock.signature).toBeTruthy();
+    expect(body.unlock.expiresAt).toBeNull();
+  });
+
+  it('sets monthly and yearly unlock expiration from issuedAt', async () => {
+    const pem = await generateP256Pkcs8Pem();
+    const monthly = await dispatch(
+      '/api/storefront/license/verify',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ session_id: 'cs_test_monthly' }),
+      },
+      baseEnv({
+        LICENSE_SIGNING_KEY: pem,
+        DB: createMemoryD1({
+          id: 'ord_monthly',
+          session_id: 'cs_test_monthly',
+          app_id: 'com.latewatchdefense.intel',
+          plan: 'monthly',
+          status: 'paid',
+          customer_email: null,
+          license_token: null,
+          expires_at: null,
+          created_at: '2026-12-28T00:00:00.000Z',
+          updated_at: '2026-12-28T00:00:00.000Z',
+        }),
+      }),
+    );
+    const monthlyBody = await readJson<{ unlock: { issuedAt: string; expiresAt: string } }>(monthly);
+    expect(Date.parse(monthlyBody.unlock.expiresAt) - Date.parse(monthlyBody.unlock.issuedAt)).toBe(
+      30 * 24 * 60 * 60 * 1000,
+    );
+
+    const yearly = await dispatch(
+      '/api/storefront/license/verify',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ session_id: 'cs_test_yearly' }),
+      },
+      baseEnv({
+        LICENSE_SIGNING_KEY: pem,
+        DB: createMemoryD1({
+          id: 'ord_yearly',
+          session_id: 'cs_test_yearly',
+          app_id: 'com.latewatchdefense.intel',
+          plan: 'yearly',
+          status: 'paid',
+          customer_email: null,
+          license_token: null,
+          expires_at: null,
+          created_at: '2026-12-28T00:00:00.000Z',
+          updated_at: '2026-12-28T00:00:00.000Z',
+        }),
+      }),
+    );
+    const yearlyBody = await readJson<{ unlock: { issuedAt: string; expiresAt: string } }>(yearly);
+    expect(Date.parse(yearlyBody.unlock.expiresAt) - Date.parse(yearlyBody.unlock.issuedAt)).toBe(
+      365 * 24 * 60 * 60 * 1000,
+    );
+  });
+
+  it('keeps a stored D1 expires_at when it is later than issuedAt', async () => {
+    const pem = await generateP256Pkcs8Pem();
+    const stored = '2028-01-15T00:00:00.000Z';
+    const response = await dispatch(
+      '/api/storefront/license/verify',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ session_id: 'cs_test_stored_exp' }),
+      },
+      baseEnv({
+        LICENSE_SIGNING_KEY: pem,
+        DB: createMemoryD1({
+          id: 'ord_stored',
+          session_id: 'cs_test_stored_exp',
+          app_id: 'com.latewatchdefense.intel',
+          plan: 'monthly',
+          status: 'paid',
+          customer_email: null,
+          license_token: null,
+          expires_at: stored,
+          created_at: '2026-12-28T00:00:00.000Z',
+          updated_at: '2026-12-28T00:00:00.000Z',
+        }),
+      }),
+    );
+    const body = await readJson<{ unlock: { expiresAt: string } }>(response);
+    expect(body.unlock.expiresAt).toBe(stored);
   });
 
   it('returns 404 when the order is missing', async () => {

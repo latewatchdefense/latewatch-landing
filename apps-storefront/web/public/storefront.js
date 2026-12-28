@@ -1,5 +1,3 @@
-const CHECKOUT_ENDPOINT = '/api/storefront/checkout';
-
 function setNote(element, message) {
   if (element) element.textContent = message;
 }
@@ -33,47 +31,6 @@ document.querySelectorAll('[data-copy-sha]').forEach((button) => {
       setNote(note, 'SHA-256 copied.');
     } catch {
       setNote(note, 'Copy failed. Select the checksum and copy it manually.');
-    }
-  });
-});
-
-document.querySelectorAll('[data-pro-upgrade]').forEach((button) => {
-  button.addEventListener('click', async () => {
-    const appId = button.getAttribute('data-app-id');
-    const plan = button.getAttribute('data-plan') || 'yearly';
-    const note = button.closest('.app-card')?.querySelector('[data-checkout-note]');
-    button.setAttribute('disabled', 'true');
-    setNote(note, 'Checking Pro Upgrade availability…');
-
-    try {
-      const response = await fetch(CHECKOUT_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ appId, plan }),
-      });
-      const payload = await response.json().catch(() => ({}));
-
-      if (response.ok && payload.url) {
-        window.location.assign(payload.url);
-        return;
-      }
-
-      if (response.status === 503 || response.status === 404 || !payload.error) {
-        setNote(
-          note,
-          'Pro Upgrade is in sandbox / coming-soon state. Stripe Checkout is not live on this storefront yet.',
-        );
-        return;
-      }
-
-      setNote(note, payload.error || 'Pro Upgrade is unavailable right now.');
-    } catch {
-      setNote(
-        note,
-        'Pro Upgrade is in sandbox / coming-soon state. Stripe Checkout is not reachable from this preview.',
-      );
-    } finally {
-      button.removeAttribute('disabled');
     }
   });
 });

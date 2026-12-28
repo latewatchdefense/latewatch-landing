@@ -28,7 +28,7 @@
     ]
   },
   "notes": [
-    "Upload signed APKs only after Lars approves provisioning.",
+    "Upload signed APKs only after owner approval to provision.",
     "Replace PLACEHOLDER_PENDING_SIGNED_APK_UPLOAD and null sizeBytes after hashing the signed APK.",
     "Keep the bucket private. The Worker streams objects through the APKS binding."
   ]

@@ -7,6 +7,7 @@ import {
   findApp,
   isKnownAppId,
   MANIFEST_KEY,
+  isValidSha256,
   normalizeManifest,
   type ReleaseManifest,
 } from './releases';
@@ -18,6 +19,7 @@ import {
   stripeMode,
   validateCheckoutInput,
   type CheckoutRequestBody,
+  licenseExpiresAt,
   type LicenseVerifyBody,
   type StripeOrderRow,
 } from './stripe';
@@ -207,8 +209,10 @@ async function handleDownload(
     'Content-Type': APK_CONTENT_TYPE,
     'Content-Disposition': `attachment; filename="${filename}"`,
     'Cache-Control': 'public, max-age=3600',
-    'X-APK-SHA256': app.sha256 ?? '',
   });
+  if (isValidSha256(app.sha256)) {
+    headers.set('X-APK-SHA256', app.sha256);
+  }
   if (typeof object.size === 'number') {
     headers.set('Content-Length', String(object.size));
   }
@@ -342,12 +346,12 @@ async function handleLicenseVerify(request: Request, env: StorefrontEnv): Promis
 
   const order = sessionId
     ? await env.DB.prepare(
-        'SELECT id, session_id, app_id, plan, status, customer_email, license_token, created_at, updated_at FROM stripe_orders WHERE session_id = ?',
+        'SELECT id, session_id, app_id, plan, status, customer_email, license_token, expires_at, created_at, updated_at FROM stripe_orders WHERE session_id = ?',
       )
         .bind(sessionId)
         .first<StripeOrderRow>()
     : await env.DB.prepare(
-        'SELECT id, session_id, app_id, plan, status, customer_email, license_token, created_at, updated_at FROM stripe_orders WHERE license_token = ?',
+        'SELECT id, session_id, app_id, plan, status, customer_email, license_token, expires_at, created_at, updated_at FROM stripe_orders WHERE license_token = ?',
       )
         .bind(licenseToken)
         .first<StripeOrderRow>();
@@ -367,7 +371,7 @@ async function handleLicenseVerify(request: Request, env: StorefrontEnv): Promis
     appId: order.app_id,
     plan: order.plan,
     issuedAt,
-    expiresAt: order.plan === 'lifetime' ? null : issuedAt,
+    expiresAt: licenseExpiresAt(order.plan, issuedAt, order.expires_at),
   });
 
   return jsonResponse({

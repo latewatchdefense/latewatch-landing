@@ -2,6 +2,11 @@ export const SCHEMA_VERSION = 1;
 export const MANIFEST_KEY = 'releases/manifest.json';
 export const PLACEHOLDER_SHA256 = 'PLACEHOLDER_PENDING_SIGNED_APK_UPLOAD';
 export const APK_CONTENT_TYPE = 'application/vnd.android.package-archive';
+export const SHA256_HEX_PATTERN = /^[0-9a-f]{64}$/i;
+
+export function isValidSha256(value: string | null | undefined): value is string {
+  return typeof value === 'string' && SHA256_HEX_PATTERN.test(value);
+}
 
 export type AppStatus = 'ready-for-apk' | 'coming-soon';
 
@@ -14,7 +19,7 @@ export interface AppRelease {
   minAndroidSdk: number | null;
   filename: string | null;
   sha256: string | null;
-  sha256Status: 'placeholder' | 'verified' | 'unavailable';
+  sha256Status: 'pending' | 'verified' | 'unavailable';
   sizeBytes: number | null;
   sizeBytesStatus: 'placeholder' | 'verified' | 'unavailable';
   changelog: string[];
@@ -61,14 +66,14 @@ export function bundledCatalog(origin: string): ReleaseManifest {
         minAndroidSdk: 26,
         filename: intelFilename,
         sha256: PLACEHOLDER_SHA256,
-        sha256Status: 'placeholder',
+        sha256Status: 'pending',
         sizeBytes: null,
         sizeBytesStatus: 'placeholder',
         changelog: [
           'Command tab with Instant Security Shield, Live Pocket SOC Pulse, and Today\'s Brief.',
           'Navigation updated to Command, Threats, My Gear, and Network.',
-          'Android DNS Monitor path hardened for on-device DNS SIEM.',
-          'In-app update checks against the signed APK SHA-256 published on this storefront.',
+          'Android DNS Monitor hardened. It reads DNS queries on-device, forwards UDP/53 queries to Cloudflare (1.1.1.1) or Google (8.8.8.8), and does not inspect or block non-DNS traffic.',
+          'Verify the published SHA-256 checksum on apps.latewatchdefense.com before installing a signed APK.',
         ],
         apkUrl: `${origin}/download/com.latewatchdefense.intel/${intelFilename}`,
       },
@@ -155,12 +160,9 @@ function normalizeShaStatus(
   sha256: string | null,
   explicit: unknown,
 ): AppRelease['sha256Status'] {
-  if (explicit === 'placeholder' || explicit === 'verified' || explicit === 'unavailable') {
-    return explicit;
-  }
-  if (!sha256) return 'unavailable';
-  if (sha256 === PLACEHOLDER_SHA256 || sha256.startsWith('PLACEHOLDER_')) return 'placeholder';
-  return 'verified';
+  if (isValidSha256(sha256)) return 'verified';
+  if (!sha256 && explicit === 'unavailable') return 'unavailable';
+  return 'pending';
 }
 
 function normalizeSizeStatus(

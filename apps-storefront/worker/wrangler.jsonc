@@ -27,7 +27,7 @@
       "bucket_name": "latewatch-android-apks"
     }
   ]
-  // Optional D1 binding aligned with STRIPE-01. Do not provision until Lars approves.
+  // Optional D1 binding aligned with STRIPE-01. Do not provision until owner approval.
   // Database name: latewatch-stripe-orders
   // After creation, uncomment and replace the placeholder id:
   // "d1_databases": [

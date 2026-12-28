@@ -8,7 +8,7 @@ import '../styles/storefront.css';
 
 const title = 'Late Watch Defense™ Android App Storefront';
 const description =
-  'Direct signed Android APKs from Late Watch Defense™ with SHA-256 verification and in-app update checks.';
+  'Direct signed Android APKs from Late Watch Defense™ with published SHA-256 checksums for download verification.';
 const canonical = 'https://apps.latewatchdefense.com/';
 const intelSha = 'PLACEHOLDER_PENDING_SIGNED_APK_UPLOAD';
 
@@ -23,15 +23,18 @@ const apps = [
     highlights: [
       'Command tab with Instant Security Shield, Live Pocket SOC Pulse, and Today\'s Brief.',
       'Navigation updated to Command, Threats, My Gear, and Network.',
-      'Android DNS Monitor path hardened for on-device DNS SIEM.',
+      'Android DNS Monitor hardened. It reads DNS queries on-device, forwards UDP/53 queries to Cloudflare (1.1.1.1) or Google (8.8.8.8), and does not inspect or block non-DNS traffic.',
       'Requires Android 8.0 (API 26) or newer.',
     ],
     sha256: intelSha,
     shaPending: true,
     downloadHref: '/download/com.latewatchdefense.intel/late-watch-intel-1.1.0.apk',
-    downloadLabel: 'Download Signed APK',
-    downloadReady: true,
-    proEnabled: true,
+    downloadLabel: 'Signed APK publishing shortly',
+    downloadReady: false,
+    proEnabled: false,
+    proLabel: 'Pro Upgrade coming soon',
+    proNote:
+      'Pro Upgrade is coming soon. It stays unavailable until an Android build can redeem storefront licenses and the Privacy Policy and Terms of Use cover Stripe billing, cancellations, refunds, and non-transferability with Google Play and the Apple App Store.',
   },
   {
     id: 'com.latewatchdefense.scamlogcheck',
@@ -51,6 +54,8 @@ const apps = [
     downloadLabel: 'Download Signed APK',
     downloadReady: false,
     proEnabled: false,
+    proLabel: 'Pro Upgrade (Stripe)',
+    proNote: 'Pro Upgrade opens after this Android slot leaves Coming Soon.',
   },
   {
     id: 'com.latewatchdefense.prep',
@@ -70,6 +75,8 @@ const apps = [
     downloadLabel: 'Download Signed APK',
     downloadReady: false,
     proEnabled: false,
+    proLabel: 'Pro Upgrade (Stripe)',
+    proNote: 'Pro Upgrade opens after this Android slot leaves Coming Soon.',
   },
   {
     id: 'com.latewatchdefense.aplusnetwork',
@@ -89,6 +96,8 @@ const apps = [
     downloadLabel: 'Download Signed APK',
     downloadReady: false,
     proEnabled: false,
+    proLabel: 'Pro Upgrade (Stripe)',
+    proNote: 'Pro Upgrade opens after this Android slot leaves Coming Soon.',
   },
 ];
 ---
@@ -123,13 +132,12 @@ const apps = [
           <h1 id="hero-heading">Late Watch Defense™ Android App Storefront</h1>
           <p class="lede">
             Direct signed APKs for Late Watch Defense™ Android apps. Every published package is
-            listed with a SHA-256 checksum so you can verify the download before install, and
-            Late Watch Intel™ can check for SHA-256-verified updates from inside the app.
+            listed with a SHA-256 checksum so you can verify the download before install.
           </p>
           <ul class="hero-points">
             <li>Direct signed APK downloads hosted for apps.latewatchdefense.com.</li>
             <li>SHA-256 verification on this page before you install.</li>
-            <li>In-app update checks against the published checksum after the first install.</li>
+            <li>Return to this storefront for a newer signed APK and compare its published SHA-256.</li>
           </ul>
         </section>
 
@@ -173,7 +181,7 @@ const apps = [
                     </a>
                   ) : (
                     <span class="button" aria-disabled="true">
-                      Download Signed APK
+                      {app.downloadLabel}
                     </span>
                   )}
                   {app.proEnabled ? (
@@ -184,18 +192,16 @@ const apps = [
                       data-app-id={app.id}
                       data-plan="yearly"
                     >
-                      Pro Upgrade (Stripe)
+                      {app.proLabel}
                     </button>
                   ) : (
                     <span class="button" aria-disabled="true">
-                      Pro Upgrade (Stripe)
+                      {app.proLabel}
                     </span>
                   )}
                 </div>
                 <p class="checkout-note" data-checkout-note>
-                  {app.proEnabled
-                    ? 'Pro Upgrade uses Stripe Hosted Checkout in sandbox until live secrets are provisioned.'
-                    : 'Pro Upgrade opens after this Android slot leaves Coming Soon.'}
+                  {app.proNote}
                 </p>
               </article>
             ))
@@ -207,18 +213,19 @@ const apps = [
           <h2 id="install-heading">3-step Android direct-install guide</h2>
           <ol class="steps">
             <li>
-              <strong>Download signed APK.</strong> Use Download Signed APK on the Late Watch Intel™
-              card to save the current storefront package.
+              <strong>Download signed APK.</strong> When the Late Watch Intel™ card shows an active
+              Download Signed APK button, save that storefront package. Until then the card reads
+              Signed APK publishing shortly.
             </li>
             <li>
               <strong>Verify SHA-256 and allow install from your browser.</strong> Copy the checksum,
-              confirm it matches the downloaded file, then allow installs from your browser if Android
-              asks.
+              confirm it matches the downloaded file, then use Android's Install unknown apps setting
+              for your browser if Android asks. Leave Google Play Protect turned on.
             </li>
             <li>
-              <strong>Install and get one-tap SHA-256-verified updates inside the app.</strong> After
-              the first install, Late Watch Intel™ can check this storefront for a newer signed APK
-              and confirm the published SHA-256.
+              <strong>Install, then check this storefront for later releases.</strong> After install,
+              return to apps.latewatchdefense.com, download the newer signed APK, and compare its
+              published SHA-256 checksum.
             </li>
           </ol>
         </section>

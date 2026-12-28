@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { APK_CONTENT_TYPE, PLACEHOLDER_SHA256 } from '../src/releases';
+import { APK_CONTENT_TYPE } from '../src/releases';
 import { baseEnv, createMemoryR2, dispatch, expectSecurityHeaders } from './helpers';
 
 const INTEL_KEY = 'apks/com.latewatchdefense.intel/1.1.0/late-watch-intel-1.1.0.apk';
@@ -25,8 +25,45 @@ describe('GET /download/<app-id>/<filename>', () => {
     );
     expect(response.headers.get('X-Content-Type-Options')).toBe('nosniff');
     expect(response.headers.get('Cache-Control')).toBe('public, max-age=3600');
-    expect(response.headers.get('X-APK-SHA256')).toBe(PLACEHOLDER_SHA256);
+    expect(response.headers.get('X-APK-SHA256')).toBeNull();
     expect(await response.text()).toBe('fake-signed-apk');
+  });
+
+  it('emits X-APK-SHA256 only for a valid 64-hex checksum', async () => {
+    const validSha = 'b'.repeat(64);
+    const live = {
+      schemaVersion: 1,
+      updatedAt: '2026-12-28T12:00:00.000Z',
+      apps: [
+        {
+          appId: 'com.latewatchdefense.intel',
+          name: 'Late Watch Intel™',
+          status: 'ready-for-apk',
+          latestVersion: '1.1.0',
+          versionCode: 10,
+          minAndroidSdk: 26,
+          filename: 'late-watch-intel-1.1.0.apk',
+          sha256: validSha,
+          sha256Status: 'verified',
+          sizeBytes: APK_BYTES.byteLength,
+          changelog: ['Signed APK uploaded.'],
+        },
+      ],
+    };
+
+    const response = await dispatch(
+      '/download/com.latewatchdefense.intel/late-watch-intel-1.1.0.apk',
+      {},
+      baseEnv({
+        APKS: createMemoryR2({
+          'releases/manifest.json': JSON.stringify(live),
+          [INTEL_KEY]: { body: APK_BYTES },
+        }),
+      }),
+    );
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get('X-APK-SHA256')).toBe(validSha);
   });
 
   it('returns JSON 404 when the APK has not been uploaded', async () => {

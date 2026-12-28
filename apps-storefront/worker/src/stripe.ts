@@ -33,8 +33,32 @@ export interface StripeOrderRow {
   status: string;
   customer_email: string | null;
   license_token: string | null;
+  expires_at: string | null;
   created_at: string;
   updated_at: string;
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export function licenseExpiresAt(
+  plan: string,
+  issuedAt: string,
+  storedExpiresAt?: string | null,
+): string | null {
+  if (plan === 'lifetime') return null;
+
+  const issuedMs = Date.parse(issuedAt);
+  const durationDays = plan === 'yearly' ? 365 : 30;
+  const computed = new Date(issuedMs + durationDays * DAY_MS).toISOString();
+
+  if (storedExpiresAt) {
+    const storedMs = Date.parse(storedExpiresAt);
+    if (!Number.isNaN(storedMs) && storedMs > issuedMs) {
+      return new Date(storedMs).toISOString();
+    }
+  }
+
+  return computed;
 }
 
 export interface OfflineUnlockToken {

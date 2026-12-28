@@ -33,7 +33,7 @@ describe('GET /releases.json', () => {
       versionCode: 10,
       minAndroidSdk: 26,
       sha256: PLACEHOLDER_SHA256,
-      sha256Status: 'placeholder',
+      sha256Status: 'pending',
       sizeBytes: null,
     });
     expect(body.apps[0].changelog.length).toBeGreaterThan(0);
@@ -43,10 +43,11 @@ describe('GET /releases.json', () => {
     expect(body.apps.slice(1).every((app) => app.status === 'coming-soon')).toBe(true);
   });
 
-  it('prefers a live R2 manifest when present', async () => {
+  it('prefers a live R2 manifest when present and keeps a valid 64-hex SHA-256 verified', async () => {
+    const validSha = 'a'.repeat(64);
     const live = bundledCatalog(ORIGIN);
     live.updatedAt = '2026-12-28T12:00:00.000Z';
-    live.apps[0].sha256 = 'abc123verified';
+    live.apps[0].sha256 = validSha;
     live.apps[0].sha256Status = 'verified';
     live.apps[0].sizeBytes = 2048;
     live.apps[0].sizeBytesStatus = 'verified';
@@ -63,11 +64,50 @@ describe('GET /releases.json', () => {
     );
     const body = await readJson<{
       updatedAt: string;
-      apps: Array<{ sha256: string; sizeBytes: number }>;
+      apps: Array<{ sha256: string; sha256Status: string; sizeBytes: number }>;
     }>(response);
     expect(body.updatedAt).toBe('2026-12-28T12:00:00.000Z');
-    expect(body.apps[0].sha256).toBe('abc123verified');
+    expect(body.apps[0].sha256).toBe(validSha);
+    expect(body.apps[0].sha256Status).toBe('verified');
     expect(body.apps[0].sizeBytes).toBe(2048);
+  });
+
+  it('downgrades placeholder or non-64-hex hashes to pending even if marked verified', async () => {
+    const live = bundledCatalog(ORIGIN);
+    live.apps[0].sha256 = PLACEHOLDER_SHA256;
+    live.apps[0].sha256Status = 'verified';
+
+    const { createMemoryR2, baseEnv } = await import('./helpers');
+    const placeholderResponse = await dispatch(
+      '/releases.json',
+      {},
+      baseEnv({
+        APKS: createMemoryR2({
+          'releases/manifest.json': JSON.stringify(live),
+        }),
+      }),
+    );
+    const placeholderBody = await readJson<{
+      apps: Array<{ sha256: string; sha256Status: string }>;
+    }>(placeholderResponse);
+    expect(placeholderBody.apps[0].sha256).toBe(PLACEHOLDER_SHA256);
+    expect(placeholderBody.apps[0].sha256Status).toBe('pending');
+
+    live.apps[0].sha256 = 'abc123verified';
+    live.apps[0].sha256Status = 'verified';
+    const shortResponse = await dispatch(
+      '/releases.json',
+      {},
+      baseEnv({
+        APKS: createMemoryR2({
+          'releases/manifest.json': JSON.stringify(live),
+        }),
+      }),
+    );
+    const shortBody = await readJson<{
+      apps: Array<{ sha256Status: string }>;
+    }>(shortResponse);
+    expect(shortBody.apps[0].sha256Status).toBe('pending');
   });
 
   it('falls back to the bundled catalog when the live manifest is invalid', async () => {

@@ -1,5 +1,5 @@
 -- STRIPE-01 D1 schema for latewatch-stripe-orders.
--- Apply only after Lars approves provisioning the D1 database.
+-- Apply only after owner approval to provision the D1 database.
 
 CREATE TABLE IF NOT EXISTS stripe_orders (
   id TEXT PRIMARY KEY,
@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS stripe_orders (
   status TEXT NOT NULL,
   customer_email TEXT,
   license_token TEXT,
+  expires_at TEXT,
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
 );
