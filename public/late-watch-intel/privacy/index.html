@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#06122A" />
     <link rel="canonical" href="https://latewatchdefense.com/late-watch-intel/privacy/" />
     <title>Privacy Policy · Late Watch Intel · Late Watch Defense™</title>
-    <meta name="description" content="Privacy policy for Late Watch Intel. The app has no user accounts, ads, analytics, or Late Watch Defense™ tracking server. My Stack, the fix tracker, and triage notes stay on-device." />
+    <meta name="description" content="Privacy policy for Late Watch Intel. The app has no user accounts, ads, analytics, or Late Watch Defense™ tracking server. My Gear, Command, Threats, Network, and triage notes stay on-device." />
     <style>
       body {
         margin: 0;
@@ -76,33 +76,74 @@
     <main>
       <p class="brand">Late Watch Defense™ · Late Watch Intel</p>
       <h1>Privacy Policy</h1>
-      <p class="updated">Last updated December 21, 2026</p>
+      <p class="updated">Last updated December 28, 2026</p>
       <p>
-        Late Watch Intel (<code>com.latewatchdefense.latewatchintel</code>) is published by Late Watch Defense™.
+        Late Watch Intel (<code>com.latewatchdefense.intel</code>) is published by Late Watch Defense™.
         Support and privacy questions: <a href="mailto:latewatchdefense@gmail.com">latewatchdefense@gmail.com</a>.
       </p>
 
       <h2>What stays on your device</h2>
       <p>
         Late Watch Intel has no user accounts, no login, no ads, no analytics, and no Late Watch Defense™
-        tracking server. Your "My Stack", fix tracker (<em>Patched</em> / <em>Doesn't apply</em>), and triage
-        notes stay strictly on-device.
+        tracking server. Your My Gear, Command, Threats, Network, and triage notes stay strictly on-device.
       </p>
 
       <h2>Public threat-intelligence feeds</h2>
       <p>
         The app fetches public read-only threat-intelligence feeds, either through a static mirror or from
         the direct feeds: CISA KEV, CISA Advisories RSS, NIST NVD 2.0, FIRST EPSS, OSV.dev, endoflife.date,
-        Have I Been Pwned <code>/breaches</code> catalogue, RansomLook, Spamhaus DROP, Tor exit list, and
+        Have I Been Pwned <code>/breaches</code> catalogue, RansomLook, Tor exit list, and
         MISP Warninglists. Standard network metadata, such as IP address and user-agent, is visible to those
         hosts.
+      </p>
+
+      <h2>Tap-triggered Public IP lookup</h2>
+      <p>
+        The Public IP lookup runs only when you tap the Check Public IP button and stays off otherwise.
+        When you tap it, the device contacts <code>ipwho.is</code>, with fallback to
+        <code>api.ipify.org</code> and then <code>ipwho.is/{ip}</code>, to display your public IP, ISP, and
+        approximate location. Those third-party services see the device's IP address. Late Watch Defense™
+        does not collect or store it.
+      </p>
+
+      <h2>Network safety probes</h2>
+      <p>
+        Network safety probes run an HTTPS connectivity check to <code>captive.apple.com</code> and a
+        captive-portal check to <code>www.google.com/generate_204</code>.
+      </p>
+
+      <h2>Daily Brief and news ticker RSS feeds</h2>
+      <p>
+        Daily Brief and the news ticker fetch cybersecurity news RSS feeds from BleepingComputer,
+        The Hacker News (Feedburner), Krebs on Security, and SANS ISC.
+      </p>
+
+      <h2>Cloud &amp; Infra Radar</h2>
+      <p>
+        Cloud &amp; Infra Radar loads automatically on startup and refresh. It fetches public status JSON
+        endpoints for 8 providers: Cloudflare (<code>www.cloudflarestatus.com</code>), GitHub
+        (<code>www.githubstatus.com</code>), Vercel (<code>www.vercel-status.com</code>), DigitalOcean
+        (<code>status.digitalocean.com</code>), Atlassian (<code>status.atlassian.com</code>), OpenAI
+        (<code>status.openai.com</code>), Discord (<code>discordstatus.com</code>), and Google Cloud
+        (<code>status.cloud.google.com</code>).
+      </p>
+
+      <h2>Android-only optional DNS Monitor</h2>
+      <p>
+        The optional DNS Monitor is Android-only and is not present on iOS. When you enable it, it uses
+        Android's <code>VpnService</code> locally on the device to read DNS lookups only. It routes DNS
+        only and does not inspect non-DNS traffic or block connections. Recent events are held in memory
+        only (up to 250 entries), and the feature writes no logs or files to disk. While active, it pauses
+        other VPNs and overrides Private DNS or custom resolvers. On Android, this optional DNS Monitor
+        changes DNS routing only while it is active. It forwards DNS queries to Cloudflare
+        (<code>1.1.1.1</code>), or Google (<code>8.8.8.8</code>) if Cloudflare does not answer, over UDP 53.
       </p>
 
       <h2>IOC Check and optional web links</h2>
       <p>
         IOC Check matches locally against cached lists and blocks private, RFC 1918, and loopback IP
-        addresses. Tapping optional outbound web links (Shodan, AbuseIPDB, VirusTotal, OTX) opens those
-        third-party sites in your browser under their own privacy policies.
+        addresses. Tapping optional outbound web links (VirusTotal, MalwareBazaar, ThreatFox, RDAP, and
+        BGPView) opens those third-party sites in your browser under their own privacy policies.
       </p>
 
       <h2>Purchases and subscriptions</h2>
