@@ -227,7 +227,12 @@ const signedApps = [
           </div>
           <a class="home-link" href="https://latewatchdefense.com/">latewatchdefense.com</a>
         </div>
-        <section class="guide" aria-labelledby="install-heading">
+        <ol class="steps-compact" aria-label="3-step Android direct-install guide">
+          <li><strong>Download signed APK.</strong></li>
+          <li><strong>Verify SHA-256 and allow install from your browser.</strong></li>
+          <li><strong>Install, then check this storefront for later releases.</strong></li>
+        </ol>
+        <section class="guide guide-desktop" aria-labelledby="install-heading">
           <p class="kicker">DIRECT INSTALL</p>
           <h2 id="install-heading">3-step Android direct-install guide</h2>
           <ol class="steps">
@@ -249,6 +254,29 @@ const signedApps = [
         </section>
       </div>
     </header>
+    <details class="guide-panel" open>
+      <summary>3-step Android direct-install guide</summary>
+      <section class="guide" aria-labelledby="install-heading-full">
+        <p class="kicker">DIRECT INSTALL</p>
+        <h2 id="install-heading-full">3-step Android direct-install guide</h2>
+        <ol class="steps">
+          <li>
+            <strong>Download signed APK.</strong> Tap Download Signed APK on the app card, then
+            compare the SHA-256 checksum shown on that card.
+          </li>
+          <li>
+            <strong>Verify SHA-256 and allow install from your browser.</strong> Copy the checksum,
+            confirm it matches the downloaded file, then use Android's Install unknown apps setting
+            for your browser if Android asks. Leave Google Play Protect turned on.
+          </li>
+          <li>
+            <strong>Install, then check this storefront for later releases.</strong> After install,
+            return to apps.latewatchdefense.com, download the newer signed APK, and compare its
+            published SHA-256 checksum.
+          </li>
+        </ol>
+      </section>
+    </details>
     <div class="shell">
       <main id="content">
         <section class="hero" aria-labelledby="hero-heading">

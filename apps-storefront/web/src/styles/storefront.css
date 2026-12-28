@@ -17,7 +17,7 @@
   --font-display: "Red Hat Display", "Segoe UI", sans-serif;
   --font-body: "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
-  --storefront-header-height: 9.75rem;
+  --storefront-header-height: 11.5rem;
   color-scheme: dark;
 }
 
@@ -649,48 +649,32 @@ button:disabled,
   display: none;
 }
 
-.guide {
-  margin: 0.4rem 0 0;
-  padding: 0;
+.guide-desktop {
+  display: none;
 }
 
-.guide .kicker,
-.guide h2 {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.steps {
+.steps-compact {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.35rem;
-  margin: 0;
+  margin: 0.4rem 0 0;
   padding: 0;
   list-style: none;
   counter-reset: step;
 }
 
-.steps li {
+.steps-compact li {
   counter-increment: step;
   min-width: 0;
   padding: 0.32rem 0.28rem 0.36rem;
   position: relative;
   background: #10141c;
   border: 1px solid var(--hairline);
-  color: #d5dcf0;
-  font-size: 0;
-  line-height: 1.25;
+  color: var(--text);
   text-align: center;
 }
 
-.steps li::before {
+.steps-compact li::before {
   content: counter(step);
   display: grid;
   place-items: center;
@@ -700,15 +684,86 @@ button:disabled,
   border: 1px solid var(--indigo);
   color: var(--violet);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
 }
 
-.steps li strong {
+.steps-compact li strong {
   display: block;
   color: var(--text);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.25;
+}
+
+.guide-panel {
+  width: min(72rem, calc(100% - 1.5rem));
+  max-width: 100%;
+  margin: 0.75rem auto 0;
+  padding: 0.75rem 0.85rem 0.9rem;
+  background: #10141c;
+  border: 1px solid var(--hairline);
+}
+
+.guide-panel summary {
+  cursor: pointer;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.guide-panel .guide {
+  margin-top: 0.65rem;
+}
+
+.guide-panel .kicker {
+  margin-bottom: 0.25rem;
+}
+
+.guide {
+  margin: 0;
+  padding: 0;
+}
+
+.guide h2 {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+
+.steps {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+  padding: 0.7rem 0.75rem 0.7rem 3rem;
+  position: relative;
+  background: rgba(10, 13, 18, 0.4);
+  border: 1px solid var(--hairline);
+  color: #d5dcf0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0.7rem;
+  top: 0.7rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--indigo);
+  color: var(--violet);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
 }
 
 .site-footer {
@@ -763,51 +818,33 @@ button:disabled,
     padding: 0.7rem 0 0.75rem;
   }
 
-  .guide {
+  .steps-compact,
+  .guide-panel {
+    display: none;
+  }
+
+  .guide-desktop {
+    display: block;
     margin-top: 0.55rem;
   }
 
-  .guide .kicker,
-  .guide h2 {
-    position: static;
-    width: auto;
-    height: auto;
-    margin: 0;
-    overflow: visible;
-    clip: auto;
-    white-space: normal;
-  }
-
-  .guide h2 {
-    margin: 0.15rem 0 0.45rem;
-    font-family: var(--font-display);
-    font-size: 1.05rem;
-  }
-
-  .steps {
+  .guide-desktop .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.55rem;
   }
 
-  .steps li {
+  .guide-desktop .steps li {
     padding: 0.55rem 0.6rem 0.6rem 2.55rem;
     font-size: 0.78rem;
     line-height: 1.4;
-    text-align: left;
   }
 
-  .steps li::before {
-    position: absolute;
+  .guide-desktop .steps li::before {
     left: 0.5rem;
     top: 0.55rem;
     width: 1.45rem;
     height: 1.45rem;
-    margin: 0;
     font-size: 0.74rem;
-  }
-
-  .steps li strong {
-    display: inline;
-    font-size: inherit;
   }
 }
 
