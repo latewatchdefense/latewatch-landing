@@ -1,7 +1,7 @@
 -- D1 migration for latewatch-apps-storefront (binding: DB).
 -- Apply only after owner approval to provision the D1 database.
---   npx wrangler d1 migrations apply latewatch-stripe-orders --local
---   npx wrangler d1 migrations apply latewatch-stripe-orders --remote
+--   npx wrangler d1 migrations apply latewatch-apps-storefront-orders --local
+--   npx wrangler d1 migrations apply latewatch-apps-storefront-orders --remote
 
 CREATE TABLE IF NOT EXISTS stripe_orders (
   id TEXT PRIMARY KEY,

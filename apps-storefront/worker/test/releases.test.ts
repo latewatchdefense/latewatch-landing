@@ -30,12 +30,14 @@ describe('GET /releases.json', () => {
       name: 'Late Watch Intel™',
       status: 'ready-for-apk',
       latestVersion: '1.1.0',
-      versionCode: 10,
+      versionCode: 11,
       minAndroidSdk: 26,
       sha256: INTEL_SHA256,
       sha256Status: 'verified',
       sizeBytes: INTEL_SIZE_BYTES,
     });
+    expect(INTEL_SHA256).toBe('75c32e7a37d68c35c393725ef39fb450e4bdf8109cf276f8d4a3ffb51cd69b72');
+    expect(INTEL_SIZE_BYTES).toBe(5669401);
     expect(body.apps[0].changelog.length).toBeGreaterThan(0);
     expect(body.apps[0].apkUrl).toBe(
       `${ORIGIN}/download/com.latewatchdefense.intel/late-watch-intel-1.1.0.apk`,
@@ -133,7 +135,7 @@ describe('GET /releases/<app-id>.json', () => {
     expectSecurityHeaders(response);
     const body = await readJson<{ app: { appId: string; versionCode: number } }>(response);
     expect(body.app.appId).toBe('com.latewatchdefense.intel');
-    expect(body.app.versionCode).toBe(10);
+    expect(body.app.versionCode).toBe(11);
   });
 
   it('returns 404 JSON for an unknown app id', async () => {

@@ -26,22 +26,17 @@
       "binding": "APKS",
       "bucket_name": "latewatch-android-apks"
     }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "latewatch-apps-storefront-orders",
+      "database_id": "eb2f55a7-1a42-445a-b8e0-3149674976d9",
+      "migrations_dir": "migrations"
+    }
   ]
-  // D1 binding name: DB. Do not provision until owner approval.
-  // Database name: latewatch-stripe-orders
-  // Schema: migrations/0001_stripe_orders.sql (stripe_orders + stripe_webhook_events)
-  // After creation, uncomment and replace the placeholder id:
-  // "d1_databases": [
-  //   {
-  //     "binding": "DB",
-  //     "database_name": "latewatch-stripe-orders",
-  //     "database_id": "REPLACE_WITH_D1_DATABASE_ID",
-  //     "migrations_dir": "migrations"
-  //   }
-  // ]
-  //
   // Custom domain apps.latewatchdefense.com is documented in
-  // ../DEPLOYMENT-CHECKLIST.md and is not provisioned yet.
+  // ../DEPLOYMENT-CHECKLIST.md.
   // Secrets (never commit values): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET,
   // STRIPE_PRICE_INTEL_MONTHLY, STRIPE_PRICE_INTEL_YEARLY, STRIPE_PRICE_INTEL_LIFETIME,
   // LICENSE_SIGNING_SECRET.

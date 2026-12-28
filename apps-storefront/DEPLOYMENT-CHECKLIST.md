@@ -58,11 +58,11 @@ npm run build
 
 - [ ] Publish `apps-storefront/web/dist/` to Cloudflare Pages (or Worker static assets) on `apps.latewatchdefense.com`.
 - [ ] Confirm `public/_headers` is applied (nosniff, DENY, strict-origin referrer, CSP with no third-party scripts).
-- [ ] Confirm the homepage, Copy SHA-256, download state, and Pro Upgrade coming-soon labels.
+- [ ] Confirm the homepage, Copy SHA-256, download state, Intel 3-plan selector, and disabled Pro Upgrade labels on the other three apps.
 
 ## 5. Upload the signed APK and publish the manifest
 
-- [ ] Build and sign the Late Watch Intel™ `1.1.0` (`versionCode` 10) APK offline.
+- [ ] Build and sign the Late Watch Intel™ `1.1.0` (`versionCode` 11) APK offline.
 - [ ] Compute SHA-256 and byte size of the **signed** file. The checksum must be 64 hexadecimal characters.
 - [ ] Upload to:
 
@@ -85,9 +85,9 @@ Until the object exists, the download route returns JSON 404 (`apk_not_uploaded`
 
 Do this only after owner approval for Stripe work. Default remains sandbox/test.
 
-- [ ] Create D1 database `latewatch-stripe-orders`.
+- [ ] Use the dedicated storefront D1 database `latewatch-apps-storefront-orders` (`eb2f55a7-1a42-445a-b8e0-3149674976d9`).
 - [ ] Apply `apps-storefront/worker/migrations/0001_stripe_orders.sql` (or `schema/stripe_orders.sql`).
-- [ ] Uncomment the D1 binding named `DB` in `wrangler.jsonc` and set the real `database_id`.
+- [ ] Keep the D1 binding named `DB` in `wrangler.jsonc` pointed at `latewatch-apps-storefront-orders`.
 - [ ] Set Worker secrets (never commit values):
 
 ```bash
@@ -108,7 +108,7 @@ npx wrangler secret put LICENSE_SIGNING_SECRET
 - [ ] `POST /api/storefront/license/verify` reads only webhook-verified `stripe_orders` rows and never mints a license from an unverified `checkoutSessionId`.
 - [ ] Until D1 is bound, license verify and the webhook return structured 503.
 - [ ] Until Stripe secrets are bound, checkout returns structured 503.
-- [ ] Keep the public **Pro Upgrade coming soon** button disabled until a later approved release.
+- [ ] Keep Pro Upgrade checkout enabled only on the Late Watch Intel™ card. The other three apps stay disabled with **Pro Upgrade coming soon**.
 
 ### Mandatory pre-live Stripe gates
 
@@ -141,5 +141,5 @@ npx wrangler rollback
 - Creating the R2 bucket, D1 database, Worker, Pages project, DNS records, or custom domain
 - Uploading a real signed APK
 - Setting Stripe live keys
-- Enabling the public Pro Upgrade checkout button
+- Enabling Pro Upgrade checkout on apps other than Late Watch Intel™
 - Changing landing-site files other than the Late Watch Intel™ Privacy Policy and Terms of Use

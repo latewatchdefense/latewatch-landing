@@ -18,6 +18,33 @@ async function copyText(value) {
   field.remove();
 }
 
+const CHECKOUT_URL_PREFIX = 'https://checkout.stripe.com/';
+const PRO_LABEL = 'Pro Upgrade';
+const LOADING_LABEL = 'Opening Stripe Checkout…';
+const CHECKOUT_PLANS = new Set(['monthly', 'yearly', 'lifetime']);
+
+function selectedPlan(card) {
+  const checked = card?.querySelector('[data-plan-selector] input[type="radio"]:checked');
+  const plan = checked?.value || 'yearly';
+  return CHECKOUT_PLANS.has(plan) ? plan : 'yearly';
+}
+
+function isStripeCheckoutUrl(url) {
+  return typeof url === 'string' && url.startsWith(CHECKOUT_URL_PREFIX);
+}
+
+function setCheckoutError(card, message) {
+  const error = card?.querySelector('[data-checkout-error]');
+  if (!error) return;
+  if (message) {
+    error.hidden = false;
+    error.textContent = message;
+    return;
+  }
+  error.hidden = true;
+  error.textContent = '';
+}
+
 document.querySelectorAll('[data-copy-sha]').forEach((button) => {
   button.addEventListener('click', async () => {
     const value = button.getAttribute('data-copy-sha') || '';
@@ -31,6 +58,53 @@ document.querySelectorAll('[data-copy-sha]').forEach((button) => {
       setNote(note, 'SHA-256 copied.');
     } catch {
       setNote(note, 'Copy failed. Select the checksum and copy it manually.');
+    }
+  });
+});
+
+document.querySelectorAll('[data-plan-selector]').forEach((fieldset) => {
+  fieldset.addEventListener('change', () => {
+    const card = fieldset.closest('.app-card');
+    const button = card?.querySelector('[data-pro-upgrade]');
+    if (button) button.setAttribute('data-plan', selectedPlan(card));
+  });
+});
+
+document.querySelectorAll('[data-pro-upgrade]').forEach((button) => {
+  button.addEventListener('click', async () => {
+    if (button.disabled) return;
+
+    const card = button.closest('.app-card');
+    const appId = button.getAttribute('data-app-id') || '';
+    const plan = selectedPlan(card);
+    button.setAttribute('data-plan', plan);
+    button.disabled = true;
+    button.textContent = LOADING_LABEL;
+    setCheckoutError(card, '');
+
+    try {
+      const response = await fetch('/api/storefront/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ appId, plan }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (response.ok && isStripeCheckoutUrl(data.url)) {
+        window.location.assign(data.url);
+        return;
+      }
+      const apiError =
+        typeof data.error === 'string' && data.error.trim()
+          ? data.error
+          : 'Checkout could not be started. Try again.';
+      throw new Error(apiError);
+    } catch (error) {
+      button.disabled = false;
+      button.textContent = PRO_LABEL;
+      setCheckoutError(
+        card,
+        error instanceof Error ? error.message : 'Checkout could not be started. Try again.',
+      );
     }
   });
 });
