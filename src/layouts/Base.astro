@@ -22,6 +22,7 @@ const appsCurrent = currentPath === '/apps' || currentPath.startsWith('/apps/');
 const coverCurrent = currentPath === '/what-we-cover';
 const aboutCurrent = currentPath === '/about';
 const cramCurrent = currentPath === '/cram-sheets';
+const studyGuidesCurrent = currentPath === '/study-guides';
 const intelCurrent = currentPath === '/intel';
 const liveCurrent = currentPath === '/live';
 const checkCurrent = currentPath === '/check';
@@ -99,6 +100,9 @@ const jsonLd = {
               <a href="/cram-sheets/" aria-current={cramCurrent ? 'page' : undefined}>Cram Sheets</a>
             </li>
             <li>
+              <a href="/study-guides/" aria-current={studyGuidesCurrent ? 'page' : undefined}>Study Guides</a>
+            </li>
+            <li>
               <a href="/intel/" aria-current={intelCurrent ? 'page' : undefined}>CVE &amp; Intel</a>
             </li>
             <li>
@@ -143,6 +147,8 @@ const jsonLd = {
         <div>
           <p>Defense first. Subscribe to keep watch with us.</p>
           <p class="legal">
+            <a href="/study-guides/" aria-current={studyGuidesCurrent ? 'page' : undefined}>Study Guides</a>
+            ·
             <a href="/contact/" aria-current={contactCurrent ? 'page' : undefined}>Contact</a>
             ·
             <a href={xProfile} rel="noopener noreferrer" target="_blank">

@@ -1235,6 +1235,10 @@ a:hover {
   margin-bottom: 1.15rem;
 }
 
+.resource-copy .button + .button {
+  margin-top: 0.7rem;
+}
+
 .resource-card,
 .channel-card {
   display: flex;
