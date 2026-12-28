@@ -101,6 +101,8 @@ npx wrangler secret put LICENSE_SIGNING_SECRET
 
 - [ ] Use **test-mode** Stripe keys (`sk_test_…`) while `STRIPE_MODE` is `"test"`.
 - [ ] Point the Stripe webhook endpoint at `POST /api/storefront/webhook`.
+- [ ] Set the Stripe webhook endpoint API version to `2025-03-31.basil` or later. The handler reads legacy `invoice.subscription` and basil `invoice.parent.subscription_details.subscription`.
+- [ ] Keep webhook `event.livemode` aligned with `STRIPE_MODE`. Test-mode events are rejected when `STRIPE_MODE` is `"live"`, and live-mode events are rejected unless `STRIPE_MODE` is `"live"`.
 - [ ] `POST /api/storefront/checkout` must keep using the server-side price allowlist. Ignore any client-supplied price. Checkout Sessions must include `metadata[app_id]` and `metadata[plan]`.
 - [ ] `POST /api/storefront/webhook` verifies `Stripe-Signature` with HMAC-SHA256 and writes paid orders into `stripe_orders`.
 - [ ] `POST /api/storefront/license/verify` reads only webhook-verified `stripe_orders` rows and never mints a license from an unverified `checkoutSessionId`.

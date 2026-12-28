@@ -102,20 +102,6 @@ export async function getOrderByPaymentIntentId(
   );
 }
 
-export async function getOrderByCustomerId(
-  db: D1Database,
-  customerId: string,
-): Promise<StripeOrderRow | null> {
-  return (
-    (await db
-      .prepare(
-        `SELECT ${ORDER_COLUMNS} FROM stripe_orders WHERE customer_id = ? ORDER BY updated_at DESC`,
-      )
-      .bind(customerId)
-      .first<StripeOrderRow>()) ?? null
-  );
-}
-
 export async function insertOrder(db: D1Database, row: StripeOrderRow): Promise<void> {
   await db
     .prepare(

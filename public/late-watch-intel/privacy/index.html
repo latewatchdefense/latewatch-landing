@@ -162,9 +162,13 @@
         card payments for those monthly, yearly, or lifetime purchases. Late Watch Defense™ does not
         see or store full card numbers. Stripe’s own privacy policy applies:
         <a href="https://stripe.com/privacy" rel="noopener noreferrer" target="_blank">https://stripe.com/privacy</a>.
-        Late Watch Defense™ stores minimal order and license status metadata so the direct Android
-        build can verify Pro entitlement. That metadata can include a checkout session identifier,
-        plan, license status, and a hashed email value. Raw card numbers are not stored.
+        Late Watch Defense™ stores order and license metadata so the direct Android build can verify
+        Pro entitlement. Stored categories are the checkout session ID, license key, plan, license
+        status, expiry, Stripe customer ID, payment intent ID, subscription ID, event ID, price ID,
+        amount, currency, livemode flag, and a SHA-256 hashed email. Raw card numbers are not stored.
+        These records are retained while the license or subscription is active and as needed for
+        refund, dispute, tax, or accounting records, or until deletion is requested where permitted
+        by law.
       </p>
 
       <h2>Refunds and cancellations</h2>

@@ -8,7 +8,6 @@ import {
 } from './crypto';
 import {
   getOrderByCheckoutSessionId,
-  getOrderByCustomerId,
   getOrderByPaymentIntentId,
   getOrderBySubscriptionId,
   hasWebhookEvent,
@@ -20,7 +19,14 @@ import {
   type StripeOrderRow,
 } from './orders';
 import { isKnownAppId } from './releases';
-import type { CheckoutPlan } from './stripe';
+import { stripeMode, type CheckoutPlan } from './stripe';
+
+class OrderNotReadyError extends Error {
+  constructor(eventType: string) {
+    super(`stripe webhook order not ready for ${eventType}`);
+    this.name = 'OrderNotReadyError';
+  }
+}
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -143,6 +149,12 @@ function checkoutSessionIdFrom(object: Record<string, unknown>): string | null {
 function subscriptionIdFrom(object: Record<string, unknown>): string | null {
   const nested = nestedId(object.subscription);
   if (nested) return nested;
+
+  const parent = asRecord(object.parent);
+  const subscriptionDetails = parent ? asRecord(parent.subscription_details) : null;
+  const basilSubscription = subscriptionDetails ? nestedId(subscriptionDetails.subscription) : null;
+  if (basilSubscription) return basilSubscription;
+
   if (asString(object.object) === 'subscription') return asString(object.id);
   const id = asString(object.id);
   return id?.startsWith('sub_') ? id : null;
@@ -170,10 +182,6 @@ async function locateOrder(
     if (byPi) return byPi;
   }
 
-  const customerId = nestedId(object.customer);
-  if (customerId) {
-    return getOrderByCustomerId(db, customerId);
-  }
   return null;
 }
 
@@ -261,7 +269,9 @@ async function refreshSubscriptionOrder(
   nextStatus: OrderStatus | null,
 ): Promise<void> {
   const order = await locateOrder(db, object);
-  if (!order) return;
+  if (!order) {
+    throw new OrderNotReadyError(event.type ?? 'subscription');
+  }
   if (order.plan === 'lifetime') return;
   if (order.status === 'refunded' || order.status === 'revoked') return;
 
@@ -276,10 +286,7 @@ async function refreshSubscriptionOrder(
   const expiresAt = periodEndFromObject(object) ?? order.expires_at;
   await updateOrder(db, order.id, {
     stripe_event_id: event.id ?? order.stripe_event_id,
-    subscription_id:
-      nestedId(object.subscription) ||
-      (asString(object.object) === 'subscription' ? asString(object.id) : null) ||
-      order.subscription_id,
+    subscription_id: subscriptionIdFrom(object) ?? order.subscription_id,
     customer_id: nestedId(object.customer) ?? order.customer_id,
     status,
     expires_at: expiresAt,
@@ -294,7 +301,9 @@ async function transitionOrderStatus(
   status: OrderStatus,
 ): Promise<void> {
   const order = await locateOrder(db, object);
-  if (!order) return;
+  if (!order) {
+    throw new OrderNotReadyError(event.type ?? 'order_transition');
+  }
   await updateOrder(db, order.id, {
     stripe_event_id: event.id ?? order.stripe_event_id,
     payment_intent_id: paymentIntentFrom(object) ?? order.payment_intent_id,
@@ -365,6 +374,14 @@ export async function handleStripeWebhook(request: Request, env: StorefrontEnv):
 
   if (!event.id || !event.type) {
     return jsonResponse({ error: 'Invalid webhook payload', code: 'invalid_payload' }, 400);
+  }
+
+  const expectedLive = stripeMode(env) === 'live';
+  if (Boolean(event.livemode) !== expectedLive) {
+    return jsonResponse(
+      { error: 'Stripe event livemode does not match STRIPE_MODE', code: 'livemode_mismatch' },
+      400,
+    );
   }
 
   if (await hasWebhookEvent(env.DB, event.id)) {
