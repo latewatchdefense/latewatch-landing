@@ -86,8 +86,8 @@ Until the object exists, the download route returns JSON 404 (`apk_not_uploaded`
 Do this only after owner approval for Stripe work. Default remains sandbox/test.
 
 - [ ] Create D1 database `latewatch-stripe-orders`.
-- [ ] Apply `apps-storefront/worker/schema/stripe_orders.sql`.
-- [ ] Uncomment the D1 binding in `wrangler.jsonc` and set the real `database_id`.
+- [ ] Apply `apps-storefront/worker/migrations/0001_stripe_orders.sql` (or `schema/stripe_orders.sql`).
+- [ ] Uncomment the D1 binding named `DB` in `wrangler.jsonc` and set the real `database_id`.
 - [ ] Set Worker secrets (never commit values):
 
 ```bash
@@ -96,14 +96,17 @@ npx wrangler secret put STRIPE_WEBHOOK_SECRET
 npx wrangler secret put STRIPE_PRICE_INTEL_MONTHLY
 npx wrangler secret put STRIPE_PRICE_INTEL_YEARLY
 npx wrangler secret put STRIPE_PRICE_INTEL_LIFETIME
-npx wrangler secret put LICENSE_SIGNING_KEY
+npx wrangler secret put LICENSE_SIGNING_SECRET
 ```
 
 - [ ] Use **test-mode** Stripe keys (`sk_test_…`) while `STRIPE_MODE` is `"test"`.
-- [ ] `POST /api/storefront/checkout` must keep using the server-side price allowlist. Ignore any client-supplied price.
-- [ ] `POST /api/storefront/license/verify` reads `stripe_orders` and returns an ECDSA P-256 offline unlock token.
-- [ ] Until D1 and `LICENSE_SIGNING_KEY` are bound, license verify returns structured 503.
+- [ ] Point the Stripe webhook endpoint at `POST /api/storefront/webhook`.
+- [ ] `POST /api/storefront/checkout` must keep using the server-side price allowlist. Ignore any client-supplied price. Checkout Sessions must include `metadata[app_id]` and `metadata[plan]`.
+- [ ] `POST /api/storefront/webhook` verifies `Stripe-Signature` with HMAC-SHA256 and writes paid orders into `stripe_orders`.
+- [ ] `POST /api/storefront/license/verify` reads only webhook-verified `stripe_orders` rows and never mints a license from an unverified `checkoutSessionId`.
+- [ ] Until D1 is bound, license verify and the webhook return structured 503.
 - [ ] Until Stripe secrets are bound, checkout returns structured 503.
+- [ ] Keep the public **Pro Upgrade coming soon** button disabled until a later approved release.
 
 ### Mandatory pre-live Stripe gates
 
@@ -136,4 +139,5 @@ npx wrangler rollback
 - Creating the R2 bucket, D1 database, Worker, Pages project, DNS records, or custom domain
 - Uploading a real signed APK
 - Setting Stripe live keys
-- Changing any file outside `apps-storefront/`
+- Enabling the public Pro Upgrade checkout button
+- Changing landing-site files other than the Late Watch Intel™ Privacy Policy and Terms of Use

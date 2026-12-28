@@ -27,14 +27,16 @@
       "bucket_name": "latewatch-android-apks"
     }
   ]
-  // Optional D1 binding aligned with STRIPE-01. Do not provision until owner approval.
+  // D1 binding name: DB. Do not provision until owner approval.
   // Database name: latewatch-stripe-orders
+  // Schema: migrations/0001_stripe_orders.sql (stripe_orders + stripe_webhook_events)
   // After creation, uncomment and replace the placeholder id:
   // "d1_databases": [
   //   {
   //     "binding": "DB",
   //     "database_name": "latewatch-stripe-orders",
-  //     "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+  //     "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+  //     "migrations_dir": "migrations"
   //   }
   // ]
   //
@@ -42,5 +44,5 @@
   // ../DEPLOYMENT-CHECKLIST.md and is not provisioned yet.
   // Secrets (never commit values): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET,
   // STRIPE_PRICE_INTEL_MONTHLY, STRIPE_PRICE_INTEL_YEARLY, STRIPE_PRICE_INTEL_LIFETIME,
-  // LICENSE_SIGNING_KEY.
+  // LICENSE_SIGNING_SECRET.
 }

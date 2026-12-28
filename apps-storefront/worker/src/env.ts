@@ -8,7 +8,7 @@ export interface StorefrontEnv {
   STRIPE_PRICE_INTEL_MONTHLY?: string;
   STRIPE_PRICE_INTEL_YEARLY?: string;
   STRIPE_PRICE_INTEL_LIFETIME?: string;
-  LICENSE_SIGNING_KEY?: string;
+  LICENSE_SIGNING_SECRET?: string;
 }
 
 export const DEFAULT_ORIGIN = 'https://apps.latewatchdefense.com';

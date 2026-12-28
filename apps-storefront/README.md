@@ -2,7 +2,7 @@
 
 Standalone storefront for `https://apps.latewatchdefense.com`.
 
-- `worker/` — Cloudflare Worker, R2 APK streaming, release JSON, Stripe Checkout hooks
+- `worker/` — Cloudflare Worker, R2 APK streaming, release JSON, Stripe Checkout, signature-verified webhooks, and D1 license verification
 - `web/` — Astro static UI matching the `/live/` midnight-indigo HUD
 - `DEPLOYMENT-CHECKLIST.md` — resources to create only after explicit approval
 

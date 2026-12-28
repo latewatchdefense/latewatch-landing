@@ -11,18 +11,16 @@ import {
   normalizeManifest,
   type ReleaseManifest,
 } from './releases';
+import { handleLicenseVerify } from './license';
 import {
   createStripeCheckoutSession,
   priceIdForPlan,
-  signOfflineUnlockToken,
   stripeKeyMatchesMode,
   stripeMode,
   validateCheckoutInput,
   type CheckoutRequestBody,
-  licenseExpiresAt,
-  type LicenseVerifyBody,
-  type StripeOrderRow,
 } from './stripe';
+import { handleStripeWebhook } from './webhook';
 
 const APP_ID_PATTERN = /^[a-z0-9.]+$/;
 const APK_FILENAME_PATTERN = /^[A-Za-z0-9._-]+\.apk$/;
@@ -93,6 +91,13 @@ async function route(request: Request, env: StorefrontEnv, origin: string): Prom
       return jsonResponse({ error: 'Method not allowed', code: 'method_not_allowed' }, 405);
     }
     return handleLicenseVerify(request, env);
+  }
+
+  if (path === '/api/storefront/webhook') {
+    if (request.method !== 'POST') {
+      return jsonResponse({ error: 'Method not allowed', code: 'method_not_allowed' }, 405);
+    }
+    return handleStripeWebhook(request, env);
   }
 
   return jsonResponse({ error: 'Not found', code: 'not_found' }, 404);
@@ -306,82 +311,4 @@ async function handleCheckout(request: Request, env: StorefrontEnv, origin: stri
     );
     return jsonResponse({ error: 'Unable to create Stripe Checkout session', code: 'stripe_error' }, 502);
   }
-}
-
-async function handleLicenseVerify(request: Request, env: StorefrontEnv): Promise<Response> {
-  let body: LicenseVerifyBody;
-  try {
-    body = (await readJsonBody(request)) as LicenseVerifyBody;
-  } catch {
-    return jsonResponse({ error: 'Request body must be JSON', code: 'invalid_json' }, 400);
-  }
-
-  const sessionId =
-    (typeof body.session_id === 'string' && body.session_id) ||
-    (typeof body.sessionId === 'string' && body.sessionId) ||
-    '';
-  const licenseToken =
-    (typeof body.license_token === 'string' && body.license_token) ||
-    (typeof body.licenseToken === 'string' && body.licenseToken) ||
-    '';
-
-  if (!sessionId && !licenseToken) {
-    return jsonResponse(
-      { error: 'session_id or license_token is required', code: 'missing_license_lookup' },
-      400,
-    );
-  }
-
-  if (!env.DB || !env.LICENSE_SIGNING_KEY) {
-    return jsonResponse(
-      {
-        error: 'License verification is not provisioned yet',
-        code: 'license_unconfigured',
-        d1Bound: Boolean(env.DB),
-        signingKeyBound: Boolean(env.LICENSE_SIGNING_KEY),
-      },
-      503,
-    );
-  }
-
-  const order = sessionId
-    ? await env.DB.prepare(
-        'SELECT id, session_id, app_id, plan, status, customer_email, license_token, expires_at, created_at, updated_at FROM stripe_orders WHERE session_id = ?',
-      )
-        .bind(sessionId)
-        .first<StripeOrderRow>()
-    : await env.DB.prepare(
-        'SELECT id, session_id, app_id, plan, status, customer_email, license_token, expires_at, created_at, updated_at FROM stripe_orders WHERE license_token = ?',
-      )
-        .bind(licenseToken)
-        .first<StripeOrderRow>();
-
-  if (!order) {
-    return jsonResponse({ error: 'No matching order', code: 'order_not_found' }, 404);
-  }
-  if (order.status !== 'paid' && order.status !== 'complete' && order.status !== 'completed') {
-    return jsonResponse(
-      { error: 'Checkout is not complete', code: 'order_incomplete', status: order.status },
-      409,
-    );
-  }
-
-  const issuedAt = new Date().toISOString();
-  const unlock = await signOfflineUnlockToken(env.LICENSE_SIGNING_KEY, {
-    appId: order.app_id,
-    plan: order.plan,
-    issuedAt,
-    expiresAt: licenseExpiresAt(order.plan, issuedAt, order.expires_at),
-  });
-
-  return jsonResponse({
-    ok: true,
-    order: {
-      sessionId: order.session_id,
-      appId: order.app_id,
-      plan: order.plan,
-      status: order.status,
-    },
-    unlock,
-  });
 }
