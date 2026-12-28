@@ -175,7 +175,7 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.15rem 0.95rem;
+  gap: 0.15rem 0.7rem;
   list-style: none;
 }
 
@@ -185,7 +185,7 @@ a:hover {
   min-height: 48px;
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.01em;
   text-decoration: underline;
@@ -201,6 +201,12 @@ a:hover {
 .nav-list a[aria-current='page'] {
   color: var(--amber);
   text-decoration-thickness: 2px;
+  text-decoration-color: var(--amber);
+}
+
+.nav-list a.nav-android {
+  color: var(--amber);
+  font-weight: 600;
   text-decoration-color: var(--amber);
 }
 
@@ -961,13 +967,61 @@ a:hover {
   margin-bottom: 0.15rem;
 }
 
+.app-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.75rem;
+  width: 100%;
+  margin-top: auto;
+}
+
+.app-cta-row .app-cta,
+.app-cta-row .button {
+  margin-top: 0;
+}
+
+.intel-preview-strip {
+  display: flex;
+  gap: 0.55rem;
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  scroll-snap-type: x mandatory;
+}
+
+.intel-preview-strip figure {
+  flex: 0 0 5.6rem;
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.intel-preview-strip picture,
+.intel-preview-strip img {
+  display: block;
+  width: 5.6rem;
+  height: auto;
+  border: 1px solid var(--hairline);
+  border-radius: 0.7rem;
+  background: var(--navy);
+}
+
+.intel-preview-strip figcaption {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.3;
+}
+
 .app-body > .text-link:last-child,
 .app-body > .app-links:last-child {
   margin-top: auto;
 }
 
 .app-body > .app-cta + .text-link,
-.app-body > .app-cta + .app-links {
+.app-body > .app-cta + .app-links,
+.app-body > .app-cta-row + .app-links {
   margin-top: 0;
 }
 
@@ -989,7 +1043,15 @@ a:hover {
 }
 
 .apps-updates-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 0.9rem;
   margin: -0.5rem 0 1.75rem;
+}
+
+.apps-updates-link .button {
+  margin-top: 0;
 }
 
 .updates-header {
@@ -997,6 +1059,10 @@ a:hover {
 }
 
 .updates-back {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.75rem;
   margin: 0 0 1rem;
 }
 

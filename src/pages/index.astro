@@ -11,14 +11,14 @@ const description =
 
 const subscribe = 'https://www.youtube.com/@latewatchdefense';
 const checklist = 'https://latewatcher1.gumroad.com/l/security-bot-checklist';
-const prepStore = 'https://apps.apple.com/us/app/late-watch-prep/id6849712847';
-const aplusStore = 'https://apps.apple.com/us/app/late-watch-prep-a-network/id6849745193';
-const intelStore = 'https://apps.apple.com/us/app/id6850427176';
+const prepStore = 'https://apps.apple.com/app/id6849712847';
+const aplusStore = 'https://apps.apple.com/app/id6849745193';
+const androidStorefront = 'https://apps.latewatchdefense.com/';
 
 const signals = [
   'Weekly security breakdowns',
   'Defense first · no clickbait',
-  '3 iOS apps live · 1 coming soon',
+  'Intel Android 1.1.0 live · 3 iOS apps live',
 ];
 
 const overview = [
@@ -26,7 +26,7 @@ const overview = [
     href: '/apps/',
     kicker: 'Apps',
     title: 'Apps for the watch',
-    text: 'Late Watch Prep: Sec+ & CySA+, Late Watch Prep: A+ & Network+, and Late Watch Intel™ are live on iOS. Scam and Log Check is coming soon.',
+    text: 'Late Watch Intel™ v1.1.0 is live as a signed Android APK on the Android App Storefront, and live on iOS. Late Watch Prep: CompTIA Security+ & CompTIA CySA+ and Late Watch Prep: CompTIA A+ & CompTIA Network+ are live on iOS. Scam & Log Check is coming soon.',
     cta: 'Open Apps',
   },
   {
@@ -58,8 +58,8 @@ const overview = [
             <li class="whats-new-item">
               <p class="status-pill status-pill-live"><span>Live on iOS</span></p>
               <div class="whats-new-copy">
-                <h2>Late Watch Prep: Sec+ &amp; CySA+</h2>
-                <p>CompTIA Security+ exam prep.</p>
+                <h2>Late Watch Prep: CompTIA Security+ &amp; CompTIA CySA+</h2>
+                <p>CompTIA Security+ and CompTIA CySA+ exam prep. Active codes SY0-701/801 and CS0-004.</p>
               </div>
               <a class="button whats-new-store" href={prepStore} rel="noopener noreferrer" target="_blank">
                 Apple Store<span class="visually-hidden"> (opens in a new tab)</span>
@@ -68,21 +68,21 @@ const overview = [
             <li class="whats-new-item">
               <p class="status-pill status-pill-live"><span>Live on iOS</span></p>
               <div class="whats-new-copy">
-                <h2>Late Watch Prep: A+ &amp; Network+</h2>
-                <p>Independent CompTIA A+ and CompTIA Network+ exam preparation.</p>
+                <h2>Late Watch Prep: CompTIA A+ &amp; CompTIA Network+</h2>
+                <p>Independent CompTIA A+ and CompTIA Network+ exam preparation. Active codes 220-1201/1202 and N10-009.</p>
               </div>
               <a class="button whats-new-store" href={aplusStore} rel="noopener noreferrer" target="_blank">
                 Apple Store<span class="visually-hidden"> (opens in a new tab)</span>
               </a>
             </li>
             <li class="whats-new-item">
-              <p class="status-pill status-pill-live"><span>Live on iOS</span></p>
+              <p class="status-pill status-pill-live"><span>Android 1.1.0 · iOS live</span></p>
               <div class="whats-new-copy">
                 <h2>Late Watch Intel™</h2>
-                <p>Public threat-intelligence lookup for defenders and homelabs.</p>
+                <p>v1.1.0 signed Android APK is live. iOS is live on the Apple App Store.</p>
               </div>
-              <a class="button whats-new-store" href={intelStore} rel="noopener noreferrer" target="_blank">
-                Apple Store<span class="visually-hidden"> (opens in a new tab)</span>
+              <a class="button whats-new-store" href={androidStorefront} rel="noopener noreferrer" target="_blank">
+                Android APK<span class="visually-hidden"> (opens in a new tab)</span>
               </a>
             </li>
           </ul>
@@ -114,7 +114,10 @@ const overview = [
         </h1>
         <p class="lede">{description}</p>
         <div class="hero-actions">
-          <a class="button hero-explore" href="/apps/">Explore Apps</a>
+          <a class="button" href={androidStorefront} rel="noopener noreferrer" target="_blank">
+            Android App Storefront<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+          <a class="button button-ghost hero-explore" href="/apps/">Explore Apps</a>
           <div class="hero-intel-actions">
             <a class="button button-ghost hero-youtube" href={subscribe} rel="noopener noreferrer" target="_blank">
               Watch on YouTube<span class="visually-hidden"> (opens in a new tab)</span>

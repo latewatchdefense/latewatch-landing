@@ -21,30 +21,88 @@ const intelPlans = [
   { id: 'lifetime', label: 'Lifetime', price: '$49.99' },
 ];
 
-const apps = [
+const intelBadges = [
+  'v1.1.0 (Build 11)',
+  '5.41 MB',
+  'Android 7.0+',
+  'Signed APK (v2/v3)',
+  'No Ads · No Trackers',
+];
+
+const intelPreviews = [
   {
-    id: 'com.latewatchdefense.intel',
-    kicker: '01 · ANDROID STOREFRONT',
-    name: 'Late Watch Intel™',
-    status: 'ready-for-apk',
-    badge: 'v1.1.0 · Build 11',
-    badgeClass: 'version-badge',
-    highlights: [
-      'Command tab with Instant Security Shield, Live Pocket SOC Pulse, and Today\'s Brief.',
-      'Navigation updated to Command, Threats, My Gear, and Network.',
-      'Android DNS Monitor hardened. It reads DNS queries on-device, forwards UDP/53 queries to Cloudflare (1.1.1.1) or Google (8.8.8.8), and does not inspect or block non-DNS traffic.',
-      'Requires Android 8.0 (API 26) or newer.',
-    ],
-    sha256: intelSha,
-    shaPending: false,
-    sizeBytes: intelSizeBytes,
-    downloadHref: '/download/com.latewatchdefense.intel/late-watch-intel-1.1.0.apk',
-    downloadLabel: 'Download Signed APK',
-    downloadReady: true,
-    proEnabled: true,
-    proLabel: 'Pro Upgrade',
-    proNote: '',
+    id: 'command-hud',
+    title: 'Command HUD',
+    caption:
+      'Pinned UTC·ET·CT clocks, LIVE KEV ticker, Link & File Check, and Cloud & Infra Radar',
+    alt: 'Late Watch Intel™ 1.1.0 Command HUD with pinned UTC, ET, and CT clocks, a LIVE CISA KEV ticker, Link and File Check, and Cloud and Infra Radar',
   },
+  {
+    id: 'threats-feed',
+    title: 'Threats Feed',
+    caption:
+      'CISA KEV urgency strip, EPSS ranking, and plain-English briefs with Last updated timestamps',
+    alt: 'Late Watch Intel™ 1.1.0 Threats Feed with a CISA KEV urgency strip, EPSS ranking, and plain-English briefs with Last updated timestamps',
+  },
+  {
+    id: 'my-gear',
+    title: 'My Gear',
+    caption: 'Home-lab & home-network presets and vendor watchlists',
+    alt: 'Late Watch Intel™ 1.1.0 My Gear screen with home-lab and home-network presets and vendor watchlists',
+  },
+  {
+    id: 'network-siem',
+    title: 'Network & Android DNS SIEM',
+    caption: 'Connected Wi-Fi security verdict and live local Android DNS SIEM console',
+    alt: 'Late Watch Intel™ 1.1.0 Network screen with a connected Wi-Fi security verdict and the live local Android DNS SIEM console',
+  },
+];
+
+const intelInside = [
+  {
+    title: 'Command Center',
+    items: [
+      'Pinned UTC/ET/CT clocks.',
+      'LIVE CISA KEV and security news ticker.',
+      'Link & File Check with on-device SHA-256 file hashing. Nothing is uploaded.',
+      'Cloud & Infra Radar across 8 major providers: Cloudflare, GitHub, Vercel, DigitalOcean, Atlassian, OpenAI, Discord, and Google Cloud.',
+      'Daily Plain-English Brief.',
+    ],
+  },
+  {
+    title: 'Threats & CISA KEV Feed',
+    items: [
+      'CISA KEV remediation urgency strip.',
+      'EPSS ranking.',
+      'Plain-English threat briefs with Last updated timestamps.',
+      'My Gear impact matching.',
+    ],
+  },
+  {
+    title: 'My Gear & Home-Lab Watchlists',
+    items: [
+      'Home-lab and home-network presets.',
+      'Vendor watchlists for UniFi, Proxmox VE, Synology DSM, routers/firewalls, and more.',
+    ],
+  },
+  {
+    title: 'Network & Android-Only Local DNS SIEM Console',
+    items: [
+      'Wi-Fi Security and Cellular monitor cards.',
+      'Optional Android-only Local DNS Monitor. It runs as a local Android VPN service, reads IPv4 UDP/53 DNS queries on-device, and forwards them to Cloudflare 1.1.1.1 with fallback to Google 8.8.8.8.',
+      'Queries are labeled NOT FLAGGED, TRACKER, or SUSPICIOUS.',
+      'It does not inspect or block Private DNS, DoH, or non-DNS traffic. Other VPNs pause while it is active. It never scans your LAN.',
+    ],
+  },
+];
+
+const intelChangelog = [
+  'Command, Threats, My Gear, and Network HUD refresh.',
+  'Android-only local DNS SIEM Console.',
+  'Direct-storefront license verification and unlock.',
+];
+
+const comingSoonApps = [
   {
     id: 'com.latewatchdefense.scamlogcheck',
     kicker: '02 · COMING SOON',
@@ -154,8 +212,213 @@ const apps = [
         </section>
 
         <section class="app-grid" aria-label="Android app showcase">
+          <article
+            class="app-card app-card-intel"
+            data-status="ready-for-apk"
+            aria-labelledby="com.latewatchdefense.intel-heading"
+          >
+            <p class="app-kicker">01 · ANDROID STOREFRONT</p>
+            <div class="intel-header">
+              <picture class="intel-icon">
+                <source srcset="/previews/late-watch-intel-icon.webp" type="image/webp" />
+                <img
+                  src="/previews/late-watch-intel-icon.png"
+                  width="72"
+                  height="72"
+                  alt="Late Watch Intel™ app icon: navy shield with a radar sweep and clock ring"
+                />
+              </picture>
+              <div class="intel-header-copy">
+                <h2 id="com.latewatchdefense.intel-heading">Late Watch Intel™</h2>
+                <div class="badge-row" aria-label="Late Watch Intel™ trust badges">
+                  {intelBadges.map((badge) => <span class="version-badge">{badge}</span>)}
+                </div>
+              </div>
+            </div>
+
+            <section class="preview-block" aria-labelledby="intel-previews-heading">
+              <h3 id="intel-previews-heading">1.1.0 snapshot previews</h3>
+              <p class="preview-hint">Swipe the phone frames, then tap a preview to zoom.</p>
+              <div class="preview-gallery" data-preview-gallery>
+                {
+                  intelPreviews.map((preview, index) => (
+                    <figure class="preview-slide">
+                      <button
+                        type="button"
+                        class="preview-open"
+                        data-preview-open
+                        data-preview-index={String(index)}
+                        data-preview-webp={`/previews/${preview.id}.webp`}
+                        data-preview-png={`/previews/${preview.id}.png`}
+                        data-preview-alt={preview.alt}
+                        data-preview-caption={`${preview.title} — ${preview.caption}`}
+                        aria-haspopup="dialog"
+                        aria-controls="preview-lightbox"
+                      >
+                        <span class="phone-frame">
+                          <picture>
+                            <source srcset={`/previews/${preview.id}.webp`} type="image/webp" />
+                            <img
+                              src={`/previews/${preview.id}.png`}
+                              width="390"
+                              height="844"
+                              alt={preview.alt}
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </picture>
+                        </span>
+                        <span class="visually-hidden">Zoom {preview.title} preview</span>
+                      </button>
+                      <figcaption>
+                        <strong>{preview.title}</strong>
+                        <span>{preview.caption}</span>
+                      </figcaption>
+                    </figure>
+                  ))
+                }
+              </div>
+            </section>
+
+            <section class="listing-block" aria-labelledby="intel-inside-heading">
+              <h3 id="intel-inside-heading">What's Inside</h3>
+              <div class="inside-grid">
+                {
+                  intelInside.map((section) => (
+                    <section class="inside-card">
+                      <h4>{section.title}</h4>
+                      <ul>
+                        {section.items.map((item) => (
+                          <li>{item}</li>
+                        ))}
+                      </ul>
+                    </section>
+                  ))
+                }
+              </div>
+            </section>
+
+            <section class="listing-block" aria-labelledby="intel-compare-heading">
+              <h3 id="intel-compare-heading">Free vs. Pro</h3>
+              <div class="compare-grid">
+                <section class="compare-card">
+                  <h4>Free</h4>
+                  <ul>
+                    <li>Full Command Center</li>
+                    <li>Link &amp; File Check</li>
+                    <li>Cloud &amp; Infra Radar</li>
+                    <li>CISA KEV Threats Feed</li>
+                    <li>Network &amp; Android DNS SIEM Console</li>
+                    <li>Watch up to 3 products in My Gear</li>
+                  </ul>
+                </section>
+                <section class="compare-card compare-card-pro">
+                  <h4>Pro · $2.99/mo · $19.99/yr · $49.99 lifetime</h4>
+                  <ul>
+                    <li>Unlimited watched devices and apps in My Gear</li>
+                    <li>One-click Markdown and PDF alert report exports</li>
+                  </ul>
+                </section>
+              </div>
+            </section>
+
+            <section class="listing-block" aria-labelledby="intel-specs-heading">
+              <h3 id="intel-specs-heading">Technical specs</h3>
+              <dl class="spec-list">
+                <div>
+                  <dt>Package ID</dt>
+                  <dd><code>com.latewatchdefense.intel</code></dd>
+                </div>
+                <div>
+                  <dt>Version</dt>
+                  <dd>1.1.0 (Build 11)</dd>
+                </div>
+                <div>
+                  <dt>Size</dt>
+                  <dd>5,669,401 bytes (5.41 MB)</dd>
+                </div>
+                <div>
+                  <dt>Android</dt>
+                  <dd>7.0+</dd>
+                </div>
+                <div>
+                  <dt>Privacy</dt>
+                  <dd><a href={intelPrivacyHref}>Privacy Policy</a></dd>
+                </div>
+                <div>
+                  <dt>Terms</dt>
+                  <dd><a href={intelTermsHref}>Terms of Use</a></dd>
+                </div>
+              </dl>
+            </section>
+
+            <section class="listing-block" aria-labelledby="intel-whats-new-heading">
+              <h3 id="intel-whats-new-heading">What's New in 1.1.0 (Build 11)</h3>
+              <ul>
+                {intelChangelog.map((item) => <li>{item}</li>)}
+              </ul>
+            </section>
+
+            <div class="sha-panel">
+              <p class="sha-label">SHA-256 CHECKSUM</p>
+              <p class="sha-value">{intelSha}</p>
+              <p class="sha-size">5.41 MB · {intelSizeBytes.toLocaleString('en-US')} bytes</p>
+              <div class="actions">
+                <button type="button" data-copy-sha={intelSha}>Copy SHA-256</button>
+              </div>
+              <p class="status-note" data-copy-note></p>
+            </div>
+
+            <fieldset class="plan-selector" data-plan-selector>
+              <legend>Choose a Pro plan</legend>
+              <div class="plan-options">
+                {
+                  intelPlans.map((plan) => (
+                    <label class="plan-option">
+                      <input
+                        type="radio"
+                        name="com.latewatchdefense.intel-plan"
+                        value={plan.id}
+                        checked={plan.id === 'yearly'}
+                      />
+                      <span class="plan-name">{plan.label}</span>
+                      <span class="plan-price">{plan.price}</span>
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+            <div class="actions">
+              <a
+                class="button button-primary"
+                href="/download/com.latewatchdefense.intel/late-watch-intel-1.1.0.apk"
+              >
+                Download Signed APK
+              </a>
+              <button
+                type="button"
+                class="button-pro"
+                data-pro-upgrade
+                data-app-id="com.latewatchdefense.intel"
+                data-plan="yearly"
+              >
+                Pro Upgrade
+              </button>
+            </div>
+            <p class="checkout-note" data-checkout-note>
+              Direct Android Pro upgrade is processed by Stripe at $2.99/mo, $19.99/yr, or $49.99
+              lifetime. After checkout, paste the license key or Stripe cs_ receipt code in Late
+              Watch Intel™ (Build 11+) to unlock Pro. Direct Android storefront licenses are
+              non-transferable between the direct Android storefront and Apple App Store / Google
+              Play. Stripe billing and refunds are covered in the Late Watch Intel™{' '}
+              <a href={intelPrivacyHref}>Privacy Policy</a> and{' '}
+              <a href={intelTermsHref}>Terms of Use</a>.
+            </p>
+            <p class="checkout-error" data-checkout-error role="alert" hidden></p>
+          </article>
+
           {
-            apps.map((app) => (
+            comingSoonApps.map((app) => (
               <article class="app-card" data-status={app.status} aria-labelledby={`${app.id}-heading`}>
                 <p class="app-kicker">{app.kicker}</p>
                 <h2 id={`${app.id}-heading`}>{app.name}</h2>
@@ -169,91 +432,25 @@ const apps = [
                 </ul>
                 <div class="sha-panel">
                   <p class="sha-label">SHA-256 CHECKSUM</p>
-                  <p class="sha-value">
-                    {app.status === 'coming-soon'
-                      ? 'Checksum publishes when this Android slot is ready.'
-                      : app.shaPending
-                        ? 'PLACEHOLDER_PENDING_SIGNED_APK_UPLOAD — checksum publishes with the signed APK.'
-                        : app.sha256}
-                  </p>
-                  {app.sizeBytes ? (
-                    <p class="sha-size">
-                      {`${(app.sizeBytes / (1024 * 1024)).toFixed(1)} MB · ${app.sizeBytes.toLocaleString('en-US')} bytes`}
-                    </p>
-                  ) : null}
+                  <p class="sha-value">Checksum publishes when this Android slot is ready.</p>
                   <div class="actions">
-                    <button
-                      type="button"
-                      data-copy-sha={app.sha256 || 'PLACEHOLDER_PENDING_SIGNED_APK_UPLOAD'}
-                    >
+                    <button type="button" data-copy-sha="PLACEHOLDER_PENDING_SIGNED_APK_UPLOAD">
                       Copy SHA-256
                     </button>
                   </div>
                   <p class="status-note" data-copy-note></p>
                 </div>
-                {app.proEnabled ? (
-                  <fieldset class="plan-selector" data-plan-selector>
-                    <legend>Choose a Pro plan</legend>
-                    <div class="plan-options">
-                      {intelPlans.map((plan) => (
-                        <label class="plan-option">
-                          <input
-                            type="radio"
-                            name={`${app.id}-plan`}
-                            value={plan.id}
-                            checked={plan.id === 'yearly'}
-                          />
-                          <span class="plan-name">{plan.label}</span>
-                          <span class="plan-price">{plan.price}</span>
-                        </label>
-                      ))}
-                    </div>
-                  </fieldset>
-                ) : null}
                 <div class="actions">
-                  {app.downloadReady ? (
-                    <a class="button button-primary" href={app.downloadHref}>
-                      {app.downloadLabel}
-                    </a>
-                  ) : (
-                    <span class="button" aria-disabled="true">
-                      {app.downloadLabel}
-                    </span>
-                  )}
-                  {app.proEnabled ? (
-                    <button
-                      type="button"
-                      class="button-pro"
-                      data-pro-upgrade
-                      data-app-id={app.id}
-                      data-plan="yearly"
-                    >
-                      {app.proLabel}
-                    </button>
-                  ) : (
-                    <span class="button" aria-disabled="true">
-                      {app.proLabel}
-                    </span>
-                  )}
+                  <span class="button" aria-disabled="true">
+                    {app.downloadLabel}
+                  </span>
+                  <span class="button" aria-disabled="true">
+                    {app.proLabel}
+                  </span>
                 </div>
-                {app.proEnabled ? (
-                  <>
-                    <p class="checkout-note" data-checkout-note>
-                      Direct Android Pro upgrade is processed by Stripe at $2.99/mo, $19.99/yr, or
-                      $49.99 lifetime. It unlocks Pro in the direct-download Android build (1.1.0
-                      Build 11+) and is non-transferable between the direct Android storefront and
-                      Apple App Store / Google Play. Stripe billing and refunds are covered in the
-                      Late Watch Intel™{' '}
-                      <a href={intelPrivacyHref}>Privacy Policy</a> and{' '}
-                      <a href={intelTermsHref}>Terms of Service</a>.
-                    </p>
-                    <p class="checkout-error" data-checkout-error role="alert" hidden></p>
-                  </>
-                ) : (
-                  <p class="checkout-note" data-checkout-note>
-                    {app.proNote}
-                  </p>
-                )}
+                <p class="checkout-note" data-checkout-note>
+                  {app.proNote}
+                </p>
               </article>
             ))
           }
@@ -284,15 +481,34 @@ const apps = [
       <footer class="site-footer">
         <p>
           Independent study apps by Late Watch Defense™. Not affiliated with or endorsed by CompTIA.
-          CompTIA, Security+, CySA+, A+, and Network+ are trademarks of CompTIA, Inc.
+          CompTIA, CompTIA Security+, CompTIA CySA+, CompTIA A+, and CompTIA Network+ are trademarks
+          of CompTIA, Inc.
         </p>
         <p>
           <a href={intelPrivacyHref}>Late Watch Intel™ Privacy Policy</a>
           ·
-          <a href={intelTermsHref}>Terms of Service</a>
+          <a href={intelTermsHref}>Terms of Use</a>
         </p>
       </footer>
     </div>
+
+    <dialog class="preview-lightbox" id="preview-lightbox" aria-labelledby="lightbox-caption">
+      <div class="lightbox-toolbar">
+        <button type="button" data-lightbox-close>Close</button>
+        <button type="button" data-lightbox-prev>Previous</button>
+        <button type="button" data-lightbox-next>Next</button>
+      </div>
+      <figure class="lightbox-figure">
+        <picture>
+          <source data-lightbox-webp type="image/webp" />
+          <img data-lightbox-img src="/previews/command-hud.png" width="390" height="844" alt="" />
+        </picture>
+        <figcaption>
+          <p id="lightbox-caption" data-lightbox-caption></p>
+          <p class="lightbox-alt" data-lightbox-alt></p>
+        </figcaption>
+      </figure>
+    </dialog>
     <script src="/storefront.js" defer></script>
   </body>
 </html>

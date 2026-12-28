@@ -14,22 +14,22 @@ export interface TickerItem {
 export const tickerItems: TickerItem[] = [
   {
     status: 'LIVE',
-    text: 'Late Watch Prep: Sec+ & CySA+ (CompTIA Security+ & CompTIA CySA+) is live on iOS · Google Play closed testing',
+    text: 'Late Watch Prep: CompTIA Security+ & CompTIA CySA+ v1.1.0 is live on iOS · Android APK coming soon',
     href: '/apps/',
   },
   {
     status: 'LIVE',
-    text: 'Late Watch Prep: A+ & Network+ (CompTIA A+ & CompTIA Network+) is live on iOS',
+    text: 'Late Watch Prep: CompTIA A+ & CompTIA Network+ v1.1.0 is live on iOS · Android APK coming soon',
     href: '/apps/',
   },
   {
     status: 'COMING SOON',
-    text: 'Scam and Log Check — scam & log triage utility in development',
+    text: 'Scam & Log Check is coming soon on Apple App Store and Android',
     href: '/apps/',
   },
   {
     status: 'LIVE',
-    text: 'Late Watch Intel™ is live on iOS',
+    text: 'Late Watch Intel™ v1.1.0 Android APK is live · iOS live on Apple App Store',
     href: '/apps/',
   },
   {

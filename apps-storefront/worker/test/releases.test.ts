@@ -31,7 +31,7 @@ describe('GET /releases.json', () => {
       status: 'ready-for-apk',
       latestVersion: '1.1.0',
       versionCode: 11,
-      minAndroidSdk: 26,
+      minAndroidSdk: 24,
       sha256: INTEL_SHA256,
       sha256Status: 'verified',
       sizeBytes: INTEL_SIZE_BYTES,
