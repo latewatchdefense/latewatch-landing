@@ -66,7 +66,7 @@ export function bundledCatalog(origin: string): ReleaseManifest {
         status: 'ready-for-apk',
         latestVersion: '1.1.0',
         versionCode: INTEL_VERSION_CODE,
-        minAndroidSdk: 26,
+        minAndroidSdk: 24,
         filename: intelFilename,
         sha256: INTEL_SHA256,
         sha256Status: 'verified',
