@@ -1,0 +1,215 @@
+---
+import Base from '../layouts/Base.astro';
+
+const title = 'Privacy Policy — Late Watch Defense™';
+const description =
+  'Store-wide Privacy Policy for Late Watch Defense™, covering site use, contact messages, the visit counter, and digital purchases processed by Stripe.';
+---
+
+<Base title={title} description={description} canonicalPath="/privacy/">
+  <article class="policy">
+    <div class="wrap">
+      <h1>Privacy Policy</h1>
+      <p class="policy-updated">
+        Last updated: <time datetime="2026-12-28">December 28, 2026</time>
+      </p>
+      <p class="policy-intro">
+        This policy covers latewatchdefense.com, the Android storefront at
+        apps.latewatchdefense.com, and digital purchases sold by Late Watch Defense™. App-specific
+        privacy details for Late Watch Intel™ remain on the
+        <a href="/late-watch-intel/privacy/">Late Watch Intel™ Privacy Policy</a>.
+      </p>
+
+      <section aria-labelledby="site-use">
+        <h2 id="site-use">Using the site</h2>
+        <p>
+          Product pages for the apps describe what each app stores on the device. This site-wide
+          policy covers the website, the storefront, contact messages, the visit counter, and
+          Stripe checkout.
+        </p>
+      </section>
+
+      <section aria-labelledby="visit-counter">
+        <h2 id="visit-counter">Visit counter</h2>
+        <p>
+          The home page shows a live visit count. This counter uses no cookies and doesn't save
+          IP addresses.
+        </p>
+      </section>
+
+      <section aria-labelledby="contact-messages">
+        <h2 id="contact-messages">Contact messages</h2>
+        <p>
+          Messages sent through the
+          <a href="/contact/">contact page</a>
+          go only to the Late Watch Defense™ inbox.
+        </p>
+      </section>
+
+      <section aria-labelledby="url-check">
+        <h2 id="url-check">URL Check</h2>
+        <p>
+          The
+          <a href="/check/">URL Check</a>
+          page loads Cloudflare Turnstile for bot verification. Only the normalized domain is sent
+          to Cloudflare to look up existing public records. The full URL path and query string are
+          not sent. Lookup results are cached for up to 6 hours.
+        </p>
+      </section>
+
+      <section aria-labelledby="payments">
+        <h2 id="payments">Payments</h2>
+        <p>
+          Stripe processes card payments for direct checkout purchases, including Late Watch
+          Intel™ monthly, yearly, and lifetime plans and the Study Pack. Late Watch Defense™ does
+          not see or store full card numbers. Stripe’s privacy policy applies:
+          <a href="https://stripe.com/privacy" rel="noopener noreferrer" target="_blank">
+            https://stripe.com/privacy<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>.
+        </p>
+        <p>
+          Purchases made in the Apple App Store or Google Play are processed by Apple or Google.
+          Late Watch Defense™ never receives payment card details for those store purchases.
+        </p>
+      </section>
+
+      <section aria-labelledby="intel-orders">
+        <h2 id="intel-orders">Late Watch Intel™ direct Android orders</h2>
+        <p>
+          Direct Android Pro upgrades for Late Watch Intel™ can be billed on
+          <a href="https://apps.latewatchdefense.com/">apps.latewatchdefense.com</a>. Late Watch
+          Defense™ stores order and license metadata so the direct Android build can verify Pro
+          entitlement. Stored categories are the checkout session ID, license key, plan, license
+          status, expiry, Stripe customer ID, payment intent ID, subscription ID, event ID, price
+          ID, amount, currency, livemode flag, and a SHA-256 hashed email. Raw card numbers are
+          not stored. These records are retained while the license or subscription is active and
+          as needed for refund, dispute, tax, or accounting records, or until deletion is
+          requested where permitted by law.
+        </p>
+        <p>
+          Full app privacy details, including on-device notes, public threat-intelligence feeds,
+          and the optional Android DNS Monitor, are on the
+          <a href="/late-watch-intel/privacy/">Late Watch Intel™ Privacy Policy</a>.
+        </p>
+      </section>
+
+      <section aria-labelledby="other-apps">
+        <h2 id="other-apps">Other apps</h2>
+        <p>
+          Other Late Watch Defense™ apps keep their own privacy pages:
+        </p>
+        <ul>
+          <li>
+            <a href="/late-watch-prep/privacy/">Late Watch Prep: CompTIA Security+ &amp; CompTIA CySA+</a>
+          </li>
+          <li>
+            <a href="/late-watch-prep-a-plus-network/privacy/">Late Watch Prep: CompTIA A+ &amp; CompTIA Network+</a>
+          </li>
+          <li>
+            <a href="/scam-and-log-check/privacy/">Scam and Log Check</a>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="children">
+        <h2 id="children">Children</h2>
+        <p>
+          Late Watch Defense™ study apps are professional exam-prep tools for adults. They are not
+          directed at children under 13, and we do not knowingly collect personal information from
+          children.
+        </p>
+      </section>
+
+      <section aria-labelledby="changes">
+        <h2 id="changes">Changes</h2>
+        <p>
+          If this policy changes, the updated version will be posted on this page with a new date.
+        </p>
+      </section>
+
+      <section aria-labelledby="contact">
+        <h2 id="contact">Contact</h2>
+        <p>
+          Privacy questions:
+          <a href="/contact/">https://latewatchdefense.com/contact/</a>
+        </p>
+        <p>
+          <a href="/terms/">Terms of Service</a>
+          ·
+          <a href="/refunds/">Refund and Return Policy</a>
+        </p>
+      </section>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .policy {
+    padding-block: 2.25rem 3.5rem;
+  }
+
+  .policy h1 {
+    max-width: 14em;
+    color: var(--amber);
+    font-size: clamp(2.2rem, 7.2vw, 3.75rem);
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  .policy-updated {
+    margin-top: 0.95rem;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .policy-intro,
+  .policy section p,
+  .policy section li {
+    max-width: 42rem;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  .policy-intro {
+    margin-top: 1.35rem;
+  }
+
+  .policy section {
+    margin-top: 1.75rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .policy h2 {
+    margin-bottom: 0.75rem;
+    font-size: clamp(1.55rem, 3.2vw, 2.05rem);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  .policy ul {
+    margin: 0.85rem 0 0.85rem;
+    padding-left: 1.2rem;
+  }
+
+  .policy li + li {
+    margin-top: 0.4rem;
+  }
+
+  .policy a {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
+  }
+
+  @media (min-width: 960px) {
+    .policy {
+      padding-block: 3.25rem 4.5rem;
+    }
+  }
+</style>

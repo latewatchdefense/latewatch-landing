@@ -1,0 +1,180 @@
+---
+import Base from '../layouts/Base.astro';
+
+const title = 'Refund and Return Policy — Late Watch Defense™';
+const description =
+  'Refund and return policy for digital purchases made directly through Late Watch Defense™ Stripe checkout, including Late Watch Intel™ plans and the Study Pack.';
+---
+
+<Base title={title} description={description} canonicalPath="/refunds/">
+  <article class="policy">
+    <div class="wrap">
+      <h1>Refund and Return Policy</h1>
+      <p class="policy-updated">
+        Last updated: <time datetime="2026-12-28">December 28, 2026</time>
+      </p>
+      <p class="policy-intro">
+        This policy covers digital purchases made directly through Late Watch Defense™ Stripe
+        checkout. That includes Late Watch Intel™ monthly, yearly, and lifetime plans, and the
+        Study Pack.
+      </p>
+
+      <section aria-labelledby="covered-purchases">
+        <h2 id="covered-purchases">Purchases this policy covers</h2>
+        <p>Direct Stripe checkout currently sells these digital products:</p>
+        <ul>
+          <li>Late Watch Intel™ monthly plan, $2.99 per month</li>
+          <li>Late Watch Intel™ yearly plan, $19.99 per year</li>
+          <li>Late Watch Intel™ lifetime plan, $49.99</li>
+          <li>Study Pack, $19.00</li>
+        </ul>
+        <p>
+          Late Watch Intel™ direct Android plans are billed on
+          <a href="https://apps.latewatchdefense.com/">apps.latewatchdefense.com</a>.
+        </p>
+      </section>
+
+      <section aria-labelledby="seven-day-window">
+        <h2 id="seven-day-window">7-day refund window</h2>
+        <p>
+          You can request a full refund within 7 days of the charge for any digital purchase made
+          directly through our Stripe checkout. That covers Late Watch Intel™ monthly, yearly, and
+          lifetime plans and the Study Pack. For subscriptions, the same 7-day window also covers
+          each renewal charge, counted from the date of that renewal.
+        </p>
+      </section>
+
+      <section aria-labelledby="after-seven-days">
+        <h2 id="after-seven-days">After 7 days</h2>
+        <p>
+          After 7 days there is no refund, except for a duplicate charge or where the law requires
+          a refund.
+        </p>
+      </section>
+
+      <section aria-labelledby="how-to-request">
+        <h2 id="how-to-request">How to ask for a refund or cancel</h2>
+        <p>
+          To ask for a refund or to cancel, use
+          <a href="https://latewatchdefense.com/contact/">https://latewatchdefense.com/contact/</a>
+          and include your order or receipt details.
+        </p>
+      </section>
+
+      <section aria-labelledby="canceling">
+        <h2 id="canceling">Canceling a subscription</h2>
+        <p>
+          Canceling stops future renewals. Access lasts to the end of the paid period unless a
+          refund is issued. A refund ends the license.
+        </p>
+      </section>
+
+      <section aria-labelledby="how-refunds-are-paid">
+        <h2 id="how-refunds-are-paid">How refunds are paid</h2>
+        <p>
+          Refunds go back to the original payment method through Stripe. Processing time depends
+          on the bank.
+        </p>
+      </section>
+
+      <section aria-labelledby="nothing-physical">
+        <h2 id="nothing-physical">Nothing physical is returned</h2>
+        <p>
+          These products are digital. Nothing physical is shipped, and nothing physical is
+          returned.
+        </p>
+      </section>
+
+      <section aria-labelledby="app-stores">
+        <h2 id="app-stores">Apple App Store and Google Play purchases</h2>
+        <p>
+          Apple App Store and Google Play purchases are refunded by Apple or Google. Late Watch
+          Defense™ does not issue those refunds. Request an App Store refund from Apple, and
+          request a Google Play refund from Google.
+        </p>
+      </section>
+
+      <section aria-labelledby="related">
+        <h2 id="related">Related policies</h2>
+        <p>
+          <a href="/terms/">Terms of Service</a>
+          ·
+          <a href="/privacy/">Privacy Policy</a>
+          ·
+          <a href="/late-watch-intel/terms/">Late Watch Intel™ Terms of Use</a>
+        </p>
+      </section>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .policy {
+    padding-block: 2.25rem 3.5rem;
+  }
+
+  .policy h1 {
+    max-width: 14em;
+    color: var(--amber);
+    font-size: clamp(2.2rem, 7.2vw, 3.75rem);
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  .policy-updated {
+    margin-top: 0.95rem;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .policy-intro,
+  .policy section p,
+  .policy section li {
+    max-width: 42rem;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  .policy-intro {
+    margin-top: 1.35rem;
+  }
+
+  .policy section {
+    margin-top: 1.75rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .policy h2 {
+    margin-bottom: 0.75rem;
+    font-size: clamp(1.55rem, 3.2vw, 2.05rem);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  .policy ul {
+    margin: 0.85rem 0 0.85rem;
+    padding-left: 1.2rem;
+  }
+
+  .policy li + li {
+    margin-top: 0.4rem;
+  }
+
+  .policy a {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
+  }
+
+  @media (min-width: 960px) {
+    .policy {
+      padding-block: 3.25rem 4.5rem;
+    }
+  }
+</style>
