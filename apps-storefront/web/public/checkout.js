@@ -17,12 +17,12 @@ function planLabel(plan) {
 
 function billingTerms(plan) {
   if (plan === 'lifetime') {
-    return 'Lifetime is a one-time payment. It does not renew.';
+    return 'Lifetime is a one-time payment. It does not renew. Direct Android storefront licenses work only in the direct-download Android build. They cannot be transferred to or from Apple App Store or Google Play purchases.';
   }
   if (plan === 'monthly') {
-    return 'Monthly renews automatically each month until you cancel. You can cancel from the receipt billing link or by following the Terms of Use. Access continues through the paid period after cancellation.';
+    return 'Monthly renews automatically each month until you cancel. Cancel anytime in the Stripe billing portal (Manage billing on your receipt), through https://latewatchdefense.com/contact/, or by emailing support@latewatchdefense.com. Access continues through the paid period after cancellation. Direct Android storefront licenses work only in the direct-download Android build. They cannot be transferred to or from Apple App Store or Google Play purchases.';
   }
-  return 'Yearly renews automatically each year until you cancel. You can cancel from the receipt billing link or by following the Terms of Use. Access continues through the paid period after cancellation.';
+  return 'Yearly renews automatically each year until you cancel. Cancel anytime in the Stripe billing portal (Manage billing on your receipt), through https://latewatchdefense.com/contact/, or by emailing support@latewatchdefense.com. Access continues through the paid period after cancellation. Direct Android storefront licenses work only in the direct-download Android build. They cannot be transferred to or from Apple App Store or Google Play purchases.';
 }
 
 function setError(message) {

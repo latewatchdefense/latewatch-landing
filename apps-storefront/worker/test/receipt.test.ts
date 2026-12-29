@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { checkoutPaymentAllowsAccess } from '../src/payment-access';
 import { buildReceiptView, maskEmail, renderReceiptHtml } from '../src/receipt';
 import { isCheckoutSessionId } from '../src/session-id';
 import { resetRateLimitForTests } from '../src/rate-limit';
@@ -88,6 +89,15 @@ describe('receipt rendering', () => {
   });
 });
 
+describe('checkout payment access', () => {
+  it('allows paid sessions and zero-amount no_payment_required sessions only', () => {
+    expect(checkoutPaymentAllowsAccess({ payment_status: 'paid', amount_total: 1999 })).toBe(true);
+    expect(checkoutPaymentAllowsAccess({ payment_status: 'no_payment_required', amount_total: 0 })).toBe(true);
+    expect(checkoutPaymentAllowsAccess({ payment_status: 'no_payment_required', amount_total: 1999 })).toBe(false);
+    expect(checkoutPaymentAllowsAccess({ payment_status: 'unpaid', amount_total: 1999 })).toBe(false);
+  });
+});
+
 describe('GET /api/storefront/receipt', () => {
   it('rejects malformed session ids before calling Stripe', async () => {
     const fetchMock = vi.fn();
@@ -138,5 +148,74 @@ describe('GET /api/storefront/receipt', () => {
       baseEnv({ STRIPE_SECRET_KEY: 'sk_test_placeholder' }),
     );
     expect(response.status).toBe(404);
+  });
+
+  it('rejects a complete session that is still unpaid', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        async () =>
+          new Response(JSON.stringify({ ...paidSession, payment_status: 'unpaid', status: 'complete' }), {
+            status: 200,
+          }),
+      ),
+    );
+    const response = await dispatch(
+      '/api/storefront/receipt?session_id=cs_test_paidreceipt01',
+      {},
+      baseEnv({ STRIPE_SECRET_KEY: 'sk_test_placeholder' }),
+    );
+    expect(response.status).toBe(409);
+    await expect(response.json()).resolves.toMatchObject({ code: 'payment_incomplete' });
+  });
+
+  it('returns a receipt for a zero-amount no_payment_required session', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        async () =>
+          new Response(
+            JSON.stringify({
+              ...paidSession,
+              payment_status: 'no_payment_required',
+              amount_total: 0,
+            }),
+            { status: 200 },
+          ),
+      ),
+    );
+    const response = await dispatch(
+      '/api/storefront/receipt?session_id=cs_test_paidreceipt01',
+      {},
+      baseEnv({
+        STRIPE_SECRET_KEY: 'sk_test_placeholder',
+        DB: createMemoryD1(sampleOrder({ checkout_session_id: 'cs_test_paidreceipt01', id: 'cs_test_paidreceipt01' })),
+      }),
+    );
+    expect(response.status).toBe(200);
+  });
+
+  it('omits the license key unless the order is active', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(JSON.stringify(paidSession), { status: 200 })),
+    );
+    const response = await dispatch(
+      '/api/storefront/receipt?session_id=cs_test_paidreceipt01',
+      {},
+      baseEnv({
+        STRIPE_SECRET_KEY: 'sk_test_placeholder',
+        DB: createMemoryD1(
+          sampleOrder({
+            checkout_session_id: 'cs_test_paidreceipt01',
+            id: 'cs_test_paidreceipt01',
+            status: 'pending',
+          }),
+        ),
+      }),
+    );
+    expect(response.status).toBe(200);
+    const body = (await response.json()) as { receipt: { licenseKey: string | null } };
+    expect(body.receipt.licenseKey).toBeNull();
   });
 });

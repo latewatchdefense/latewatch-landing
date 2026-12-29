@@ -9,7 +9,8 @@ Standalone Cloudflare Worker for Stripe Hosted Checkout (`hosted_web_0001`) on `
 | `POST /api/checkout` | Create or reuse a Hosted Checkout Session. Default response is `303` to Stripe. Send `Accept: application/json` without `text/html` for `{ url, orderId, status }`. |
 | `POST /api/stripe-webhook` | Verify the Stripe signature, retrieve the fresh Checkout Session, and fulfill only when payment is confirmed. |
 | `GET /api/checkout/catalog` | Public catalog of allowlisted prices used by Checkout. |
-| `GET /api/checkout/receipt?session_id=` | Sanitized receipt for a paid Checkout Session. |
+| `GET /api/checkout/receipt?session_id=` | Sanitized receipt for a paid Checkout Session. If the webhook is late, a paid Stripe session still fulfills the order here. |
+| `GET /api/checkout/download?session_id=&exp=&sig=` | Signed Study Pack PDF download. Links expire after 24 hours. |
 | `POST /api/billing-portal` | Create a Stripe Customer Portal session from a paid Checkout Session id. |
 | `GET /checkout/return?token=` | Legacy D1 order status page. A visit to this URL never marks an order paid. |
 | `GET /checkout/cancel?token=` | Same token lookup as return, with cancel copy. |
@@ -63,12 +64,17 @@ Non-secret vars in `wrangler.jsonc`:
 | `STRIPE_AUTOMATIC_TAX_ENABLED` | `false` | Keep off until head office and tax registrations exist in Stripe. |
 | `SITE_ORIGIN` | `https://latewatchdefense.com` | Origin for Checkout success and cancel URLs. |
 | `STRIPE_ALLOWED_PRICES_JSON` | unset | Optional JSON map of `priceId -> { productId, name, unitAmount, currency }`. |
+| `STRIPE_INVOICE_CREATION_ENABLED` | `false` | Leave off unless one-time invoice creation is approved. |
+| `STUDY_PACK_DIRECT_CHECKOUT_ENABLED` | `false` | Keep off until the paid Study Pack PDF is uploaded and downloadable. |
+| `DOWNLOAD_SIGNING_SECRET` | unset | Optional. If unset, download links are signed with `STRIPE_WEBHOOK_SECRET`. |
+
+R2 binding `STUDY_PACK` is reserved for `study-pack/late-watch-security-fundamentals-study-pack.pdf`. The paid PDF is not in this public repository, and the `latewatch-study-pack` bucket does not exist yet. Direct checkout stays off until that file can be delivered. |
 
 Default sandbox price when `STRIPE_MODE !== "live"` and no allowlist JSON is set:
 
 - Price: `price_1Ur2jdH5s4hs2UvcZ5VsAnk4`
 - Product: `prod_VsoMcnMEnETev4`
-- Name: `Late Watch Defense™ — CompTIA Security+ Study Pack (Test)`
+- Name: `Late Watch Defense™ — CompTIA Security+ Study Pack`
 - Amount: `1900` USD cents
 
 ## Tests

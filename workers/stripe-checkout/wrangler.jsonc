@@ -16,7 +16,8 @@
     "STRIPE_MODE": "test",
     "STRIPE_AUTOMATIC_TAX_ENABLED": "false",
     "SITE_ORIGIN": "https://latewatchdefense.com",
-    "STRIPE_INVOICE_CREATION_ENABLED": "false"
+    "STRIPE_INVOICE_CREATION_ENABLED": "false",
+    "STUDY_PACK_DIRECT_CHECKOUT_ENABLED": "false"
   },
   "secrets": {
     "required": ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"]
@@ -27,6 +28,12 @@
       "database_name": "latewatch-stripe-orders",
       "database_id": "2313f79f-6670-44e5-95f0-699a2d0108b7",
       "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "STUDY_PACK",
+      "bucket_name": "latewatch-study-pack"
     }
   ]
 }

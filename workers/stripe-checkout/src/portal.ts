@@ -1,6 +1,7 @@
 import { siteOrigin } from "./config";
 import { jsonResponse, wantsJson } from "./http";
 import { consumeRateLimit, clientIp, PORTAL_RATE_LIMIT } from "./rate-limit";
+import { checkoutPaymentAllowsAccess } from "./payment-access";
 import { sessionCustomerId } from "./receipt";
 import { readCheckoutSessionId } from "./session-id";
 import type { StripeCheckoutClient, StripePortalClient, WorkerBindings } from "./types";
@@ -44,7 +45,7 @@ export async function handleBillingPortal(
     return jsonResponse({ error: "Billing session not found", code: "session_not_found" }, 404);
   }
 
-  if (session.payment_status !== "paid" && session.status !== "complete") {
+  if (!checkoutPaymentAllowsAccess(session)) {
     return jsonResponse({ error: "Payment is not complete", code: "payment_incomplete" }, 409);
   }
 

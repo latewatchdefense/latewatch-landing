@@ -9,7 +9,7 @@ export const DEFAULT_SITE_ORIGIN = "https://latewatchdefense.com";
 export const DEFAULT_SANDBOX_ALLOWLIST: PriceAllowlist = {
   [DEFAULT_SANDBOX_PRICE_ID]: {
     productId: DEFAULT_SANDBOX_PRODUCT_ID,
-    name: "Late Watch Defense™ — CompTIA Security+ Study Pack (Test)",
+    name: "Late Watch Defense™ — CompTIA Security+ Study Pack",
     unitAmount: 1900,
     currency: "usd",
   },
@@ -23,6 +23,12 @@ export function invoiceCreationEnabled(
   env: Pick<WorkerBindings, "STRIPE_INVOICE_CREATION_ENABLED">,
 ): boolean {
   return (env.STRIPE_INVOICE_CREATION_ENABLED ?? "false").trim().toLowerCase() === "true";
+}
+
+export function studyPackDirectCheckoutEnabled(
+  env: Pick<WorkerBindings, "STUDY_PACK_DIRECT_CHECKOUT_ENABLED">,
+): boolean {
+  return (env.STUDY_PACK_DIRECT_CHECKOUT_ENABLED ?? "false").trim().toLowerCase() === "true";
 }
 
 export function automaticTaxEnabled(

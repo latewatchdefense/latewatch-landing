@@ -11,6 +11,10 @@ const description =
   'Manage a Late Watch Intel™ storefront subscription, payment method, invoices, or cancellation.';
 const canonical = 'https://apps.latewatchdefense.com/billing/';
 const intelTermsHref = 'https://latewatchdefense.com/late-watch-intel/terms/';
+const intelPrivacyHref = 'https://latewatchdefense.com/late-watch-intel/privacy/';
+const refundsHref = 'https://latewatchdefense.com/refunds/';
+const supportMailto = 'mailto:support@latewatchdefense.com';
+const contactHref = 'https://latewatchdefense.com/contact/';
 ---
 
 <!doctype html>
@@ -20,6 +24,8 @@ const intelTermsHref = 'https://latewatchdefense.com/late-watch-intel/terms/';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#0A0D12" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -60,7 +66,24 @@ const intelTermsHref = 'https://latewatchdefense.com/late-watch-intel/terms/';
           <p class="checkout-error" data-billing-error role="alert" hidden></p>
           <p>
             Direct storefront refunds and cancellations are also described in the
+            <a href={refundsHref}>Refund and Return Policy</a>
+            and
             <a href={intelTermsHref}>Terms of Use</a>.
+            Refund replies are promised within 2 business days.
+          </p>
+          <p>
+            <a href={intelPrivacyHref}>Privacy Policy</a>
+          </p>
+          <p>
+            Support:
+            <a href={supportMailto}>support@latewatchdefense.com</a>
+            ·
+            <a href={contactHref}>https://latewatchdefense.com/contact/</a>
+          </p>
+          <p>
+            Cancel anytime in the Stripe billing portal (Manage billing on your receipt), through
+            https://latewatchdefense.com/contact/, or by emailing
+            <a href={supportMailto}>support@latewatchdefense.com</a>.
           </p>
         </section>
       </main>

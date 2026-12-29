@@ -6,6 +6,10 @@ const description = 'Manage a Late Watch Defense™ purchase, payment method, in
 ---
 
 <Base title={title} description={description} canonicalPath="/billing/">
+  <Fragment slot="head">
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+  </Fragment>
   <section class="section checkout-band" aria-labelledby="billing-heading">
     <div class="wrap checkout-wrap">
       <p class="eyebrow">Billing</p>
@@ -27,9 +31,23 @@ const description = 'Manage a Late Watch Defense™ purchase, payment method, in
         </p>
         <p class="checkout-alert" data-billing-error role="alert" hidden></p>
         <p>
+          <a href="https://latewatchdefense.com/refunds/">Refund and Return Policy</a>
+          ·
           <a href="/late-watch-intel/terms/">Terms of Use</a>
           ·
           <a href="/late-watch-intel/privacy/">Privacy Policy</a>
+        </p>
+        <p>Refund replies are promised within 2 business days.</p>
+        <p>
+          Support:
+          <a href="mailto:support@latewatchdefense.com">support@latewatchdefense.com</a>
+          ·
+          <a href="https://latewatchdefense.com/contact/">https://latewatchdefense.com/contact/</a>
+        </p>
+        <p>
+          Cancel anytime in the Stripe billing portal (Manage billing on your receipt), through
+          https://latewatchdefense.com/contact/, or by emailing
+          <a href="mailto:support@latewatchdefense.com">support@latewatchdefense.com</a>.
         </p>
       </article>
     </div>

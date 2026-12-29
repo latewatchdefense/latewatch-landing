@@ -125,6 +125,14 @@ export type WorkerBindings = {
   STRIPE_AUTOMATIC_TAX_ENABLED?: string;
   SITE_ORIGIN?: string;
   STRIPE_INVOICE_CREATION_ENABLED?: string;
+  STUDY_PACK_DIRECT_CHECKOUT_ENABLED?: string;
+  DOWNLOAD_SIGNING_SECRET?: string;
+  STUDY_PACK?: {
+    get(key: string): Promise<{
+      body: ReadableStream | ArrayBuffer | Uint8Array | string;
+      size?: number;
+    } | null>;
+  };
 };
 
 export type StripePortalClient = StripeCheckoutClient & {

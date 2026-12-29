@@ -12,6 +12,9 @@ const description =
 const canonical = 'https://apps.latewatchdefense.com/checkout/';
 const intelPrivacyHref = 'https://latewatchdefense.com/late-watch-intel/privacy/';
 const intelTermsHref = 'https://latewatchdefense.com/late-watch-intel/terms/';
+const refundsHref = 'https://latewatchdefense.com/refunds/';
+const supportMailto = 'mailto:support@latewatchdefense.com';
+const contactHref = 'https://latewatchdefense.com/contact/';
 ---
 
 <!doctype html>
@@ -49,6 +52,11 @@ const intelTermsHref = 'https://latewatchdefense.com/late-watch-intel/terms/';
           Defense™ never sees or stores full card numbers.
         </p>
         <p>A promo code can be entered on the secure payment page.</p>
+        <p>
+          That page shows the discount and the price before you pay. For monthly or yearly plans, a
+          discount may apply only to the first billing period; later renewals are charged at the
+          regular price unless the payment page says otherwise.
+        </p>
         <p class="checkout-error" data-canceled hidden>Checkout was canceled. You can review the order and try again.</p>
 
         <section class="checkout-card" aria-labelledby="summary-heading">
@@ -82,9 +90,17 @@ const intelTermsHref = 'https://latewatchdefense.com/late-watch-intel/terms/';
           <p data-billing-terms></p>
           <p>
             Refunds and cancellations are covered in the
-            <a href={intelTermsHref}>Terms of Use</a>
+            <a href={refundsHref}>Refund and Return Policy</a>,
+            <a href={intelTermsHref}>Terms of Use</a>,
             and
             <a href={intelPrivacyHref}>Privacy Policy</a>.
+            Refund replies are promised within 2 business days.
+          </p>
+          <p>
+            Support:
+            <a href={supportMailto}>support@latewatchdefense.com</a>
+            ·
+            <a href={contactHref}>https://latewatchdefense.com/contact/</a>
           </p>
           <div class="actions">
             <button type="button" class="button-pro" data-continue-checkout disabled>

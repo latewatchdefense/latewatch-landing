@@ -1,4 +1,6 @@
 import { parseAllowlist } from "./config";
+import { checkoutPaymentAllowsAccess } from "./payment-access";
+import { ensurePaidOrderFromSession, issueDownloadLink } from "./download";
 import { jsonResponse } from "./http";
 import { consumeRateLimit, clientIp, RECEIPT_RATE_LIMIT } from "./rate-limit";
 import { readCheckoutSessionId } from "./session-id";
@@ -22,6 +24,8 @@ export type ReceiptView = {
   invoiceUrl: string | null;
   invoicePdfUrl: string | null;
   canManageBilling: boolean;
+  downloadUrl: string | null;
+  downloadExpiresAt: string | null;
 };
 
 export function maskEmail(email: string | null | undefined): string | null {
@@ -108,6 +112,8 @@ export function buildReceiptView(options: {
     invoiceUrl: safeStripeInvoiceUrl(invoice?.hosted_invoice_url),
     invoicePdfUrl: safeStripeInvoiceUrl(invoice?.invoice_pdf),
     canManageBilling: Boolean(customerId(options.session)),
+    downloadUrl: null,
+    downloadExpiresAt: null,
   };
 }
 
@@ -124,6 +130,7 @@ export function renderReceiptHtml(receipt: ReceiptView): string {
   <p>${escapeHtml(receipt.item)}</p>
   <p>Amount paid <strong>${escapeHtml(receipt.amountPaid)}</strong></p>
   ${receipt.amountDiscount ? `<p>Discount ${escapeHtml(receipt.amountDiscount)}</p>` : ""}
+  ${receipt.downloadUrl ? `<p><a href="${escapeHtml(receipt.downloadUrl)}">Download Study Pack PDF</a></p>` : ""}
   <p>Date ${escapeHtml(receipt.date)}</p>
   <p>Email ${escapeHtml(receipt.emailMasked ?? "Not provided")}</p>
   ${invoiceLinks}
@@ -169,20 +176,26 @@ export async function handleReceipt(
   const allowlist = parseAllowlist(env);
   const priceId = session.metadata?.price_id ?? "";
   const price = allowlist.get(priceId);
-  const order = await store.getByStripeSessionId(sessionId);
+  let order = await store.getByStripeSessionId(sessionId);
   if (!price && !order) {
     return jsonResponse({ error: "Receipt not found", code: "receipt_not_found" }, 404);
   }
 
-  if (session.payment_status !== "paid" && session.status !== "complete") {
+  if (!checkoutPaymentAllowsAccess(session)) {
     return jsonResponse({ error: "Payment is not complete", code: "payment_incomplete" }, 409);
   }
 
+  order = (await ensurePaidOrderFromSession({ env, store, session })) ?? order;
   const receipt = buildReceiptView({
     session,
     itemName: price?.name ?? "Late Watch Defense™ Study Pack",
     orderNumber: order?.id ?? session.client_reference_id,
   });
+  if (order?.status === "paid") {
+    const download = await issueDownloadLink({ env, request, sessionId });
+    receipt.downloadUrl = download?.url ?? null;
+    receipt.downloadExpiresAt = download?.expiresAt ?? null;
+  }
   return jsonResponse({ receipt });
 }
 

@@ -4,6 +4,7 @@ import {
   invoiceCreationEnabled,
   parseAllowlist,
   siteOrigin,
+  studyPackDirectCheckoutEnabled,
 } from "./config";
 import { generateLookupToken, nowIso, sha256Hex } from "./crypto";
 import { jsonResponse, logError, redirectSeeOther, wantsJson } from "./http";
@@ -26,6 +27,16 @@ export async function handleCheckout(
 ): Promise<Response> {
   if (request.method !== "POST") {
     return jsonResponse({ error: "Method not allowed" }, 405);
+  }
+
+  if (!studyPackDirectCheckoutEnabled(env)) {
+    return jsonResponse(
+      {
+        error: "Direct Study Pack checkout is not available yet",
+        code: "study_pack_direct_disabled",
+      },
+      503,
+    );
   }
 
   let payload: CheckoutInput;

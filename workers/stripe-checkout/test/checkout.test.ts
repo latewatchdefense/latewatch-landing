@@ -9,6 +9,7 @@ import {
   dispatch,
   extractTokenFromSuccessUrl,
   TEST_ORIGIN,
+  testEnv,
   webhookRequest,
 } from "./helpers";
 import { createMemoryStore } from "./sqlite";
@@ -457,5 +458,17 @@ describe("stripe checkout worker", () => {
     );
     expect(response.status).toBe(200);
     expect(await response.json()).toMatchObject({ status: "checkout_created" });
+  });
+
+  it("refuses checkout while direct Study Pack sales are disabled", async () => {
+    const response = await dispatch(
+      store,
+      mock.stripe,
+      checkoutRequest({ idempotencyKey: "idem-disabled" }),
+      testEnv({ STUDY_PACK_DIRECT_CHECKOUT_ENABLED: "false" }),
+    );
+    expect(response.status).toBe(503);
+    await expect(response.json()).resolves.toMatchObject({ code: "study_pack_direct_disabled" });
+    expect(mock.createCalls).toHaveLength(0);
   });
 });

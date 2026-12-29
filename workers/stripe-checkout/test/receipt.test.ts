@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { DEFAULT_SANDBOX_PRICE_ID } from "../src/config";
+import { checkoutPaymentAllowsAccess } from "../src/payment-access";
 import { buildReceiptView, maskEmail, renderReceiptHtml } from "../src/receipt";
 import { isCheckoutSessionId } from "../src/session-id";
 import { resetRateLimitForTests } from "../src/rate-limit";
@@ -46,15 +47,25 @@ describe("receipt rendering", () => {
         },
         total_details: { amount_discount: 400 },
       },
-      itemName: "Late Watch Defense™ — CompTIA Security+ Study Pack (Test)",
+      itemName: "Late Watch Defense™ — CompTIA Security+ Study Pack",
       orderNumber: "order_1",
     });
     const html = renderReceiptHtml(view);
     expect(html).toContain("$15.00");
     expect(html).toContain("Discount $4.00");
+    expect(view.downloadUrl).toBeNull();
     expect(html).toContain("B***@Example.com");
     expect(html).not.toContain("Buyer@Example.com");
     expect(html).toContain("https://invoice.stripe.com/i/acct_test/inv_test");
+  });
+});
+
+describe("checkout payment access", () => {
+  it("allows paid sessions and zero-amount no_payment_required sessions only", () => {
+    expect(checkoutPaymentAllowsAccess({ payment_status: "paid", amount_total: 1900 })).toBe(true);
+    expect(checkoutPaymentAllowsAccess({ payment_status: "no_payment_required", amount_total: 0 })).toBe(true);
+    expect(checkoutPaymentAllowsAccess({ payment_status: "no_payment_required", amount_total: 1900 })).toBe(false);
+    expect(checkoutPaymentAllowsAccess({ payment_status: "unpaid", amount_total: 1900 })).toBe(false);
   });
 });
 
@@ -134,5 +145,61 @@ describe("receipt and portal endpoints", () => {
       }),
     );
     expect(unpaid.status).toBe(409);
+  });
+
+  it("rejects a complete unpaid receipt and portal session", async () => {
+    await dispatch(store, mock.stripe, checkoutRequest({ idempotencyKey: "idem-complete-unpaid" }));
+    const session = mock.sessions.get("cs_test_1");
+    if (!session) throw new Error("missing session");
+    session.status = "complete";
+    session.payment_status = "unpaid";
+    session.customer = "cus_test_1";
+
+    const receipt = await dispatch(
+      store,
+      mock.stripe,
+      new Request(`${TEST_ORIGIN}/api/checkout/receipt?session_id=cs_test_1`),
+    );
+    expect(receipt.status).toBe(409);
+
+    const portal = await dispatch(
+      store,
+      mock.stripe,
+      new Request(`${TEST_ORIGIN}/api/billing-portal`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ sessionId: "cs_test_1" }),
+      }),
+    );
+    expect(portal.status).toBe(409);
+  });
+
+  it("allows receipt and portal access for a zero-amount no_payment_required session", async () => {
+    await dispatch(store, mock.stripe, checkoutRequest({ idempotencyKey: "idem-free" }));
+    const session = mock.sessions.get("cs_test_1");
+    if (!session) throw new Error("missing session");
+    session.status = "complete";
+    session.payment_status = "no_payment_required";
+    session.amount_total = 0;
+    session.customer = "cus_test_1";
+    session.customer_details = { email: "Buyer@Example.com" };
+
+    const receipt = await dispatch(
+      store,
+      mock.stripe,
+      new Request(`${TEST_ORIGIN}/api/checkout/receipt?session_id=cs_test_1`),
+    );
+    expect(receipt.status).toBe(200);
+
+    const portal = await dispatch(
+      store,
+      mock.stripe,
+      new Request(`${TEST_ORIGIN}/api/billing-portal`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ sessionId: "cs_test_1" }),
+      }),
+    );
+    expect(portal.status).not.toBe(409);
   });
 });

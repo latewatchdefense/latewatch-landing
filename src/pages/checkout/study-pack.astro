@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { STUDY_PACK_DIRECT_CHECKOUT_ENABLED } from '../../lib/study-pack-direct';
 
 const title = 'Order summary — Late Watch Security Fundamentals Study Pack';
 const description =
@@ -11,55 +12,127 @@ const description =
     <div class="wrap checkout-wrap">
       <p class="eyebrow">Order summary</p>
       <h1 id="checkout-heading">Review your Study Pack order</h1>
-      <p class="section-lede">
-        Confirm the product and price, then continue to Stripe for secure payment. Late Watch
-        Defense™ never sees or stores full card numbers.
-      </p>
-      <p>A promo code can be entered on the secure payment page.</p>
-      <p class="checkout-alert" data-canceled hidden>
-        Checkout was canceled. You can review the order and try again.
-      </p>
-      <article class="checkout-card">
-        <h2>Late Watch Security Fundamentals Study Pack</h2>
-        <p class="checkout-status" data-catalog-status>Loading the current price…</p>
-        <dl class="receipt-list" data-summary hidden>
-          <div>
-            <dt>Product</dt>
-            <dd data-product></dd>
-          </div>
-          <div>
-            <dt>Plan</dt>
-            <dd>One-time purchase</dd>
-          </div>
-          <div>
-            <dt>Price</dt>
-            <dd data-price></dd>
-          </div>
-        </dl>
-        <h3>What's included</h3>
-        <ul>
-          <li>Plain-language study sheets covering the CompTIA Security+ SY0-801 domains</li>
-          <li>Comparison tables, a ports reference, and a study planner</li>
-          <li>A digital Study Pack from Late Watch Defense™</li>
-        </ul>
-        <h3>Billing terms</h3>
-        <p>This is a one-time payment. It does not renew.</p>
-        <p>
-          Refund and privacy details:
-          <a href="/late-watch-intel/terms/">Terms of Use</a>
-          ·
-          <a href="/late-watch-intel/privacy/">Privacy Policy</a>
-          ·
-          <a href="/contact/">Contact</a>
-        </p>
-        <p>
-          <button type="button" class="button" data-continue-checkout disabled>
-            Continue to secure payment
-          </button>
-        </p>
-        <p class="checkout-alert" data-checkout-error role="alert" hidden></p>
-      </article>
+      {
+        STUDY_PACK_DIRECT_CHECKOUT_ENABLED ? (
+          <>
+            <p class="section-lede">
+              Confirm the product and price, then continue to Stripe for secure payment. Late Watch
+              Defense™ never sees or stores full card numbers.
+            </p>
+            <p>A promo code can be entered on the secure payment page.</p>
+            <p>
+              That page shows the discount and the price before you pay. For monthly or yearly plans,
+              a discount may apply only to the first billing period; later renewals are charged at the
+              regular price unless the payment page says otherwise.
+            </p>
+            <p class="checkout-alert" data-canceled hidden>
+              Checkout was canceled. You can review the order and try again.
+            </p>
+            <article class="checkout-card">
+              <h2>Late Watch Security Fundamentals Study Pack</h2>
+              <p class="checkout-status" data-catalog-status>Loading the current price…</p>
+              <dl class="receipt-list" data-summary hidden>
+                <div>
+                  <dt>Product</dt>
+                  <dd data-product></dd>
+                </div>
+                <div>
+                  <dt>Plan</dt>
+                  <dd>One-time purchase</dd>
+                </div>
+                <div>
+                  <dt>Price</dt>
+                  <dd data-price></dd>
+                </div>
+                <div>
+                  <dt>Format</dt>
+                  <dd>PDF download</dd>
+                </div>
+                <div>
+                  <dt>Delivery</dt>
+                  <dd>Instant download on the receipt page after payment. The download link expires after 24 hours.</dd>
+                </div>
+              </dl>
+              <h3>What's included</h3>
+              <ul>
+                <li>Plain-language study sheets covering the CompTIA Security+ SY0-801 domains</li>
+                <li>Comparison tables, a ports reference, and a study planner</li>
+                <li>PDF file delivered as a download after payment</li>
+              </ul>
+              <p>
+                CompTIA Security+ is a trademark of CompTIA, Inc. Late Watch Defense™ is not
+                affiliated with or endorsed by CompTIA.
+              </p>
+              <h3>Billing terms</h3>
+              <p>This is a one-time payment. It does not renew.</p>
+              <p>
+                Direct Stripe purchases, including this Study Pack, can request a full refund within
+                7 days of the charge. See the
+                <a href="https://latewatchdefense.com/refunds/">Refund and Return Policy</a>.
+                Refund replies are promised within 2 business days.
+              </p>
+              <p>
+                Privacy:
+                <a href="/late-watch-intel/privacy/">Privacy Policy</a>
+              </p>
+              <p>
+                Support:
+                <a href="mailto:support@latewatchdefense.com">support@latewatchdefense.com</a>
+                ·
+                <a href="https://latewatchdefense.com/contact/">https://latewatchdefense.com/contact/</a>
+              </p>
+              <p>
+                © 2026 Late Watch Defense™. For personal, non-commercial use only. Not for resale or
+                redistribution.
+              </p>
+              <p>
+                <button type="button" class="button" data-continue-checkout disabled>
+                  Continue to secure payment
+                </button>
+              </p>
+              <p class="checkout-alert" data-checkout-error role="alert" hidden></p>
+            </article>
+            <script src="/checkout-study-pack.js" defer></script>
+          </>
+        ) : (
+          <>
+            <p class="section-lede">
+              Direct Study Pack checkout is not available yet. This site cannot deliver the PDF file
+              after payment.
+            </p>
+            <article class="checkout-card">
+              <h2>Late Watch Security Fundamentals Study Pack</h2>
+              <p>
+                Amazon sells the Kindle edition. A direct purchase would deliver a PDF download after
+                payment, once that file can be served from this site.
+              </p>
+              <p>
+                CompTIA Security+ is a trademark of CompTIA, Inc. Late Watch Defense™ is not
+                affiliated with or endorsed by CompTIA.
+              </p>
+              <p>
+                © 2026 Late Watch Defense™. For personal, non-commercial use only. Not for resale or
+                redistribution.
+              </p>
+              <p>
+                <a class="button" href="https://www.amazon.com/dp/B0HTVVTWS1" target="_blank" rel="noopener noreferrer">
+                  Buy on Amazon<span class="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              </p>
+              <p>
+                <a href="https://latewatchdefense.com/refunds/">Refund and Return Policy</a>.
+                Refund replies are promised within 2 business days.
+              </p>
+              <p>
+                Support:
+                <a href="mailto:support@latewatchdefense.com">support@latewatchdefense.com</a>
+                ·
+                <a href="https://latewatchdefense.com/contact/">https://latewatchdefense.com/contact/</a>
+              </p>
+            </article>
+          </>
+        )
+      }
     </div>
   </section>
-  <script src="/checkout-study-pack.js" defer></script>
 </Base>

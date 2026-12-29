@@ -2,6 +2,7 @@ import { jsonResponse } from './headers';
 import { getOrderByCheckoutSessionId } from './orders';
 import { consumeRateLimit, clientIp, RECEIPT_RATE_LIMIT } from './rate-limit';
 import { readCheckoutSessionId } from './session-id';
+import { checkoutPaymentAllowsAccess } from './payment-access';
 import { stripeKeyMatchesMode, stripeMode } from './stripe';
 import type { StorefrontEnv } from './env';
 
@@ -221,16 +222,14 @@ export async function handleReceipt(request: Request, env: StorefrontEnv): Promi
     return jsonResponse({ error: 'Receipt not found', code: 'receipt_not_found' }, 404);
   }
 
-  const paymentStatus = asString(session.payment_status);
-  const status = asString(session.status);
-  if (paymentStatus !== 'paid' && status !== 'complete') {
+  if (!checkoutPaymentAllowsAccess(session)) {
     return jsonResponse({ error: 'Payment is not complete', code: 'payment_incomplete' }, 409);
   }
 
   const order = env.DB ? await getOrderByCheckoutSessionId(env.DB, sessionId) : null;
   const receipt = buildReceiptView({
     session,
-    licenseKey: order?.license_key ?? null,
+    licenseKey: order?.status === 'active' ? order.license_key : null,
     orderNumber: order?.id ?? sessionId,
   });
   if (!receipt) {

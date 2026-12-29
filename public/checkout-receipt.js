@@ -42,6 +42,16 @@ async function loadReceipt() {
 
   const response = await fetch(`/api/checkout/receipt?session_id=${encodeURIComponent(sessionId)}`);
   const data = await response.json().catch(() => ({}));
+  if (response.status === 409) {
+    setStatus('Payment is still confirming. This page will retry automatically.');
+    window.setTimeout(() => {
+      loadReceipt().catch(() => {
+        setStatus('');
+        setError('This receipt could not be loaded.');
+      });
+    }, 2500);
+    return;
+  }
   if (!response.ok || !data.receipt) {
     setStatus('');
     setError(typeof data.error === 'string' ? data.error : 'This receipt could not be loaded.');
@@ -66,6 +76,18 @@ async function loadReceipt() {
     links.replaceChildren();
     addInvoiceLink(links, receipt.invoiceUrl, 'View Stripe invoice');
     addInvoiceLink(links, receipt.invoicePdfUrl, 'Download invoice PDF');
+  }
+
+  if (receipt.downloadUrl) {
+    const downloadRow = document.querySelector('[data-download-row]');
+    const downloadLink = document.querySelector('[data-download-link]');
+    const expiry = document.querySelector('[data-download-expiry]');
+    if (downloadRow) downloadRow.hidden = false;
+    if (downloadLink) downloadLink.href = receipt.downloadUrl;
+    if (expiry && receipt.downloadExpiresAt) {
+      expiry.hidden = false;
+      expiry.textContent = `Download link expires ${formatDate(receipt.downloadExpiresAt)}. Reload this receipt for a new link.`;
+    }
   }
 
   const billing = document.querySelector('[data-billing-link]');

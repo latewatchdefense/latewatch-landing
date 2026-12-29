@@ -6,6 +6,10 @@ const description = 'Your Late Watch Defense™ payment receipt.';
 ---
 
 <Base title={title} description={description} canonicalPath="/checkout/success/">
+  <Fragment slot="head">
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+  </Fragment>
   <section class="section checkout-band" aria-labelledby="receipt-heading">
     <div class="wrap checkout-wrap">
       <p class="eyebrow no-print">Payment receipt</p>
@@ -40,6 +44,10 @@ const description = 'Your Late Watch Defense™ payment receipt.';
           </div>
         </dl>
         <div class="receipt-links" data-invoice-links></div>
+        <p class="no-print" data-download-row hidden>
+          <a class="button" data-download-link href="#">Download Study Pack PDF</a>
+        </p>
+        <p class="checkout-status" data-download-expiry hidden></p>
         <p class="no-print">
           <button type="button" class="button" data-print-receipt>Print or save as PDF</button>
           <a class="button button-ghost" data-billing-link hidden href="/billing/">Manage billing</a>
@@ -47,9 +55,18 @@ const description = 'Your Late Watch Defense™ payment receipt.';
       </article>
       <p class="checkout-alert" data-receipt-error role="alert" hidden></p>
       <p class="no-print">
+        <a href="https://latewatchdefense.com/refunds/">Refund and Return Policy</a>
+        ·
         <a href="/late-watch-intel/terms/">Terms of Use</a>
         ·
         <a href="/late-watch-intel/privacy/">Privacy Policy</a>
+      </p>
+      <p class="no-print">Refund replies are promised within 2 business days.</p>
+      <p class="no-print">
+        Support:
+        <a href="mailto:support@latewatchdefense.com">support@latewatchdefense.com</a>
+        ·
+        <a href="https://latewatchdefense.com/contact/">https://latewatchdefense.com/contact/</a>
       </p>
     </div>
   </section>

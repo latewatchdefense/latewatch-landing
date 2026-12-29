@@ -2744,6 +2744,22 @@ a:hover {
   }
 }
 
+.cs-pack-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.cs-pack-actions .button {
+  margin-top: 0;
+}
+
+.cs-pack-note {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
 .checkout-wrap {
   width: min(42rem, 100%);
 }

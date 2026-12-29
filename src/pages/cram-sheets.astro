@@ -10,6 +10,7 @@ import {
   isCysaSheet,
   isSecurityPlusSheet,
 } from '../lib/cram-sheets.js';
+import { STUDY_PACK_DIRECT_CHECKOUT_ENABLED } from '../lib/study-pack-direct';
 
 type CramSheet = {
   slug: string;
@@ -255,7 +256,7 @@ const highlights = [
       </div>
       <div class="cs-feature-copy">
         <p class="cs-kicker">Study pack</p>
-        <h2 id="pack-heading">Late Watch Security Fundamentals Study Pack (Kindle)</h2>
+        <h2 id="pack-heading">Late Watch Security Fundamentals Study Pack</h2>
         <p>
           Short, plain-language study sheets covering all five domains of the SY0-801 exam, with
           comparison tables, a ports reference, and a study planner. A quick review to use
@@ -264,10 +265,37 @@ const highlights = [
         <ul class="cs-points">
           {highlights.map((item) => <li>{item}</li>)}
         </ul>
-        <a class="button" href="/checkout/study-pack/">Buy the Study Pack</a>
-        <a class="button button-ghost" href={studyPackUrl} target="_blank" rel="noopener noreferrer">
-          View Study Pack on Amazon<span class="visually-hidden"> (opens in a new tab)</span>
-        </a>
+        <p>
+          Amazon sells the Kindle edition. A direct purchase would deliver a PDF download after
+          payment.
+        </p>
+        <div class="cs-pack-actions">
+          {
+            STUDY_PACK_DIRECT_CHECKOUT_ENABLED ? (
+              <a class="button" href="/checkout/study-pack/">
+                Buy direct, instant download
+              </a>
+            ) : null
+          }
+          <a
+            class={STUDY_PACK_DIRECT_CHECKOUT_ENABLED ? 'button button-ghost' : 'button'}
+            href={studyPackUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Buy on Amazon<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </div>
+        {
+          STUDY_PACK_DIRECT_CHECKOUT_ENABLED ? (
+            <p class="cs-pack-note">Promo codes work on the direct checkout page.</p>
+          ) : (
+            <p class="cs-pack-note">
+              Direct PDF checkout is not available yet because this site cannot deliver the Study
+              Pack file.
+            </p>
+          )
+        }
       </div>
     </div>
   </section>

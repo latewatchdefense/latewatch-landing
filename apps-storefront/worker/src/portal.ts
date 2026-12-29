@@ -4,6 +4,7 @@ import { jsonResponse } from './headers';
 import { consumeRateLimit, clientIp, PORTAL_RATE_LIMIT } from './rate-limit';
 import { retrieveCheckoutSession } from './receipt';
 import { readCheckoutSessionId } from './session-id';
+import { checkoutPaymentAllowsAccess } from './payment-access';
 import { stripeKeyMatchesMode, stripeMode } from './stripe';
 
 const INTEL_APP_ID = 'com.latewatchdefense.intel';
@@ -100,9 +101,7 @@ export async function handleBillingPortal(request: Request, env: StorefrontEnv):
     return jsonResponse({ error: 'Billing session not found', code: 'session_not_found' }, 404);
   }
 
-  const paymentStatus = asString(session.payment_status);
-  const status = asString(session.status);
-  if (paymentStatus !== 'paid' && status !== 'complete') {
+  if (!checkoutPaymentAllowsAccess(session)) {
     return jsonResponse({ error: 'Payment is not complete', code: 'payment_incomplete' }, 409);
   }
 
