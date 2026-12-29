@@ -27,6 +27,9 @@ const intelCurrent = currentPath === '/intel';
 const liveCurrent = currentPath === '/live';
 const checkCurrent = currentPath === '/check';
 const contactCurrent = currentPath === '/contact';
+const termsCurrent = currentPath === '/terms';
+const privacyCurrent = currentPath === '/privacy';
+const refundsCurrent = currentPath === '/refunds';
 const shareImage = new URL('/og-card-1200x630.png', site).href;
 const shareAlt =
   'Late Watch Defense™ shield with the host, and the line Defense-First Cyber Guides and CompTIA Security+ PBQ Cram Sheets.';
@@ -169,6 +172,13 @@ const jsonLd = {
             <a href={xProfile} rel="noopener noreferrer" target="_blank">
               X @latewatchdef<span class="visually-hidden"> (opens in a new tab)</span>
             </a>
+          </p>
+          <p class="legal">
+            <a href="/terms/" aria-current={termsCurrent ? 'page' : undefined}>Terms</a>
+            ·
+            <a href="/privacy/" aria-current={privacyCurrent ? 'page' : undefined}>Privacy</a>
+            ·
+            <a href="/refunds/" aria-current={refundsCurrent ? 'page' : undefined}>Refunds</a>
           </p>
           <p class="legal">© 2026 Late Watch Defense™</p>
           <p class="legal">Developed by Lars Thompson</p>
