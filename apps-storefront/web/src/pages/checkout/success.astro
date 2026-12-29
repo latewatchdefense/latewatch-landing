@@ -1,0 +1,115 @@
+---
+import '@fontsource/red-hat-display/latin-700.css';
+import '@fontsource/red-hat-display/latin-800.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '../../styles/storefront.css';
+
+const title = 'Receipt — Late Watch Intel™ Pro';
+const description = 'Your Late Watch Intel™ Pro payment receipt from Late Watch Defense™.';
+const canonical = 'https://apps.latewatchdefense.com/checkout/success/';
+const intelPrivacyHref = 'https://latewatchdefense.com/late-watch-intel/privacy/';
+const intelTermsHref = 'https://latewatchdefense.com/late-watch-intel/terms/';
+const refundsHref = 'https://latewatchdefense.com/refunds/';
+const supportMailto = 'mailto:support@latewatchdefense.com';
+const contactHref = 'https://latewatchdefense.com/contact/';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0A0D12" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header checkout-header no-print">
+      <div class="site-header-inner">
+        <div class="site-header-bar">
+          <div class="brand-lockup">
+            <p class="brand-title">LATE WATCH DEFENSE™</p>
+            <span class="store-badge">APPS</span>
+            <p class="kicker">// RECEIPT</p>
+          </div>
+          <a class="home-link" href="/">Back to storefront</a>
+        </div>
+      </div>
+    </header>
+    <div class="shell">
+      <main id="content" class="checkout-shell">
+        <p class="kicker">PAYMENT RECEIPT</p>
+        <h1>Thank you for your order</h1>
+        <p class="status-note" data-receipt-status>Loading your receipt…</p>
+        <article class="checkout-card receipt-card" data-receipt hidden>
+          <h2>Late Watch Defense™ receipt</h2>
+          <dl class="receipt-list">
+            <div>
+              <dt>Order number</dt>
+              <dd data-order-number></dd>
+            </div>
+            <div>
+              <dt>Item</dt>
+              <dd data-item></dd>
+            </div>
+            <div>
+              <dt>Amount paid</dt>
+              <dd data-amount></dd>
+            </div>
+            <div data-discount-row hidden>
+              <dt>Discount</dt>
+              <dd data-discount></dd>
+            </div>
+            <div>
+              <dt>Date</dt>
+              <dd data-date></dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd data-email></dd>
+            </div>
+            <div data-license-row hidden>
+              <dt>License key</dt>
+              <dd data-license></dd>
+            </div>
+            <div data-license-inactive hidden>
+              <dt>License</dt>
+              <dd>Your license isn't active yet. If you just paid, refresh in a minute, or contact support@latewatchdefense.com.</dd>
+            </div>
+          </dl>
+          <p data-session-note></p>
+          <div class="receipt-links" data-invoice-links></div>
+          <div class="actions no-print">
+            <button type="button" class="button-primary" data-print-receipt>Print or save as PDF</button>
+            <a class="button button-pro" data-billing-link hidden href="/billing/">Manage billing</a>
+          </div>
+        </article>
+        <p class="checkout-error" data-receipt-error role="alert" hidden></p>
+        <p class="no-print">
+          <a href={refundsHref}>Refund and Return Policy</a>
+          ·
+          <a href={intelTermsHref}>Terms of Use</a>
+          ·
+          <a href={intelPrivacyHref}>Privacy Policy</a>
+        </p>
+        <p class="no-print">
+          Support:
+          <a href={supportMailto}>support@latewatchdefense.com</a>
+          ·
+          <a href={contactHref}>https://latewatchdefense.com/contact/</a>
+        </p>
+        <p class="no-print">Refund replies are promised within 2 business days.
+        </p>
+      </main>
+    </div>
+    <script src="/receipt.js" defer></script>
+  </body>
+</html>

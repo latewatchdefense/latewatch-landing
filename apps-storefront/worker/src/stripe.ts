@@ -68,11 +68,15 @@ export async function createStripeCheckoutSession(options: {
   plan: CheckoutPlan;
   appId: string;
   origin: string;
+  invoiceCreationEnabled?: boolean;
 }): Promise<{ id: string; url: string }> {
   const params = new URLSearchParams();
   params.set('mode', options.plan === 'lifetime' ? 'payment' : 'subscription');
-  params.set('success_url', `${options.origin}/?checkout=success&session_id={CHECKOUT_SESSION_ID}`);
-  params.set('cancel_url', `${options.origin}/?checkout=cancel`);
+  params.set(
+    'success_url',
+    `${options.origin}/checkout/success/?session_id={CHECKOUT_SESSION_ID}`,
+  );
+  params.set('cancel_url', `${options.origin}/checkout/?plan=${options.plan}&canceled=1`);
   params.set('line_items[0][price]', options.priceId);
   params.set('line_items[0][quantity]', '1');
   params.set('client_reference_id', options.appId);
@@ -80,15 +84,19 @@ export async function createStripeCheckoutSession(options: {
   params.set('metadata[plan]', options.plan);
   params.set('metadata[price_id]', options.priceId);
   if (options.plan === 'lifetime') {
+    params.set('customer_creation', 'always');
     params.set('payment_intent_data[metadata][app_id]', options.appId);
     params.set('payment_intent_data[metadata][plan]', options.plan);
     params.set('payment_intent_data[metadata][price_id]', options.priceId);
+    if (options.invoiceCreationEnabled) {
+      params.set('invoice_creation[enabled]', 'true');
+    }
   } else {
     params.set('subscription_data[metadata][app_id]', options.appId);
     params.set('subscription_data[metadata][plan]', options.plan);
     params.set('subscription_data[metadata][price_id]', options.priceId);
   }
-  params.set('allow_promotion_codes', 'false');
+  params.set('allow_promotion_codes', 'true');
 
   const response = await fetch('https://api.stripe.com/v1/checkout/sessions', {
     method: 'POST',

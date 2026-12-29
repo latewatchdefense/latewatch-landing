@@ -74,6 +74,12 @@ describe('POST /api/storefront/checkout', () => {
       expect(body).toContain('metadata%5Bplan%5D=monthly');
       expect(body).toContain('subscription_data%5Bmetadata%5D%5Bapp_id%5D=com.latewatchdefense.intel');
       expect(body).toContain('subscription_data%5Bmetadata%5D%5Bplan%5D=monthly');
+      expect(body).toContain(
+        'success_url=https%3A%2F%2Fapps.latewatchdefense.com%2Fcheckout%2Fsuccess%2F%3Fsession_id%3D%7BCHECKOUT_SESSION_ID%7D',
+      );
+      expect(body).not.toContain('invoice_creation');
+      expect(body).toContain('allow_promotion_codes=true');
+      expect(body).not.toContain('allow_promotion_codes=false');
       expect(body).not.toContain('999');
       return new Response(JSON.stringify({ id: 'cs_test_123', url: 'https://checkout.stripe.com/c/pay/cs_test_123' }), {
         status: 200,
@@ -106,6 +112,35 @@ describe('POST /api/storefront/checkout', () => {
       appId: 'com.latewatchdefense.intel',
     });
     expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
+  it('does not enable invoice_creation for lifetime unless the env flag is on', async () => {
+    const fetchMock = vi.fn(async (_url: string, init?: RequestInit) => {
+      const body = String(init?.body ?? '');
+      expect(body).toContain('mode=payment');
+      expect(body).toContain('customer_creation=always');
+      expect(body).toContain('allow_promotion_codes=true');
+      expect(body).not.toContain('invoice_creation');
+      return new Response(
+        JSON.stringify({ id: 'cs_test_life', url: 'https://checkout.stripe.com/c/pay/cs_test_life' }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } },
+      );
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    const response = await dispatch(
+      '/api/storefront/checkout',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ appId: 'com.latewatchdefense.intel', plan: 'lifetime' }),
+      },
+      baseEnv({
+        STRIPE_SECRET_KEY: 'sk_test_placeholder',
+        STRIPE_PRICE_INTEL_LIFETIME: 'price_intel_lifetime_test',
+      }),
+    );
+    expect(response.status).toBe(200);
   });
 
   it('rejects non-JSON bodies', async () => {

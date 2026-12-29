@@ -31,6 +31,7 @@ const STATUS_COPY: Record<OrderStatus, { title: string; detail: string }> = {
 export function renderStatusPage(options: {
   kind: "return" | "cancel";
   order: StripeOrder;
+  downloadUrl?: string | null;
 }): string {
   const copy = STATUS_COPY[options.order.status];
   const heading = options.kind === "cancel" && options.order.status !== "paid" ? "Checkout canceled" : copy.title;
@@ -38,6 +39,9 @@ export function renderStatusPage(options: {
     options.kind === "cancel" && options.order.status !== "paid"
       ? `${copy.detail} You can start checkout again from the product page when you are ready.`
       : copy.detail;
+  const download = options.downloadUrl
+    ? `<p><a href="${escapeHtml(options.downloadUrl)}">Download Study Pack PDF</a></p>`
+    : "";
 
   return `<!doctype html>
 <html lang="en">
@@ -73,6 +77,7 @@ export function renderStatusPage(options: {
       <h1>${escapeHtml(heading)}</h1>
       <p>${escapeHtml(detail)}</p>
       <p>Order <strong>${escapeHtml(options.order.id)}</strong></p>
+      ${download}
     </main>
   </body>
 </html>`;

@@ -19,7 +19,8 @@
   },
   "vars": {
     "STRIPE_MODE": "test",
-    "STOREFRONT_ORIGIN": "https://apps.latewatchdefense.com"
+    "STOREFRONT_ORIGIN": "https://apps.latewatchdefense.com",
+    "STRIPE_INVOICE_CREATION_ENABLED": "false"
   },
   "r2_buckets": [
     {

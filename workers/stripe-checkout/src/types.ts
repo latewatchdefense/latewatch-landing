@@ -47,9 +47,26 @@ export type CheckoutSessionSnapshot = {
   currency: string | null;
   amount_total: number | null;
   amount_subtotal: number | null;
+  total_details?: {
+    amount_discount?: number | null;
+    amount_shipping?: number | null;
+    amount_tax?: number | null;
+  } | null;
   client_reference_id: string | null;
   metadata: Record<string, string> | null;
   payment_intent: string | { id: string } | null;
+  created?: number | null;
+  customer?: string | { id: string } | null;
+  customer_email?: string | null;
+  customer_details?: { email?: string | null } | null;
+  invoice?:
+    | string
+    | {
+        hosted_invoice_url?: string | null;
+        invoice_pdf?: string | null;
+      }
+    | null;
+  mode?: string | null;
 };
 
 export type StripeCheckoutClient = {
@@ -59,7 +76,10 @@ export type StripeCheckoutClient = {
         params: Record<string, unknown>,
         options?: { idempotencyKey?: string },
       ) => Promise<CheckoutSessionSnapshot>;
-      retrieve: (id: string) => Promise<CheckoutSessionSnapshot>;
+      retrieve: (
+        id: string,
+        params?: { expand?: string[] },
+      ) => Promise<CheckoutSessionSnapshot>;
       list: (params?: {
         limit?: number;
         starting_after?: string;
@@ -74,6 +94,11 @@ export type StripeCheckoutClient = {
       tolerance?: number,
       cryptoProvider?: unknown,
     ) => Promise<StripeWebhookEvent>;
+  };
+  billingPortal?: {
+    sessions: {
+      create: (params: { customer: string; return_url: string }) => Promise<{ url: string | null }>;
+    };
   };
 };
 
@@ -99,6 +124,23 @@ export type WorkerBindings = {
   STRIPE_ALLOWED_PRICES_JSON?: string;
   STRIPE_AUTOMATIC_TAX_ENABLED?: string;
   SITE_ORIGIN?: string;
+  STRIPE_INVOICE_CREATION_ENABLED?: string;
+  STUDY_PACK_DIRECT_CHECKOUT_ENABLED?: string;
+  DOWNLOAD_SIGNING_SECRET?: string;
+  STUDY_PACK?: {
+    get(key: string): Promise<{
+      body: ReadableStream | ArrayBuffer | Uint8Array | string;
+      size?: number;
+    } | null>;
+  };
+};
+
+export type StripePortalClient = StripeCheckoutClient & {
+  billingPortal: {
+    sessions: {
+      create: (params: { customer: string; return_url: string }) => Promise<{ url: string | null }>;
+    };
+  };
 };
 
 export function asWorkerBindings(env: Env): WorkerBindings {

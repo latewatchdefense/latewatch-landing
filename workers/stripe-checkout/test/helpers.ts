@@ -20,6 +20,8 @@ export function testEnv(overrides: Partial<WorkerBindings> = {}): WorkerBindings
     STRIPE_MODE: "test",
     STRIPE_AUTOMATIC_TAX_ENABLED: "false",
     SITE_ORIGIN: TEST_ORIGIN,
+    STRIPE_INVOICE_CREATION_ENABLED: "false",
+    STUDY_PACK_DIRECT_CHECKOUT_ENABLED: "true",
     ...overrides,
   };
 }
@@ -82,7 +84,7 @@ export function createMockStripe(): {
           sessions.set(id, session);
           return session;
         },
-        async retrieve(id) {
+        async retrieve(id, _params) {
           const session = sessions.get(id);
           if (!session) {
             throw new Error(`Unknown session ${id}`);
@@ -103,6 +105,13 @@ export function createMockStripe(): {
           tolerance,
           cryptoProvider as never,
         ) as Promise<import("../src/types").StripeWebhookEvent>,
+    },
+    billingPortal: {
+      sessions: {
+        async create() {
+          return { url: "https://billing.stripe.com/p/session/test" };
+        },
+      },
     },
   };
 
@@ -132,8 +141,9 @@ export async function dispatch(
   stripe: StripeCheckoutClient,
   request: Request,
   env: WorkerBindings = testEnv(),
+  packs?: { get(key: string): Promise<{ body: string; size?: number } | null> },
 ): Promise<Response> {
-  return handleRequest(request, env, { store, stripe });
+  return handleRequest(request, env, packs ? { store, stripe, packs } : { store, stripe });
 }
 
 export function checkoutRequest(options: {
