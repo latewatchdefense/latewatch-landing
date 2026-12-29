@@ -68,6 +68,9 @@ async function loadReceipt() {
     const value = document.querySelector('[data-license]');
     if (row) row.hidden = false;
     if (value) value.textContent = receipt.licenseKey;
+  } else {
+    const inactive = document.querySelector('[data-license-inactive]');
+    if (inactive) inactive.hidden = false;
   }
 
   const links = document.querySelector('[data-invoice-links]');

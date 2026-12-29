@@ -896,6 +896,10 @@ body {
   gap: 0.15rem;
 }
 
+.receipt-list [hidden] {
+  display: none;
+}
+
 .receipt-list dt {
   color: var(--muted);
   font-family: var(--font-mono);
