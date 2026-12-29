@@ -1,5 +1,5 @@
 import { applyCors, jsonResponse, withSecurityHeaders } from './headers';
-import { storefrontOrigin, type StorefrontEnv } from './env';
+import { invoiceCreationEnabled, storefrontOrigin, type StorefrontEnv } from './env';
 import {
   APK_CONTENT_TYPE,
   apkObjectKey,
@@ -21,6 +21,9 @@ import {
   type CheckoutRequestBody,
 } from './stripe';
 import { handleStripeWebhook } from './webhook';
+import { handleCatalog } from './catalog';
+import { handleReceipt } from './receipt';
+import { handleBillingPortal } from './portal';
 
 const APP_ID_PATTERN = /^[a-z0-9.]+$/;
 const APK_FILENAME_PATTERN = /^[A-Za-z0-9._-]+\.apk$/;
@@ -84,6 +87,27 @@ async function route(request: Request, env: StorefrontEnv, origin: string): Prom
       return jsonResponse({ error: 'Method not allowed', code: 'method_not_allowed' }, 405);
     }
     return handleCheckout(request, env, origin);
+  }
+
+  if (path === '/api/storefront/catalog') {
+    if (request.method !== 'GET' && request.method !== 'HEAD') {
+      return jsonResponse({ error: 'Method not allowed', code: 'method_not_allowed' }, 405);
+    }
+    return maybeHead(request, await handleCatalog(env));
+  }
+
+  if (path === '/api/storefront/receipt') {
+    if (request.method !== 'GET') {
+      return jsonResponse({ error: 'Method not allowed', code: 'method_not_allowed' }, 405);
+    }
+    return handleReceipt(request, env);
+  }
+
+  if (path === '/api/storefront/billing-portal') {
+    if (request.method !== 'POST') {
+      return jsonResponse({ error: 'Method not allowed', code: 'method_not_allowed' }, 405);
+    }
+    return handleBillingPortal(request, env);
   }
 
   if (path === '/api/storefront/license/verify') {
@@ -294,6 +318,7 @@ async function handleCheckout(request: Request, env: StorefrontEnv, origin: stri
       plan: validated.plan,
       appId: validated.appId,
       origin,
+      invoiceCreationEnabled: invoiceCreationEnabled(env),
     });
     return jsonResponse({
       id: session.id,

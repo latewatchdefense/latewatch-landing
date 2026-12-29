@@ -9,6 +9,11 @@ export interface StorefrontEnv {
   STRIPE_PRICE_INTEL_YEARLY?: string;
   STRIPE_PRICE_INTEL_LIFETIME?: string;
   LICENSE_SIGNING_SECRET?: string;
+  STRIPE_INVOICE_CREATION_ENABLED?: string;
+}
+
+export function invoiceCreationEnabled(env: StorefrontEnv): boolean {
+  return (env.STRIPE_INVOICE_CREATION_ENABLED ?? 'false').trim().toLowerCase() === 'true';
 }
 
 export const DEFAULT_ORIGIN = 'https://apps.latewatchdefense.com';

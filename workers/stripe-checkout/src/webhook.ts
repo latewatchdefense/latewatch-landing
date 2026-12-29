@@ -130,9 +130,13 @@ async function fulfillPaidSession(
   const paymentIntentId = paymentIntentIdOf(fresh.payment_intent);
   const currencyMatches =
     (fresh.currency ?? "").toLowerCase() === order.currency.toLowerCase();
+  const discount = fresh.total_details?.amount_discount ?? 0;
   const amountMatches = automaticTaxEnabled(env)
     ? fresh.amount_subtotal === order.expectedAmount
-    : fresh.amount_total === order.expectedAmount;
+    : discount > 0
+      ? fresh.amount_subtotal === order.expectedAmount &&
+        fresh.amount_total === (fresh.amount_subtotal ?? 0) - discount
+      : fresh.amount_total === order.expectedAmount;
 
   if (!currencyMatches || !amountMatches) {
     logWarn("stripe checkout amount or currency mismatch", {

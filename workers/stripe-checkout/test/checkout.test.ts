@@ -40,6 +40,10 @@ describe("stripe checkout worker", () => {
     expect(params.integration_identifier).toBe(INTEGRATION_IDENTIFIER);
     expect(params).not.toHaveProperty("payment_method_types");
     expect(params.automatic_tax).toEqual({ enabled: false });
+    expect(params.customer_creation).toBe("always");
+    expect(params.allow_promotion_codes).toBe(true);
+    expect(params).not.toHaveProperty("invoice_creation");
+    expect(String(params.success_url)).toContain("/checkout/success/?session_id={CHECKOUT_SESSION_ID}");
     expect(mock.createCalls[0]?.idempotencyKey).toBe("checkout:idem-happy");
 
     const order = await store.getByIdempotencyKey("idem-happy");
@@ -50,7 +54,7 @@ describe("stripe checkout worker", () => {
     const token = extractTokenFromSuccessUrl(String(params.success_url));
     expect(await sha256Hex(token)).toBe(order?.lookupTokenHash);
     expect(String(params.success_url)).toBe(
-      `${TEST_ORIGIN}/checkout/return?token=${encodeURIComponent(token)}`,
+      `${TEST_ORIGIN}/checkout/success/?session_id={CHECKOUT_SESSION_ID}&token=${encodeURIComponent(token)}`,
     );
 
     const session = mock.sessions.get("cs_test_1");
@@ -378,6 +382,32 @@ describe("stripe checkout worker", () => {
     );
     expect((await store.getById(mismatchOrder.id))?.status).toBe("amount_mismatch");
     expect((await store.getById(mismatchOrder.id))?.fulfilledAt).toBeNull();
+
+    mock = createMockStripe();
+    store = createMemoryStore().store;
+    await dispatch(store, mock.stripe, checkoutRequest({ idempotencyKey: "idem-discount" }));
+    const discountOrder = await store.getByIdempotencyKey("idem-discount");
+    const discountSession = mock.sessions.get("cs_test_1");
+    if (!discountOrder || !discountSession) throw new Error("missing discount order");
+    discountSession.payment_status = "paid";
+    discountSession.status = "complete";
+    discountSession.amount_subtotal = 1900;
+    discountSession.amount_total = 1500;
+    discountSession.total_details = { amount_discount: 400 };
+    await dispatch(
+      store,
+      mock.stripe,
+      await webhookRequest(
+        checkoutEvent({
+          id: "evt_discount",
+          type: "checkout.session.completed",
+          created: 1_700_000_800,
+          sessionId: discountSession.id,
+          orderId: discountOrder.id,
+        }),
+      ),
+    );
+    expect((await store.getById(discountOrder.id))?.status).toBe("paid");
 
     mock = createMockStripe();
     store = createMemoryStore().store;

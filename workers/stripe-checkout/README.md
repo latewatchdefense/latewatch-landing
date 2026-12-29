@@ -8,9 +8,14 @@ Standalone Cloudflare Worker for Stripe Hosted Checkout (`hosted_web_0001`) on `
 | --- | --- |
 | `POST /api/checkout` | Create or reuse a Hosted Checkout Session. Default response is `303` to Stripe. Send `Accept: application/json` without `text/html` for `{ url, orderId, status }`. |
 | `POST /api/stripe-webhook` | Verify the Stripe signature, retrieve the fresh Checkout Session, and fulfill only when payment is confirmed. |
-| `GET /checkout/return?token=` | Show the D1 order status after Stripe redirects back. A visit to this URL never marks an order paid. |
+| `GET /api/checkout/catalog` | Public catalog of allowlisted prices used by Checkout. |
+| `GET /api/checkout/receipt?session_id=` | Sanitized receipt for a paid Checkout Session. |
+| `POST /api/billing-portal` | Create a Stripe Customer Portal session from a paid Checkout Session id. |
+| `GET /checkout/return?token=` | Legacy D1 order status page. A visit to this URL never marks an order paid. |
 | `GET /checkout/cancel?token=` | Same token lookup as return, with cancel copy. |
 | `GET /api/checkout/status?token=` | JSON status for the same unguessable lookup token. |
+
+Hosted Checkout `success_url` is now `/checkout/success/?session_id={CHECKOUT_SESSION_ID}&token=...`. Cancel returns to `/checkout/study-pack/?canceled=1`. One-time `invoice_creation` stays off unless `STRIPE_INVOICE_CREATION_ENABLED=true`.
 
 Authorization for return, cancel, and status is the 32-byte lookup token. The Worker stores only `SHA-256(token)`. A bare `order_id` or Stripe `session_id` is not accepted.
 

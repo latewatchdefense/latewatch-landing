@@ -15,7 +15,8 @@
   "vars": {
     "STRIPE_MODE": "test",
     "STRIPE_AUTOMATIC_TAX_ENABLED": "false",
-    "SITE_ORIGIN": "https://latewatchdefense.com"
+    "SITE_ORIGIN": "https://latewatchdefense.com",
+    "STRIPE_INVOICE_CREATION_ENABLED": "false"
   },
   "secrets": {
     "required": ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"]

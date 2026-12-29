@@ -19,6 +19,12 @@ export function isLiveMode(env: Pick<WorkerBindings, "STRIPE_MODE">): boolean {
   return (env.STRIPE_MODE ?? "test").trim().toLowerCase() === "live";
 }
 
+export function invoiceCreationEnabled(
+  env: Pick<WorkerBindings, "STRIPE_INVOICE_CREATION_ENABLED">,
+): boolean {
+  return (env.STRIPE_INVOICE_CREATION_ENABLED ?? "false").trim().toLowerCase() === "true";
+}
+
 export function automaticTaxEnabled(
   env: Pick<WorkerBindings, "STRIPE_AUTOMATIC_TAX_ENABLED">,
 ): boolean {

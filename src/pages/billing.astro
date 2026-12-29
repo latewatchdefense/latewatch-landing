@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+
+const title = 'Billing — Late Watch Defense™';
+const description = 'Manage a Late Watch Defense™ purchase, payment method, invoices, or cancellation.';
+---
+
+<Base title={title} description={description} canonicalPath="/billing/">
+  <section class="section checkout-band" aria-labelledby="billing-heading">
+    <div class="wrap checkout-wrap">
+      <p class="eyebrow">Billing</p>
+      <h1 id="billing-heading">Manage billing</h1>
+      <p class="section-lede">
+        There is no Late Watch Defense™ account login. Open billing from your payment receipt, then
+        continue to the Stripe customer portal to update a payment method, view invoices, or cancel
+        an eligible subscription.
+      </p>
+      <article class="checkout-card">
+        <p data-billing-status>
+          Use the Manage billing link on your receipt. If this page was opened from a receipt, you
+          can continue below.
+        </p>
+        <p>
+          <button type="button" class="button" data-open-portal disabled>
+            Continue to billing portal
+          </button>
+        </p>
+        <p class="checkout-alert" data-billing-error role="alert" hidden></p>
+        <p>
+          <a href="/late-watch-intel/terms/">Terms of Use</a>
+          ·
+          <a href="/late-watch-intel/privacy/">Privacy Policy</a>
+        </p>
+      </article>
+    </div>
+  </section>
+  <script src="/billing.js" defer></script>
+</Base>

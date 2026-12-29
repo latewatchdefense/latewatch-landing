@@ -1,0 +1,70 @@
+---
+import '@fontsource/red-hat-display/latin-700.css';
+import '@fontsource/red-hat-display/latin-800.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '../../styles/storefront.css';
+
+const title = 'Billing — Late Watch Intel™';
+const description =
+  'Manage a Late Watch Intel™ storefront subscription, payment method, invoices, or cancellation.';
+const canonical = 'https://apps.latewatchdefense.com/billing/';
+const intelTermsHref = 'https://latewatchdefense.com/late-watch-intel/terms/';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0A0D12" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header checkout-header">
+      <div class="site-header-inner">
+        <div class="site-header-bar">
+          <div class="brand-lockup">
+            <p class="brand-title">LATE WATCH DEFENSE™</p>
+            <span class="store-badge">APPS</span>
+            <p class="kicker">// BILLING</p>
+          </div>
+          <a class="home-link" href="/">Back to storefront</a>
+        </div>
+      </div>
+    </header>
+    <div class="shell">
+      <main id="content" class="checkout-shell">
+        <p class="kicker">INTEL BILLING</p>
+        <h1>Manage your Late Watch Intel™ billing</h1>
+        <p class="lede">
+          There is no Late Watch Defense™ account login. Open billing from your payment receipt, then
+          continue to the Stripe customer portal to update a payment method, view invoices, or cancel
+          a monthly or yearly plan.
+        </p>
+        <section class="checkout-card">
+          <p data-billing-status>
+            Use the Manage billing link on your receipt. If this page was opened from a receipt, you
+            can continue below.
+          </p>
+          <div class="actions">
+            <button type="button" class="button-pro" data-open-portal disabled>
+              Continue to billing portal
+            </button>
+          </div>
+          <p class="checkout-error" data-billing-error role="alert" hidden></p>
+          <p>
+            Direct storefront refunds and cancellations are also described in the
+            <a href={intelTermsHref}>Terms of Use</a>.
+          </p>
+        </section>
+      </main>
+    </div>
+    <script src="/billing.js" defer></script>
+  </body>
+</html>

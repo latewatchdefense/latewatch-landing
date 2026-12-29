@@ -20,6 +20,7 @@ export function testEnv(overrides: Partial<WorkerBindings> = {}): WorkerBindings
     STRIPE_MODE: "test",
     STRIPE_AUTOMATIC_TAX_ENABLED: "false",
     SITE_ORIGIN: TEST_ORIGIN,
+    STRIPE_INVOICE_CREATION_ENABLED: "false",
     ...overrides,
   };
 }
@@ -82,7 +83,7 @@ export function createMockStripe(): {
           sessions.set(id, session);
           return session;
         },
-        async retrieve(id) {
+        async retrieve(id, _params) {
           const session = sessions.get(id);
           if (!session) {
             throw new Error(`Unknown session ${id}`);
@@ -103,6 +104,13 @@ export function createMockStripe(): {
           tolerance,
           cryptoProvider as never,
         ) as Promise<import("../src/types").StripeWebhookEvent>,
+    },
+    billingPortal: {
+      sessions: {
+        async create() {
+          return { url: "https://billing.stripe.com/p/session/test" };
+        },
+      },
     },
   };
 

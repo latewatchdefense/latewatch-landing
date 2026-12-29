@@ -1,0 +1,100 @@
+---
+import '@fontsource/red-hat-display/latin-700.css';
+import '@fontsource/red-hat-display/latin-800.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '../../styles/storefront.css';
+
+const title = 'Order summary — Late Watch Intel™ Pro';
+const description =
+  'Review your Late Watch Intel™ Pro plan, price, and billing terms before continuing to secure Stripe payment.';
+const canonical = 'https://apps.latewatchdefense.com/checkout/';
+const intelPrivacyHref = 'https://latewatchdefense.com/late-watch-intel/privacy/';
+const intelTermsHref = 'https://latewatchdefense.com/late-watch-intel/terms/';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0A0D12" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header checkout-header">
+      <div class="site-header-inner">
+        <div class="site-header-bar">
+          <div class="brand-lockup">
+            <p class="brand-title">LATE WATCH DEFENSE™</p>
+            <span class="store-badge">APPS</span>
+            <p class="kicker">// SECURE CHECKOUT</p>
+          </div>
+          <a class="home-link" href="/">Back to storefront</a>
+        </div>
+      </div>
+    </header>
+    <div class="shell">
+      <main id="content" class="checkout-shell">
+        <p class="kicker">ORDER SUMMARY</p>
+        <h1>Review your Late Watch Intel™ Pro order</h1>
+        <p class="lede">
+          Confirm the plan and billing terms, then continue to Stripe for secure payment. Late Watch
+          Defense™ never sees or stores full card numbers.
+        </p>
+        <p>A promo code can be entered on the secure payment page.</p>
+        <p class="checkout-error" data-canceled hidden>Checkout was canceled. You can review the order and try again.</p>
+
+        <section class="checkout-card" aria-labelledby="summary-heading">
+          <h2 id="summary-heading">Late Watch Intel™ Pro</h2>
+          <p class="status-note" data-catalog-status>Loading the current plan price…</p>
+          <dl class="receipt-list" data-summary hidden>
+            <div>
+              <dt>Product</dt>
+              <dd data-product>Late Watch Intel™ Pro</dd>
+            </div>
+            <div>
+              <dt>Plan</dt>
+              <dd data-plan-label></dd>
+            </div>
+            <div>
+              <dt>Price</dt>
+              <dd data-price></dd>
+            </div>
+          </dl>
+          <fieldset class="plan-selector" data-plan-selector>
+            <legend>Choose a Pro plan</legend>
+            <div class="plan-options" data-plan-options></div>
+          </fieldset>
+          <h3>What's included</h3>
+          <ul>
+            <li>Unlimited watched devices and apps in My Gear</li>
+            <li>One-click Markdown and PDF alert report exports</li>
+            <li>Direct Android storefront license for Late Watch Intel™</li>
+          </ul>
+          <h3>Billing terms</h3>
+          <p data-billing-terms></p>
+          <p>
+            Refunds and cancellations are covered in the
+            <a href={intelTermsHref}>Terms of Use</a>
+            and
+            <a href={intelPrivacyHref}>Privacy Policy</a>.
+          </p>
+          <div class="actions">
+            <button type="button" class="button-pro" data-continue-checkout disabled>
+              Continue to secure payment
+            </button>
+          </div>
+          <p class="checkout-error" data-checkout-error role="alert" hidden></p>
+        </section>
+      </main>
+    </div>
+    <script src="/checkout.js" defer></script>
+  </body>
+</html>

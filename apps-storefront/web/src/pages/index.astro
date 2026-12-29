@@ -16,9 +16,9 @@ const intelPrivacyHref = 'https://latewatchdefense.com/late-watch-intel/privacy/
 const intelTermsHref = 'https://latewatchdefense.com/late-watch-intel/terms/';
 
 const intelPlans = [
-  { id: 'monthly', label: 'Monthly', price: '$2.99/mo' },
-  { id: 'yearly', label: 'Yearly', price: '$19.99/yr' },
-  { id: 'lifetime', label: 'Lifetime', price: '$49.99' },
+  { id: 'monthly', label: 'Monthly', price: 'Price at checkout' },
+  { id: 'yearly', label: 'Yearly', price: 'Price at checkout' },
+  { id: 'lifetime', label: 'Lifetime', price: 'Price at checkout' },
 ];
 
 const intelBadges = [
@@ -395,7 +395,7 @@ const signedApps = [
                   </ul>
                 </section>
                 <section class="compare-card compare-card-pro">
-                  <h4>Pro · $2.99/mo · $19.99/yr · $49.99 lifetime</h4>
+                  <h4>Pro · monthly, yearly, or lifetime</h4>
                   <ul>
                     <li>Unlimited watched devices and apps in My Gear</li>
                     <li>One-click Markdown and PDF alert report exports</li>
@@ -464,7 +464,7 @@ const signedApps = [
                         checked={plan.id === 'yearly'}
                       />
                       <span class="plan-name">{plan.label}</span>
-                      <span class="plan-price">{plan.price}</span>
+                      <span class="plan-price" data-plan-price={plan.id}>{plan.price}</span>
                     </label>
                   ))
                 }
@@ -477,19 +477,19 @@ const signedApps = [
               >
                 Download Signed APK
               </a>
-              <button
-                type="button"
-                class="button-pro"
+              <a
+                class="button button-pro"
                 data-pro-upgrade
                 data-app-id="com.latewatchdefense.intel"
                 data-plan="yearly"
+                href="/checkout/?plan=yearly"
               >
                 Pro Upgrade
-              </button>
+              </a>
             </div>
             <p class="checkout-note" data-checkout-note>
-              Direct Android Pro upgrade is processed by Stripe at $2.99/mo, $19.99/yr, or $49.99
-              lifetime. After checkout, paste the license key or Stripe cs_ receipt code in Late
+              Direct Android Pro upgrade is processed by Stripe. The order summary shows the current
+              plan price before you continue to payment. After checkout, paste the license key or Stripe cs_ receipt code in Late
               Watch Intel™ (Build 11+) to unlock Pro. Direct Android storefront licenses are
               non-transferable between the direct Android storefront and Apple App Store / Google
               Play. Stripe billing and refunds are covered in the Late Watch Intel™{' '}

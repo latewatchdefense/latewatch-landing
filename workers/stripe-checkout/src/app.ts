@@ -1,6 +1,9 @@
+import { handleCatalog } from "./catalog";
 import { handleCheckout } from "./checkout";
 import { assertSandboxSecret } from "./config";
 import { jsonResponse, logError } from "./http";
+import { handleBillingPortal } from "./portal";
+import { handleReceipt } from "./receipt";
 import { handleCheckoutReturn, handleCheckoutStatus } from "./status";
 import type { OrderStore } from "./store/types";
 import { createStripeClient } from "./stripe-client";
@@ -24,6 +27,25 @@ export async function handleRequest(
       assertSandboxSecret(env);
       const stripe = deps.stripe ?? createStripeClient(env);
       return await handleCheckout(request, env, deps.store, stripe);
+    }
+
+    if (url.pathname === "/api/checkout/catalog" && request.method === "GET") {
+      return handleCatalog(env);
+    }
+
+    if (url.pathname === "/api/checkout/receipt" && request.method === "GET") {
+      assertSandboxSecret(env);
+      const stripe = deps.stripe ?? createStripeClient(env);
+      return await handleReceipt(request, env, deps.store, stripe);
+    }
+
+    if (url.pathname === "/api/billing-portal") {
+      if (request.method !== "POST") {
+        return jsonResponse({ error: "Method not allowed" }, 405);
+      }
+      assertSandboxSecret(env);
+      const stripe = deps.stripe ?? createStripeClient(env);
+      return await handleBillingPortal(request, env, stripe);
     }
 
     if (url.pathname === "/api/stripe-webhook") {

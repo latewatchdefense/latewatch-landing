@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const title = 'Order summary — Late Watch Security Fundamentals Study Pack';
+const description =
+  'Review the Late Watch Security Fundamentals Study Pack price and terms before continuing to secure Stripe payment.';
+---
+
+<Base title={title} description={description} canonicalPath="/checkout/study-pack/">
+  <section class="section checkout-band" aria-labelledby="checkout-heading">
+    <div class="wrap checkout-wrap">
+      <p class="eyebrow">Order summary</p>
+      <h1 id="checkout-heading">Review your Study Pack order</h1>
+      <p class="section-lede">
+        Confirm the product and price, then continue to Stripe for secure payment. Late Watch
+        Defense™ never sees or stores full card numbers.
+      </p>
+      <p>A promo code can be entered on the secure payment page.</p>
+      <p class="checkout-alert" data-canceled hidden>
+        Checkout was canceled. You can review the order and try again.
+      </p>
+      <article class="checkout-card">
+        <h2>Late Watch Security Fundamentals Study Pack</h2>
+        <p class="checkout-status" data-catalog-status>Loading the current price…</p>
+        <dl class="receipt-list" data-summary hidden>
+          <div>
+            <dt>Product</dt>
+            <dd data-product></dd>
+          </div>
+          <div>
+            <dt>Plan</dt>
+            <dd>One-time purchase</dd>
+          </div>
+          <div>
+            <dt>Price</dt>
+            <dd data-price></dd>
+          </div>
+        </dl>
+        <h3>What's included</h3>
+        <ul>
+          <li>Plain-language study sheets covering the CompTIA Security+ SY0-801 domains</li>
+          <li>Comparison tables, a ports reference, and a study planner</li>
+          <li>A digital Study Pack from Late Watch Defense™</li>
+        </ul>
+        <h3>Billing terms</h3>
+        <p>This is a one-time payment. It does not renew.</p>
+        <p>
+          Refund and privacy details:
+          <a href="/late-watch-intel/terms/">Terms of Use</a>
+          ·
+          <a href="/late-watch-intel/privacy/">Privacy Policy</a>
+          ·
+          <a href="/contact/">Contact</a>
+        </p>
+        <p>
+          <button type="button" class="button" data-continue-checkout disabled>
+            Continue to secure payment
+          </button>
+        </p>
+        <p class="checkout-alert" data-checkout-error role="alert" hidden></p>
+      </article>
+    </div>
+  </section>
+  <script src="/checkout-study-pack.js" defer></script>
+</Base>

@@ -853,6 +853,94 @@ body {
   overflow-x: clip;
 }
 
+.checkout-header .site-header-inner {
+  padding-bottom: 0.7rem;
+}
+
+.checkout-shell {
+  width: min(42rem, 100%);
+  margin: 0 auto;
+}
+
+.checkout-shell h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  margin: 0.35rem 0 0.75rem;
+}
+
+.checkout-card {
+  margin-top: 1.25rem;
+  padding: 1.1rem 1.15rem 1.25rem;
+  background: linear-gradient(180deg, rgba(27, 27, 60, 0.86), rgba(19, 19, 40, 0.9));
+  border: 1px solid var(--hairline);
+}
+
+.checkout-card h2,
+.checkout-card h3 {
+  font-family: var(--font-display);
+  margin: 1rem 0 0.5rem;
+}
+
+.checkout-card h2 {
+  margin-top: 0;
+}
+
+.receipt-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.receipt-list div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.receipt-list dt {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.receipt-list dd {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.receipt-links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #111;
+  }
+
+  body::before,
+  .no-print,
+  .skip,
+  .site-header {
+    display: none !important;
+  }
+
+  .checkout-card,
+  .shell {
+    background: #fff;
+    border: 0;
+    color: #111;
+    box-shadow: none;
+  }
+
+  a {
+    color: #111;
+  }
+}
+
 @media (max-width: 1023px) {
   .brand-title {
     font-size: 0.98rem;

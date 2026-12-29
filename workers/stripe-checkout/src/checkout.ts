@@ -1,6 +1,7 @@
 import {
   INTEGRATION_IDENTIFIER,
   automaticTaxEnabled,
+  invoiceCreationEnabled,
   parseAllowlist,
   siteOrigin,
 } from "./config";
@@ -122,6 +123,7 @@ export async function handleCheckout(
         price,
         quantity: payload.quantity,
         automaticTax: automaticTaxEnabled(env),
+        invoiceCreation: invoiceCreationEnabled(env),
       }),
       { idempotencyKey: `checkout:${order.idempotencyKey}` },
     );
@@ -157,7 +159,7 @@ async function syncLookupHashFromSession(
     return;
   }
   try {
-    const token = new URL(successUrl).searchParams.get("token");
+    const token = new URL(successUrl, "https://latewatchdefense.com").searchParams.get("token");
     if (!token) {
       return;
     }
@@ -241,19 +243,26 @@ function buildCheckoutParams(input: {
   price: AllowlistedPrice;
   quantity: number;
   automaticTax: boolean;
+  invoiceCreation: boolean;
 }): Record<string, unknown> {
   const token = encodeURIComponent(input.lookupToken);
-  return {
+  const params: Record<string, unknown> = {
     ui_mode: "hosted_page",
     mode: "payment",
     line_items: [{ price: input.price.priceId, quantity: input.quantity }],
-    success_url: `${input.origin}/checkout/return?token=${token}`,
-    cancel_url: `${input.origin}/checkout/cancel?token=${token}`,
+    success_url: `${input.origin}/checkout/success/?session_id={CHECKOUT_SESSION_ID}&token=${token}`,
+    cancel_url: `${input.origin}/checkout/study-pack/?canceled=1`,
     client_reference_id: input.order.id,
     metadata: { order_id: input.order.id, price_id: input.price.priceId },
     automatic_tax: { enabled: input.automaticTax },
+    customer_creation: "always",
+    allow_promotion_codes: true,
     integration_identifier: INTEGRATION_IDENTIFIER,
   };
+  if (input.invoiceCreation) {
+    params.invoice_creation = { enabled: true };
+  }
+  return params;
 }
 
 async function recoverSessionForOrder(
